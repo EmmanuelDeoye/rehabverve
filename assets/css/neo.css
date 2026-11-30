@@ -191,7 +191,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: #0a8aa3; }
   border-bottom-color: transparent;
   box-shadow: 0 8px 18px -8px var(--n-dark), 0 -1px 0 var(--n-light) inset;
 }
-.vv-logo { filter: drop-shadow(3px 3px 5px rgba(150, 163, 188, 0.7)); }
+.vv-logo { filter: drop-shadow(2px 3px 4px rgba(120, 135, 165, 0.45)); }
 .vv-brand { color: var(--text); }
 .vv-word b { background: var(--grad-text); -webkit-background-clip: text; background-clip: text; }
 .nav__link { color: var(--text-2); }
@@ -301,7 +301,7 @@ p.error { color: #8f2519; }
 
 /* ---------- Intro ---------- */
 .vv-intro { background: var(--bg); }
-.vv-intro .vv-logo { filter: drop-shadow(8px 8px 12px rgba(150, 163, 188, 0.8)) drop-shadow(-6px -6px 10px #fff); }
+.vv-intro .vv-logo { filter: drop-shadow(8px 10px 12px rgba(120, 135, 165, 0.5)); }
 .vv-intro-bar { background: var(--bg); box-shadow: var(--neo-inset-sm); height: 6px; border-radius: 6px; }
 
 /* =====================================================================
@@ -672,3 +672,57 @@ p.error { color: #8f2519; }
 .rail-track { padding-top: 26px; padding-bottom: 40px; margin-top: -16px; }
 
 input[type="range"] { background: transparent; box-shadow: none; min-height: 0; padding: 0; }
+
+/* =====================================================================
+   "New version available" button (assets/js/updater.js)
+   ===================================================================== */
+.vv-update {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--tabbar-offset, 20px) + 10px);
+  z-index: 1400;
+  display: flex; align-items: center; gap: 6px;
+  max-width: calc(100vw - 24px);
+  padding: 6px 6px 6px 8px;
+  border-radius: var(--r-pill);
+  background: var(--bg);
+  box-shadow: var(--neo-raised-lg);
+  transform: translate(-50%, 140%);
+  opacity: 0;
+  transition: transform 0.5s var(--ease-spring), opacity 0.3s;
+}
+.vv-update.is-in { transform: translate(-50%, 0); opacity: 1; }
+@media (min-width: 992px) { .vv-update { bottom: 28px; } }
+.vv-update-go {
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 6px 18px 6px 8px;
+  border: 0; border-radius: var(--r-pill);
+  background: var(--bg);
+  color: var(--text);
+  text-align: left;
+  box-shadow: var(--neo-raised-sm);
+  cursor: pointer;
+}
+.vv-update-go:hover { box-shadow: 6px 6px 13px var(--n-dark), -6px -6px 13px var(--n-light); }
+.vv-update-go:active { box-shadow: var(--neo-inset-sm); }
+.vv-update-go i {
+  flex-shrink: 0;
+  width: 40px; height: 40px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  font-size: 24px;
+  color: #04111a;
+  background: var(--grad);
+}
+.vv-update-go span { display: grid; line-height: 1.25; }
+.vv-update-go b { font-family: var(--font-display); font-size: 14px; }
+.vv-update-go small { font-size: 12px; color: var(--text-3); }
+.vv-update-x {
+  width: 34px; height: 34px; flex-shrink: 0;
+  border: 0; border-radius: 50%;
+  background: var(--bg); color: var(--text-3);
+  font-size: 20px; line-height: 1;
+  box-shadow: var(--neo-raised-sm);
+  cursor: pointer;
+}
+.vv-update-x:active { box-shadow: var(--neo-inset-sm); }
