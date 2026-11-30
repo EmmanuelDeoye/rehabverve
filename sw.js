@@ -14,6 +14,7 @@ const STATIC_ASSETS = [
   "/assets/js/verve.js",
   "/assets/js/updater.js",
   "/assets/js/safe.js",
+  "/assets/js/ai-image.js",
   "/assets/js/main.js",
   "/assets/js/auth.js",
   "/assets/js/mainload.js",
