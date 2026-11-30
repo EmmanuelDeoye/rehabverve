@@ -281,9 +281,9 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="cv-info">
                 <i class='bx bx-file-pdf'></i>
                 <div class="cv-details">
-                    <h3>${cvData.name || 'My CV'}</h3>
+                    <h3>${RV.esc(cvData.name || 'My CV')}</h3>
                     <p class="cv-meta">${formatFileSize(cvData.size)} • ${formatDate(new Date(cvData.uploadedAt))}</p>
-                    <a href="${cvData.url}" target="_blank" class="cv-download-btn">
+                    <a href="${RV.esc(RV.safeUrl(cvData.url, '#'))}" target="_blank" rel="noopener noreferrer" class="cv-download-btn">
                         <i class='bx bx-download'></i> Download CV
                     </a>
                 </div>
@@ -305,7 +305,7 @@ document.addEventListener('DOMContentLoaded', () => {
             
             if (cvName) cvName.textContent = cvData.name || 'My CV';
             if (cvMeta) cvMeta.textContent = `${formatFileSize(cvData.size)} • ${formatDate(new Date(cvData.uploadedAt))}`;
-            if (cvLink) cvLink.href = cvData.url;
+            if (cvLink) cvLink.href = RV.safeUrl(cvData.url, '#');
         }
     }
 
@@ -371,8 +371,8 @@ document.addEventListener('DOMContentLoaded', () => {
         modal.innerHTML = `
             <div class="image-modal-content">
                 <span class="image-modal-close">&times;</span>
-                <img src="${profileImage.src}" alt="Profile Picture" class="full-profile-image">
-                <p class="image-caption">${userName.textContent}</p>
+                <img src="${RV.esc(RV.safeUrl(profileImage.src, 'assets/img/profile.png'))}" alt="Profile Picture" class="full-profile-image">
+                <p class="image-caption">${RV.esc(userName.textContent)}</p>
             </div>
         `;
         
@@ -468,9 +468,9 @@ document.addEventListener('DOMContentLoaded', () => {
                             <i class='bx bx-file-pdf'></i>
                             <div>
                                 <h4>Current CV</h4>
-                                <p>${currentProfileData.cv.name}</p>
+                                <p>${RV.esc(currentProfileData.cv.name)}</p>
                                 <p>${formatFileSize(currentProfileData.cv.size)} • Uploaded: ${formatDate(new Date(currentProfileData.cv.uploadedAt))}</p>
-                                <a href="${currentProfileData.cv.url}" target="_blank" class="cv-view-btn">View CV</a>
+                                <a href="${RV.esc(RV.safeUrl(currentProfileData.cv.url, '#'))}" target="_blank" rel="noopener noreferrer" class="cv-view-btn">View CV</a>
                                 <button type="button" id="remove-cv-btn" class="cv-remove-btn">Remove CV</button>
                             </div>
                         </div>
@@ -505,7 +505,7 @@ document.addEventListener('DOMContentLoaded', () => {
             previewContainer.id = 'edit-image-preview';
             previewContainer.className = 'image-preview-container';
             previewContainer.innerHTML = `
-                <img src="${profileImage.src}" alt="Profile Preview" class="image-preview">
+                <img src="${RV.esc(RV.safeUrl(profileImage.src, 'assets/img/profile.png'))}" alt="Profile Preview" class="image-preview">
                 <div class="image-actions">
                     <button type="button" id="change-image-btn" class="image-action-btn">
                         <i class='bx bx-image-add'></i> Change Image

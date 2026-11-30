@@ -4,17 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>You're offline — RehabVerve</title>
-  <meta name="theme-color" content="#050816">
+    <!-- SEO / social -->
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="apple-touch-icon" href="/assets/img/icon-192.png">
+
+  <meta name="theme-color" content="#e4e9f1">
   <style>
-    :root { color-scheme: dark; }
+    :root { color-scheme: light; --bg:#e4e9f1; --dark:#b9c3d6; --light:#fff; }
     * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; text-align: center; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #eef4ff; background: radial-gradient(800px 500px at 50% 0%, rgba(34,211,238,.18), transparent 60%), radial-gradient(700px 500px at 50% 100%, rgba(139,92,246,.16), transparent 60%), #050816; }
-    .card { max-width: 420px; padding: 36px 28px; border-radius: 28px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); box-shadow: 0 30px 60px -15px rgba(0,0,0,.7); }
-    .icon { width: 76px; height: 76px; margin: 0 auto 18px; border-radius: 24px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #22d3ee, #34d399); box-shadow: 0 16px 40px -10px rgba(34,211,238,.8); animation: pulse 2.4s ease-in-out infinite; }
-    @keyframes pulse { 50% { transform: scale(1.06); } }
+    body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; text-align: center; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #1f2a3d; background: var(--bg); }
+    .card { max-width: 420px; padding: 36px 28px; border-radius: 32px; background: var(--bg); box-shadow: 12px 12px 28px var(--dark), -12px -12px 28px var(--light); }
+    .icon { width: 76px; height: 76px; margin: 0 auto 20px; border-radius: 24px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #22d3ee, #34d399); box-shadow: 6px 6px 14px var(--dark), -6px -6px 14px var(--light); }
     h1 { margin: 0 0 8px; font-size: 24px; letter-spacing: -.02em; }
-    p { margin: 0 0 22px; color: #b3c0dd; line-height: 1.6; }
-    button { min-height: 48px; padding: 0 24px; border: 0; border-radius: 999px; background: linear-gradient(135deg, #22d3ee, #34d399); color: #04111a; font-weight: 700; font-size: 15px; cursor: pointer; }
+    p { margin: 0 0 22px; color: #46526a; line-height: 1.6; }
+    button { min-height: 48px; padding: 0 26px; border: 0; border-radius: 999px; background: linear-gradient(135deg, #22d3ee, #34d399); color: #04111a; font-weight: 700; font-size: 15px; cursor: pointer; box-shadow: 5px 5px 12px var(--dark), -4px -4px 10px var(--light); }
+    button:active { box-shadow: inset 3px 3px 7px rgba(4,17,26,.28), inset -2px -2px 6px rgba(255,255,255,.3); }
   </style>
 </head>
 <body>

@@ -4,12 +4,30 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Teletherapy — RehabVerve</title>
+    <!-- SEO / social -->
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.rehabverve.com.ng/teletherapy.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="RehabVerve">
+    <meta property="og:title" content="Teletherapy — RehabVerve">
+    <meta property="og:description" content="Secure online therapy with licensed professionals — speech, occupational, physiotherapy, counseling and family therapy. Book a session in minutes.">
+    <meta property="og:image" content="https://www.rehabverve.com.ng/assets/img/og-card.png">
+    <meta property="og:locale" content="en_NG">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Teletherapy — RehabVerve">
+    <meta name="twitter:description" content="Secure online therapy with licensed professionals — speech, occupational, physiotherapy, counseling and family therapy. Book a session in minutes.">
+    <meta name="twitter:image" content="https://www.rehabverve.com.ng/assets/img/og-card.png">
+    <meta property="og:url" content="https://www.rehabverve.com.ng/teletherapy.html">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="apple-touch-icon" href="/assets/img/icon-192.png">
+
     <meta name="description" content="Secure online therapy with licensed professionals — speech, occupational, physiotherapy, counseling and family therapy. Book a session in minutes.">
-    <meta name="theme-color" content="#050816">
+    <meta name="theme-color" content="#e4e9f1">
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
     <link rel="stylesheet" href="assets/css/styles.css">
     <link rel="stylesheet" href="assets/css/tele.css">
     <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/css/neo.css">
 </head>
 <body class="page-tele">
 
@@ -448,14 +466,17 @@
                 <label class="th-field"><span>Phone / WhatsApp *</span><input type="tel" name="phone" autocomplete="tel" required placeholder="e.g. 0801 234 5678"></label>
                 <label class="th-field"><span>Anything we should know? <em>(optional)</em></span><textarea name="notes" rows="3" placeholder="Goals, concerns, or questions"></textarea></label>
                 <div class="th-summary" id="bookSummary"></div>
+                <p class="th-consent"><i class='bx bx-lock-alt'></i> We store these details only to arrange your session. See our <a href="privacy.html">Privacy Policy</a>.</p>
             </fieldset>
 
             <!-- Done -->
             <div class="th-done" data-step="4" hidden>
                 <div class="th-done-check"><i class='bx bx-check'></i></div>
-                <h3>Request ready!</h3>
-                <p>We’ve opened WhatsApp with your booking details. Send the message and our team will confirm your specialist and time.</p>
+                <h3>Request received</h3>
+                <p class="th-done-ref" id="bookRefRow">Your reference: <b id="bookRef"></b></p>
+                <p class="th-done-note" id="bookSavedNote" role="status"></p>
                 <div class="th-center-actions">
+                    <a href="#" id="bookWhatsApp" target="_blank" rel="noopener" class="vv-btn vv-btn--whatsapp"><i class='bx bxl-whatsapp'></i> Confirm on WhatsApp</a>
                     <a href="form.html" class="vv-btn vv-btn--primary"><i class='bx bx-file'></i> Complete full intake</a>
                     <button type="button" class="vv-btn" data-close>Done</button>
                 </div>
@@ -471,10 +492,10 @@
 
     <script src="assets/js/navmodal.js"></script>
     <script src="assets/js/verve.js"></script>
-    <script src="assets/js/tele.js"></script>
     <script src="https://www.gstatic.com/firebasejs/5.5.0/firebase.js"></script>
     <script src="assets/js/configuration.js"></script>
     <script src="assets/js/auth.js"></script>
     <script src="assets/js/main.js"></script>
+    <script src="assets/js/tele.js"></script>
 </body>
 </html>

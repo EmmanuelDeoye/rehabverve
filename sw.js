@@ -1,10 +1,12 @@
-const CACHE_NAME = "rehabverve-v3-aurora";
+const CACHE_NAME = "rehabverve-v4-neo";
 const STATIC_ASSETS = [
   "/",
   "/index.html",
   "/offline.html",
   "/assets/css/styles.css",
   "/assets/css/styleload.css",
+  "/assets/css/neo.css",
+  "/assets/js/safe.js",
   "/assets/js/navmodal.js",
   "/assets/js/verve.js",
   "/assets/js/main.js",

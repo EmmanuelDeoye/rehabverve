@@ -225,9 +225,7 @@
             done.hidden = !isDone;
             actions.hidden = isDone;
             back.hidden = n === 1;
-            next.innerHTML = n === 3 ? "<i class='bx bxl-whatsapp'></i> Send request" : "Continue <i class='bx bx-right-arrow-alt'></i>";
-            next.classList.toggle('vv-btn--whatsapp', n === 3);
-            next.classList.toggle('vv-btn--primary', n !== 3);
+            next.innerHTML = n === 3 ? "<i class='bx bx-send'></i> Send request" : "Continue <i class='bx bx-right-arrow-alt'></i>";
             bar.style.width = `${Math.min(n, 3) / 3 * 100}%`;
             labels.forEach((l, i) => l.classList.toggle('is-on', i < Math.min(n, 3)));
             if (n === 3) renderSummary();
@@ -298,11 +296,18 @@
             }, reduced ? 0 : 340);
         }
 
-        function send() {
-            const v = values();
-            const msg = [
-                'Hello RehabVerve! I\'d like to book a teletherapy session.',
-                '',
+        // Short, readable reference the patient can quote to the team (no 0/O/1/I)
+        function makeRef() {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            let out = 'RV-';
+            for (let i = 0; i < 6; i++) out += chars[Math.floor(Math.random() * chars.length)];
+            return out;
+        }
+
+        function whatsappMessage(v, ref) {
+            return [
+                'Hello RehabVerve! I\'d like to confirm my teletherapy booking.',
+                ref ? `• Reference: ${ref}` : null,
                 `• Name: ${v.name}`,
                 `• Phone: ${v.phone}`,
                 `• Session for: ${v.audience}`,
@@ -311,9 +316,61 @@
                 `• Preferred time: ${v.day}, ${v.time}`,
                 v.notes ? `• Notes: ${v.notes}` : null
             ].filter(line => line !== null).join('\n');
-            window.open(waLink(msg), '_blank', 'noopener');
-            setStep(4);
-            if (window.vvToast) window.vvToast('Booking request prepared — send it on WhatsApp to confirm', 'success', 5000);
+        }
+
+        // Save the request to Firebase so the team has a record even if WhatsApp is never sent.
+        function saveBooking(v, ref) {
+            const fb = window.firebase;
+            if (!fb || !fb.database) return Promise.reject(new Error('offline'));
+            const user = fb.auth && fb.auth().currentUser;
+            const record = {
+                ref,
+                status: 'new',
+                name: v.name.slice(0, 120),
+                phone: v.phone.slice(0, 40),
+                audience: String(v.audience || '').slice(0, 40),
+                service: String(v.service || '').slice(0, 120),
+                plan: String(v.plan || '').slice(0, 80),
+                preferredDay: String(v.day || '').slice(0, 60),
+                preferredTime: String(v.time || '').slice(0, 40),
+                notes: v.notes.slice(0, 1000),
+                userId: user ? user.uid : null,
+                source: 'web',
+                createdAt: fb.database.ServerValue.TIMESTAMP
+            };
+            const write = fb.database().ref('bookings').push(record);
+            const timeout = new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 8000));
+            return Promise.race([write, timeout]);
+        }
+
+        let sending = false;
+        function send() {
+            if (sending) return;
+            sending = true;
+            const v = values();
+            const ref = makeRef();
+            const waBtn = $('#bookWhatsApp');
+            const refEl = $('#bookRef');
+            const savedNote = $('#bookSavedNote');
+            next.disabled = true;
+            next.innerHTML = "<i class='bx bx-loader-alt bx-spin'></i> Sending…";
+
+            saveBooking(v, ref).then(() => true, () => false).then(saved => {
+                sending = false;
+                next.disabled = false;
+                if (refEl) refEl.textContent = saved ? ref : '';
+                if (waBtn) { waBtn.href = waLink(whatsappMessage(v, saved ? ref : null)); }
+                if (savedNote) {
+                    savedNote.innerHTML = saved
+                        ? "<i class='bx bx-check-shield'></i> Your request is saved. Our team will contact you to confirm your specialist and time."
+                        : "<i class='bx bx-error-circle'></i> We couldn’t save your request online. Please send it on WhatsApp so the team receives it.";
+                    savedNote.classList.toggle('is-warn', !saved);
+                }
+                const refRow = $('#bookRefRow');
+                if (refRow) refRow.hidden = !saved;
+                setStep(4);
+                if (window.vvToast) window.vvToast(saved ? 'Booking request received — reference ' + ref : 'Request not saved — please use WhatsApp', saved ? 'success' : 'error', 5000);
+            });
         }
 
         document.addEventListener('click', e => {

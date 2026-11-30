@@ -346,8 +346,8 @@ function displayFeaturedProducts(productsData) {
             const productCard = document.createElement('div');
             productCard.className = 'product-card';
             productCard.innerHTML = `
-                <img src="${product.img}" alt="${product.title}">
-                <p2>${product.title}</p2>
+                <img src="${esc(product.img)}" alt="${esc(product.title)}">
+                <p2>${esc(product.title)}</p2>
                 <p>${product.price || 'Brief description of product.'}</p>
             `;
             
@@ -574,8 +574,8 @@ function displayCourses(coursesData) {
             const courseCard = document.createElement('div');
             courseCard.className = 'course-card';
             courseCard.innerHTML = `
-                <img src="${course.img}" alt="${course.title}">
-                <h3>${course.title}</h3>
+                <img src="${esc(course.img)}" alt="${esc(course.title)}">
+                <h3>${esc(course.title)}</h3>
                 <p>${course.description.substring(0, 100)}...</p>
             `;
             
@@ -611,7 +611,7 @@ function displayTools(toolsData) {
             toolCard.className = 'tool-card';
             toolCard.innerHTML = `
                 
-                <h3>${tool.title}</h3>
+                <h3>${esc(tool.title)}</h3>
                 
                  <div class="tool-actions">
           <button class="btn btn-secondary view-btn" data-url="${tool.pdfUrl}">
