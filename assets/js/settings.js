@@ -224,9 +224,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
                     html += `
                         <div class="wishlist-item">
-                            <img src="${item.img || 'assets/img/default-product.jpg'}" alt="${item.title}">
+                            <img src="${RV.esc(RV.safeUrl(item.img, 'assets/img/profile.png'))}" alt="${RV.esc(item.title)}">
                             <div class="item-details">
-                                <h4>${item.title}</h4>
+                                <h4>${RV.esc(item.title)}</h4>
                                 <p>${item.price}</p>
                                 <div class="item-meta">Added: ${addedDate}</div>
                             </div>

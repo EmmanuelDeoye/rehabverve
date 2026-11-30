@@ -22,8 +22,27 @@ let currentQuestionnaireState = {
 };
 
 let currentUser = null;
-let githubToken = null;
-let apiEndpoint = null;
+// AI requests go through a server-side proxy (Firebase Cloud Function) so the
+// provider key never reaches the browser. See functions/index.js.
+const AI_PROXY_URL = 'https://us-central1-tolexars-ac868.cloudfunctions.net/aiChat';
+
+async function callAI(messages, temperature) {
+    const headers = { 'Content-Type': 'application/json' };
+    try {
+        if (currentUser) headers['Authorization'] = 'Bearer ' + await currentUser.getIdToken();
+    } catch (e) { /* continue anonymously */ }
+
+    const response = await fetch(AI_PROXY_URL, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ messages, temperature })
+    });
+    if (response.status === 429) throw new Error('You have reached the hourly limit for AI requests. Please try again later or sign in for a higher limit.');
+    if (!response.ok) throw new Error('The AI service is unavailable right now (' + response.status + ').');
+    const data = await response.json();
+    if (!data || !data.content) throw new Error('The AI service returned an empty response.');
+    return data.content;
+}
 let isGenerating = false;
 
 // ==================== MAIN INITIALIZATION ====================
@@ -67,26 +86,7 @@ function initializeComponents() {
             console.log('No user authenticated');
         }
     });
-    
-    // Fetch API tokens
-    fetchTokens();
-}
 
-async function fetchTokens() {
-    try {
-        const database = firebase.database();
-        const snapshot = await database.ref('tokens/openAI').once('value');
-        const data = snapshot.val();
-        if (data) {
-            githubToken = data.openai_token;
-            apiEndpoint = data.github_endpoint;
-            console.log('Tokens fetched successfully');
-        } else {
-            console.warn('No tokens found in database');
-        }
-    } catch (error) {
-        console.error("Credential Error:", error);
-    }
 }
 
 // ==================== EVENT LISTENERS SETUP ====================
@@ -336,15 +336,6 @@ async function generateQuestionnaire() {
         return;
     }
     
-    if (!githubToken) {
-        console.log('Fetching tokens...');
-        await fetchTokens();
-        if (!githubToken) {
-            alert("AI Service initializing. Please try again in 2 seconds.");
-            return;
-        }
-    }
-    
     // Get form values
     const patientName = document.getElementById('patientName');
     const patientAge = document.getElementById('patientAge');
@@ -410,31 +401,16 @@ async function generateQuestionnaire() {
     `;
 
     try {
-        const response = await fetch(`${apiEndpoint}/chat/completions`, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                "Authorization": `Bearer ${githubToken}`
-            },
-            body: JSON.stringify({
-                messages: [
-                    { role: "system", content: "You are a patient-centered healthcare advisor creating user-friendly self-assessment questionnaires." },
-                    { role: "user", content: prompt }
-                ],
-                model: "openai/gpt-4.1",
-                temperature: 0.7
-            })
-        });
-
-        if (!response.ok) {
-            throw new Error(`API error: ${response.status} ${response.statusText}`);
-        }
-
-        const data = await response.json();
-        let html = data.choices[0].message.content;
+        const aiText = await callAI([
+            { role: "system", content: "You are a patient-centered healthcare advisor creating user-friendly self-assessment questionnaires." },
+            { role: "user", content: prompt }
+        ], 0.7);
+        let html = aiText;
 
         // Clean up the HTML
         html = html.replace(/```html/g, '').replace(/```/g, '').trim();
+        // Never trust model output: strip scripts, handlers and unsafe URLs
+        html = RV.sanitizeHTML(html);
         
         // Enhance the generated HTML with our styling
         html = enhanceQuestionnaireHTML(html);
@@ -493,7 +469,7 @@ async function generateQuestionnaire() {
 
     } catch (error) {
         console.error("Error generating questionnaire:", error);
-        updateStatusIndicator('Error generating questionnaire. Please try again.', true);
+        updateStatusIndicator((error && error.message && error.message.indexOf('limit') > -1) ? error.message : 'Error generating questionnaire. Please try again.', true);
         
         const loadingState = document.getElementById('loadingState');
         const configPanel = document.getElementById('configPanel');
@@ -996,14 +972,6 @@ async function evaluateClinicalData() {
         return;
     }
     
-    if (!githubToken) {
-        await fetchTokens();
-        if (!githubToken) {
-            alert("AI Service initializing. Please try again.");
-            return;
-        }
-    }
-    
     const filledData = scrapeFormData();
     
     if(filledData.length < 50) {
@@ -1048,28 +1016,11 @@ async function evaluateClinicalData() {
     `;
 
     try {
-        const response = await fetch(`${apiEndpoint}/chat/completions`, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                "Authorization": `Bearer ${githubToken}`
-            },
-            body: JSON.stringify({
-                messages: [
-                    { role: "system", content: "You are a senior rehabilitation consultant analyzing patient questionnaires." }, 
-                    { role: "user", content: prompt }
-                ],
-                model: "openai/gpt-4.1",
-                temperature: 0.5
-            })
-        });
-
-        if (!response.ok) {
-            throw new Error(`API error: ${response.status} ${response.statusText}`);
-        }
-
-        const data = await response.json();
-        const reportHtml = data.choices[0].message.content.replace(/```html/g, '').replace(/```/g, '');
+        const reportText = await callAI([
+            { role: "system", content: "You are a senior rehabilitation consultant analyzing patient questionnaires." },
+            { role: "user", content: prompt }
+        ], 0.5);
+        const reportHtml = RV.sanitizeHTML(reportText.replace(/```html/g, '').replace(/```/g, ''));
 
         // Create report with dismiss button
         if (evaluationReport) {
@@ -1077,7 +1028,7 @@ async function evaluateClinicalData() {
                 <div class="report-header" style="display:flex; justify-content:space-between; align-items:center; padding: 20px; background: linear-gradient(135deg, #00BCD4 0%, #28a745 100%); color: white; border-radius: 12px 12px 0 0;">
                     <div>
                         <h2 style="margin:0; font-size: 1.5em;"><i class="fas fa-clipboard-check"></i> Clinical Assessment Report</h2>
-                        <p style="margin:5px 0 0 0; opacity:0.9; font-size: 0.9em;">Generated for ${patientName.value}</p>
+                        <p style="margin:5px 0 0 0; opacity:0.9; font-size: 0.9em;">Generated for ${RV.esc(patientName.value)}</p>
                     </div>
                     <button id="dismissReportBtn" style="background:rgba(255,255,255,0.2); border:none; color:white; font-size:1.5rem; cursor:pointer; padding:5px 10px; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">&times;</button>
                 </div>
@@ -1124,7 +1075,7 @@ async function evaluateClinicalData() {
 
     } catch (error) {
         console.error("Error evaluating data:", error);
-        updateStatusIndicator('Error analyzing data. Please try again.', true);
+        updateStatusIndicator((error && error.message && error.message.indexOf('limit') > -1) ? error.message : 'Error analyzing data. Please try again.', true);
         
         if (evalLoading) evalLoading.style.display = 'none';
         if (evaluateBtn) {

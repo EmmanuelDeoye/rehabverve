@@ -1,7 +1,6 @@
-// verve.js — RehabVerve motion & interaction engine.
-// Background (aurora + live network canvas + perspective grid), reveal-on-scroll,
-// split-text headlines, 3D tilt + cursor spotlight, magnetic buttons, counters,
-// ripples, toasts, header behaviour, page transitions and the session intro.
+// verve.js — RehabVerve interaction engine (Neomorphic UI).
+// Scroll progress, reveal-on-scroll, split-text headlines, counters, press
+// feedback, toasts, header behaviour, page transitions and the session intro.
 (function () {
     'use strict';
 
@@ -32,102 +31,12 @@
     }
 
     /* ------------------------------------------------------------------ */
-    /* Background                                                           */
+    /* Scroll progress (the calm Neomorphic surface needs no animated bg)   */
     /* ------------------------------------------------------------------ */
     function background() {
-        const bg = document.createElement('div');
-        bg.className = 'vv-bg';
-        bg.setAttribute('aria-hidden', 'true');
-        bg.innerHTML = '<div class="vv-aurora"><i></i><i></i><i></i></div><canvas id="vv-net"></canvas><div class="vv-grid"></div><div class="vv-noise"></div>';
-        document.body.prepend(bg);
-
         const progress = document.createElement('div');
         progress.className = 'vv-progress';
         document.body.appendChild(progress);
-
-        if (finePointer && !reduced) {
-            const glow = document.createElement('div');
-            glow.className = 'vv-glow';
-            document.body.appendChild(glow);
-            let tx = innerWidth / 2, ty = innerHeight / 3, x = tx, y = ty;
-            addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; }, { passive: true });
-            (function loop() {
-                x += (tx - x) * 0.12; y += (ty - y) * 0.12;
-                glow.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-                requestAnimationFrame(loop);
-            })();
-        }
-
-        networkCanvas($('#vv-net'));
-    }
-
-    function networkCanvas(canvas) {
-        if (!canvas || !canvas.getContext) return;
-        const ctx = canvas.getContext('2d');
-        const COLORS = ['34,211,238', '139,92,246', '52,211,153'];
-        let w, h, dpr, pts = [], mouse = { x: -9999, y: -9999 }, running = true, raf;
-
-        function resize() {
-            dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-            w = canvas.clientWidth; h = canvas.clientHeight;
-            canvas.width = w * dpr; canvas.height = h * dpr;
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            const n = Math.max(22, Math.min(78, Math.round((w * h) / 17000)));
-            pts = Array.from({ length: n }, () => ({
-                x: Math.random() * w, y: Math.random() * h,
-                vx: (Math.random() - 0.5) * 0.28, vy: (Math.random() - 0.5) * 0.28,
-                r: Math.random() * 1.4 + 0.6,
-                c: COLORS[Math.floor(Math.random() * COLORS.length)],
-                p: Math.random() * Math.PI * 2
-            }));
-        }
-
-        function frame() {
-            ctx.clearRect(0, 0, w, h);
-            const LINK = w < 600 ? 95 : 130;
-            for (let i = 0; i < pts.length; i++) {
-                const a = pts[i];
-                a.x += a.vx; a.y += a.vy; a.p += 0.02;
-                if (a.x < -20) a.x = w + 20; else if (a.x > w + 20) a.x = -20;
-                if (a.y < -20) a.y = h + 20; else if (a.y > h + 20) a.y = -20;
-
-                const mdx = mouse.x - a.x, mdy = mouse.y - a.y, md = Math.hypot(mdx, mdy);
-                if (md < 170) {
-                    a.x += mdx * 0.004; a.y += mdy * 0.004;
-                    ctx.strokeStyle = `rgba(${a.c},${(1 - md / 170) * 0.5})`;
-                    ctx.lineWidth = 0.8;
-                    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
-                }
-                for (let j = i + 1; j < pts.length; j++) {
-                    const b = pts[j];
-                    const dx = a.x - b.x, dy = a.y - b.y;
-                    if (Math.abs(dx) > LINK || Math.abs(dy) > LINK) continue;
-                    const d = Math.hypot(dx, dy);
-                    if (d < LINK) {
-                        ctx.strokeStyle = `rgba(${a.c},${(1 - d / LINK) * 0.22})`;
-                        ctx.lineWidth = 0.6;
-                        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-                    }
-                }
-                const glow = 0.55 + Math.sin(a.p) * 0.35;
-                ctx.fillStyle = `rgba(${a.c},${glow})`;
-                ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctx.fill();
-            }
-            if (running && !reduced) raf = requestAnimationFrame(frame);
-        }
-
-        resize();
-        let rt;
-        addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { resize(); if (reduced) frame(); }, 200); });
-        if (finePointer) {
-            addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
-            document.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; });
-        }
-        document.addEventListener('visibilitychange', () => {
-            running = !document.hidden;
-            if (running && !reduced) { cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); }
-        });
-        frame();
     }
 
     /* ------------------------------------------------------------------ */
@@ -241,7 +150,7 @@
     function enhanceCard(el) {
         if (el.__vvCard) return;
         el.__vvCard = true;
-        el.classList.add('vv-tilt');
+        el.classList.add('vv-tilt');  // kept as a hook for CSS hover styling
         const siblings = el.parentElement ? Array.from(el.parentElement.children) : [];
         el.style.setProperty('--i', Math.max(0, siblings.indexOf(el)) % 8);
         reveal(el);
@@ -289,35 +198,9 @@
     }
 
     /* ------------------------------------------------------------------ */
-    /* Tilt + spotlight, magnetic, ripple                                   */
+    /* Press feedback                                                       */
     /* ------------------------------------------------------------------ */
-    function pointerFX() {
-        if (!finePointer || reduced) return;
-        let active = null;
-        document.addEventListener('pointermove', e => {
-            const card = e.target.closest && e.target.closest('.vv-tilt');
-            if (active && active !== card) { active.style.transform = ''; active = null; }
-            if (!card) return;
-            const r = card.getBoundingClientRect();
-            const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
-            card.style.setProperty('--mx', `${px * 100}%`);
-            card.style.setProperty('--my', `${py * 100}%`);
-            if (card.hasAttribute('data-flat')) return;
-            const max = r.width > 520 ? 3 : 7;
-            card.style.transform = `perspective(900px) rotateX(${(0.5 - py) * max}deg) rotateY(${(px - 0.5) * max}deg) translateY(-4px)`;
-            active = card;
-        }, { passive: true });
-        document.addEventListener('pointerleave', () => { if (active) active.style.transform = ''; active = null; });
-
-        $$('.vv-magnetic').forEach(el => {
-            el.addEventListener('pointermove', e => {
-                const r = el.getBoundingClientRect();
-                const x = e.clientX - (r.left + r.width / 2), y = e.clientY - (r.top + r.height / 2);
-                el.style.transform = `translate(${x * 0.22}px, ${y * 0.3}px)`;
-            });
-            el.addEventListener('pointerleave', () => { el.style.transform = ''; });
-        });
-    }
+    function pointerFX() { /* Neomorphic cards respond with CSS only (raised -> pressed) */ }
 
     function ripples() {
         document.addEventListener('pointerdown', e => {
@@ -415,7 +298,7 @@
         setupReveal();
         splitText();
         pointerFX();
-        ripples();
+        // ripples() removed — Neomorphic buttons use pressed states instead
         counters();
         navigation();
     }

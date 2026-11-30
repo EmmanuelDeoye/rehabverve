@@ -104,26 +104,58 @@ function loadBlogPost() {
     });
 }
 
+// Keep search/social metadata in step with the article being shown
+function setArticleMeta(blogPost, blogId) {
+    const url = 'https://www.rehabverve.com.ng/fullgist.html?id=' + encodeURIComponent(blogId);
+    const desc = String(blogPost.description || blogPost.content || '').replace(/\s+/g, ' ').trim().slice(0, 155);
+    const set = (selector, attr, value) => {
+        let el = document.head.querySelector(selector);
+        if (!el) {
+            el = document.createElement(selector.startsWith('link') ? 'link' : 'meta');
+            const m = selector.match(/\[(name|property|rel)="([^"]+)"\]/);
+            if (m) el.setAttribute(m[1], m[2]);
+            document.head.appendChild(el);
+        }
+        el.setAttribute(attr, value);
+    };
+    set('link[rel="canonical"]', 'href', url);
+    set('meta[property="og:url"]', 'content', url);
+    set('meta[property="og:title"]', 'content', document.title);
+    set('meta[property="og:type"]', 'content', 'article');
+    set('meta[name="twitter:title"]', 'content', document.title);
+    if (desc) {
+        set('meta[name="description"]', 'content', desc);
+        set('meta[property="og:description"]', 'content', desc);
+        set('meta[name="twitter:description"]', 'content', desc);
+    }
+    const img = RV.safeUrl(blogPost.img, '');
+    if (/^https:\/\//i.test(img)) {
+        set('meta[property="og:image"]', 'content', img);
+        set('meta[name="twitter:image"]', 'content', img);
+    }
+}
+
 // Function to display blog post content
 function displayBlogPost(blogPost, blogId) {
     const blogDetailsContainer = document.getElementById('blog-details-container');
     
     // Format content with proper HTML structure
-    const formattedContent = formatBlogContent(blogPost.content || '');
+    const formattedContent = formatBlogContent(RV.sanitizeHTML(blogPost.content || ''));
     
     const words = String(blogPost.content || '').split(/\s+/).length;
-    document.title = `${blogPost.title} — RehabVerve`;
+    document.title = `${String(blogPost.title || 'Article')} — RehabVerve`;
+    setArticleMeta(blogPost, blogId);
     blogDetailsContainer.innerHTML = `
         <header class="article-hero">
-            <img src="${blogPost.img || 'assets/img/blog-placeholder.jpg'}" alt="${blogPost.title}" class="blog-header-image" onerror="this.src='assets/img/blog-placeholder.jpg'">
+            <img src="${RV.esc(RV.safeUrl(blogPost.img, 'assets/img/blog-placeholder.jpg'))}" alt="${RV.esc(blogPost.title)}" class="blog-header-image" onerror="this.src='assets/img/blog-placeholder.jpg'">
             <div class="article-hero-body">
                 <a href="blogs.html" class="article-back"><i class='bx bx-arrow-back'></i> Health news</a>
-                <h1 class="blog-title">${blogPost.title}</h1>
+                <h1 class="blog-title">${RV.esc(blogPost.title)}</h1>
                 <div class="blog-meta">
-                    <span class="blog-author"><i class='bx bx-user-circle'></i>${blogPost.author || 'RehabVerve Team'}</span>
+                    <span class="blog-author"><i class='bx bx-user-circle'></i>${RV.esc(blogPost.author || 'RehabVerve Team')}</span>
                     <span class="blog-date"><i class='bx bx-calendar'></i>${formatDate(blogPost.timestamp)}</span>
                     <span class="blog-read"><i class='bx bx-time-five'></i>${Math.max(1, Math.round(words / 220))} min read</span>
-                    ${blogPost.category ? `<span class="blog-category"><i class='bx bx-purchase-tag'></i>${blogPost.category}</span>` : ''}
+                    ${blogPost.category ? `<span class="blog-category"><i class='bx bx-purchase-tag'></i>${RV.esc(blogPost.category)}</span>` : ''}
                 </div>
             </div>
         </header>
@@ -262,16 +294,22 @@ function displayRelatedPosts(relatedPosts) {
         return;
     }
     
-    relatedPostsGrid.innerHTML = relatedPosts.map(post => `
-        <div class="related-post-card" onclick="window.location.href='fullgist.html?id=${post.id}'">
-            <img src="${post.img || 'assets/img/blog-placeholder.jpg'}" alt="${post.title}">
+    relatedPostsGrid.innerHTML = relatedPosts.map(post => {
+        const href = 'fullgist.html?id=' + encodeURIComponent(post.id);
+        return `
+        <div class="related-post-card" data-href="${RV.esc(href)}">
+            <img src="${RV.esc(RV.safeUrl(post.img, 'assets/img/blog-placeholder.jpg'))}" alt="${RV.esc(post.title)}">
             <div class="related-post-content">
-                <h4 class="related-post-title">${post.title}</h4>
-                <p class="related-post-excerpt">${String(post.description || '').substring(0, 120)}</p>
-                <a href="fullgist.html?id=${post.id}" class="read-more-btn">Read More</a>
+                <h4 class="related-post-title">${RV.esc(post.title)}</h4>
+                <p class="related-post-excerpt">${RV.esc(String(post.description || '').substring(0, 120))}</p>
+                <a href="${RV.esc(href)}" class="read-more-btn">Read More</a>
             </div>
-        </div>
-    `).join('');
+        </div>`;
+    }).join('');
+
+    relatedPostsGrid.querySelectorAll('.related-post-card').forEach(card => {
+        card.addEventListener('click', () => { window.location.href = card.dataset.href; });
+    });
 }
 
 // Function to set up social sharing

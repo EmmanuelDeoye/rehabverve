@@ -4,6 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>RehabVerve — The Rehabilitation Network</title>
+    <!-- SEO / social -->
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.rehabverve.com.ng/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="RehabVerve">
+    <meta property="og:title" content="RehabVerve — The Rehabilitation Network">
+    <meta property="og:description" content="Find verified rehabilitation professionals and care centers, book secure teletherapy, and get AI-assisted assessments — all in one network.">
+    <meta property="og:image" content="https://www.rehabverve.com.ng/assets/img/og-card.png">
+    <meta property="og:locale" content="en_NG">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="RehabVerve — The Rehabilitation Network">
+    <meta name="twitter:description" content="Find verified rehabilitation professionals and care centers, book secure teletherapy, and get AI-assisted assessments — all in one network.">
+    <meta name="twitter:image" content="https://www.rehabverve.com.ng/assets/img/og-card.png">
+    <meta property="og:url" content="https://www.rehabverve.com.ng/">
+    <link rel="apple-touch-icon" href="/assets/img/icon-192.png">
+
     <meta name="description" content="Find verified rehabilitation professionals and care centers, book secure teletherapy, and get AI-assisted assessments — all in one network.">
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
     <link rel="stylesheet" href="assets/css/styles.css">
@@ -13,10 +29,46 @@
 
     <!-- PWA -->
     <link rel="manifest" href="/manifest.json">
-    <meta name="theme-color" content="#050816">
+    <meta name="theme-color" content="#e4e9f1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="RehabVerve">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.rehabverve.com.ng/#org",
+      "name": "RehabVerve",
+      "url": "https://www.rehabverve.com.ng/",
+      "logo": "https://www.rehabverve.com.ng/assets/img/icon-512.png",
+      "description": "A rehabilitation network connecting families with verified therapists and care centers in Nigeria.",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "email": "rehabverve@gmail.com",
+        "availableLanguage": "English"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.rehabverve.com.ng/#website",
+      "url": "https://www.rehabverve.com.ng/",
+      "name": "RehabVerve",
+      "publisher": {
+        "@id": "https://www.rehabverve.com.ng/#org"
+      },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://www.rehabverve.com.ng/professionals.html?q={search_term_string}&category=All",
+        "query-input": "required name=search_term_string"
+      }
+    }
+  ]
+}
+    </script>
+    <link rel="stylesheet" href="assets/css/neo.css">
 </head>
 <body class="page-home">
 
@@ -30,17 +82,10 @@
 
                 <form class="hx-search" action="professionals.html" method="get" role="search" data-reveal>
                     <i class='bx bx-search'></i>
-                    <input type="search" name="q" placeholder="Search specialists, e.g. speech therapist" aria-label="Search professionals">
+                    <input type="search" name="q" placeholder="e.g. speech therapist" aria-label="Search professionals">
                     <input type="hidden" name="category" value="All">
                     <button type="submit" class="vv-btn vv-btn--primary vv-btn--sm">Search</button>
                 </form>
-
-                <div class="hx-chips" data-stagger>
-                    <a class="vv-chip" href="professionals.html?category=Physiotherapist"><i class='bx bx-body'></i>Physiotherapy</a>
-                    <a class="vv-chip" href="professionals.html?category=Speech"><i class='bx bx-message-rounded-dots'></i>Speech</a>
-                    <a class="vv-chip" href="professionals.html?category=Occupational"><i class='bx bx-brush'></i>Occupational</a>
-                    <a class="vv-chip" href="professionals.html?category=Psychologist"><i class='bx bx-brain'></i>Psychology</a>
-                </div>
 
                 <div class="hx-cta" data-reveal>
                     <a href="teletherapy.html" class="vv-btn vv-btn--primary vv-btn--lg vv-magnetic"><i class='bx bx-video'></i> Book teletherapy</a>
@@ -54,32 +99,44 @@
                 </dl>
             </div>
 
-            <!-- Holographic network projection -->
-            <div class="hx-visual" aria-hidden="true" data-reveal="zoom">
-                <div class="orbit-stage">
-                    <div class="orbit-floor"></div>
-                    <div class="orbit-core">
-                        <span class="core-ring r1"></span><span class="core-ring r2"></span><span class="core-ring r3"></span>
-                        <span class="core-logo" id="core-logo"></span>
+            <!-- Care Finder: three quick choices, straight to the right place -->
+            <aside class="care-finder" aria-labelledby="cf-title" data-reveal="zoom">
+                <header class="cf-head">
+                    <span class="cf-badge" aria-hidden="true"><i class='bx bx-compass'></i></span>
+                    <div>
+                        <h2 id="cf-title">Find your care</h2>
+                        <p>Two quick choices — we’ll take you to the right place.</p>
                     </div>
-                    <div class="orbit o1"><div class="orbit-spin" id="orbit-1"></div></div>
-                    <div class="orbit o2"><div class="orbit-spin" id="orbit-2"></div></div>
-                    <div class="orbit o3"><div class="orbit-spin" id="orbit-3"></div></div>
-                </div>
-                <div class="float-card fc-1">
-                    <span class="fc-icon"><i class='bx bx-video'></i></span>
-                    <div><strong>Session starting</strong><small>Speech therapy · 10:30</small></div>
-                    <span class="live-dot"></span>
-                </div>
-                <div class="float-card fc-2">
-                    <span class="fc-icon green"><i class='bx bx-target-lock'></i></span>
-                    <div><strong>Specialist matched</strong><small>98% fit for your goals</small></div>
-                </div>
-                <div class="float-card fc-3">
-                    <span class="fc-icon violet"><i class='bx bxs-badge-check'></i></span>
-                    <div><strong>Licensed &amp; verified</strong><small>Every professional reviewed</small></div>
-                </div>
-            </div>
+                </header>
+
+                <form id="care-finder" class="cf-form" novalidate>
+                    <fieldset class="cf-step">
+                        <legend><span>1</span> What do you need help with?</legend>
+                        <div class="cf-options">
+                            <label class="cf-opt"><input type="radio" name="need" value="Physiotherapist" checked><span class="cf-face"><i class='bx bx-body'></i>Physiotherapy</span></label>
+                            <label class="cf-opt"><input type="radio" name="need" value="Speech"><span class="cf-face"><i class='bx bx-message-rounded-dots'></i>Speech</span></label>
+                            <label class="cf-opt"><input type="radio" name="need" value="Occupational"><span class="cf-face"><i class='bx bx-brush'></i>Occupational</span></label>
+                            <label class="cf-opt"><input type="radio" name="need" value="Psychologist"><span class="cf-face"><i class='bx bx-brain'></i>Psychology</span></label>
+                            <label class="cf-opt"><input type="radio" name="need" value="Behavioural"><span class="cf-face"><i class='bx bx-happy-alt'></i>Behavioural</span></label>
+                            <label class="cf-opt"><input type="radio" name="need" value="Prosthesis and Orthosis"><span class="cf-face"><i class='bx bx-accessibility'></i>Prosthetics</span></label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="cf-step">
+                        <legend><span>2</span> How would you like care?</legend>
+                        <div class="cf-seg">
+                            <label><input type="radio" name="mode" value="specialist" checked><span><i class='bx bx-user-check'></i>Specialist</span></label>
+                            <label><input type="radio" name="mode" value="online"><span><i class='bx bx-video'></i>Online</span></label>
+                            <label><input type="radio" name="mode" value="center"><span><i class='bx bx-buildings'></i>Center</span></label>
+                        </div>
+                    </fieldset>
+
+                    <p class="cf-hint" id="cf-hint" role="status" aria-live="polite">Verified professionals, ready to help.</p>
+
+                    <button type="submit" class="vv-btn vv-btn--primary vv-btn--lg vv-btn--block" id="cf-go">Show me options <i class='bx bx-right-arrow-alt'></i></button>
+                    <p class="cf-note"><i class='bx bx-shield-quarter'></i> Verified professionals · Private &amp; secure</p>
+                </form>
+            </aside>
         </div>
     </section>
 
@@ -193,7 +250,7 @@
     <section id="courses-section" style="display:none;">
         <h4>Online Courses</h4>
         <div class="courses-container"></div>
-        <a href="courses.html"><button id="view-more-courses">View More Courses</button></a>
+        
     </section>
 
     <!-- ===================== AI ASSESSMENT ===================== -->
@@ -282,7 +339,7 @@
     </section>
 
     <!-- Floating quick action -->
-    <a href="ai.html" class="floating-ai-button" style="display: none;">
+    <a href="assessment.html" class="floating-ai-button" style="display: none;">
         <i class='bx bx-brain'></i>
         <span class="ai-button-text">AI Assistant</span>
     </a>
