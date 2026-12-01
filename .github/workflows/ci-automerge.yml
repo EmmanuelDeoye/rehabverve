@@ -1,0 +1,53 @@
+# Checks every pull request, and automatically merges pull requests opened from this
+# repository's own `claude/*` or `ccr-*` branches into `main` once the checks pass.
+# Merging to main publishes the site, so the checks (scripts/check.js) are the safety net.
+#
+# To turn auto-merge off: delete the `automerge` job, or set the repository variable
+# AUTO_MERGE to "off" (Settings -> Secrets and variables -> Actions -> Variables).
+name: Checks and auto-merge
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Site checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: JS syntax, JSON, local links, sitemap
+        run: node scripts/check.js
+
+  automerge:
+    name: Auto-merge to main
+    needs: checks
+    runs-on: ubuntu-latest
+    if: >
+      vars.AUTO_MERGE != 'off' &&
+      github.event.pull_request.draft == false &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      (startsWith(github.event.pull_request.head.ref, 'claude/') || startsWith(github.event.pull_request.head.ref, 'ccr-'))
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Merge the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh pr merge "$PR" --repo "$REPO" --merge \
+            || echo "Could not merge automatically (conflict or branch protection) - merge it manually."
