@@ -1,5 +1,6 @@
 # Checks every pull request, and automatically merges pull requests opened from this
-# repository's own `claude/*` or `ccr-*` branches into `main` once the checks pass.
+# repository's own `ccr-*` branches into `main` once the checks pass.
+# (`claude/*` branches are deliberately NOT auto-merged: they are reviewed and merged by hand.)
 # Merging to main publishes the site, so the checks (scripts/check.js) are the safety net.
 #
 # To turn auto-merge off: delete the `automerge` job, or set the repository variable
@@ -38,7 +39,7 @@ jobs:
       vars.AUTO_MERGE != 'off' &&
       github.event.pull_request.draft == false &&
       github.event.pull_request.head.repo.full_name == github.repository &&
-      (startsWith(github.event.pull_request.head.ref, 'claude/') || startsWith(github.event.pull_request.head.ref, 'ccr-'))
+      startsWith(github.event.pull_request.head.ref, 'ccr-')
     permissions:
       contents: write
       pull-requests: write
