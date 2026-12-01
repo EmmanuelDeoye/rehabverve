@@ -32,15 +32,14 @@
         return pageMap[page] || 'other';
     }
 
+    // The RehabVerve logo (assets/img/logo.png). Resolved from this script's own URL so it
+    // also works on nested paths such as the 404 page.
+    const LOGO_SRC = (function () {
+        try { return new URL('../img/logo.png', document.currentScript.src).href; }
+        catch (e) { return 'assets/img/logo.png'; }
+    })();
     function logoSVG() {
-        return `<svg viewBox="0 0 40 40" aria-hidden="true">
-            <defs><linearGradient id="vv-logo-g" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#22d3ee"/><stop offset=".55" stop-color="#8b5cf6"/><stop offset="1" stop-color="#34d399"/>
-            </linearGradient></defs>
-            <rect x="2" y="2" width="36" height="36" rx="11" fill="url(#vv-logo-g)"/>
-            <rect x="2.5" y="2.5" width="35" height="35" rx="10.5" fill="none" stroke="rgba(255,255,255,.35)"/>
-            <path class="pulse" d="M8 21h5.5l3-7.5 5 15 4-10h6.5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>`;
+        return `<img src="${LOGO_SRC}" alt="" width="40" height="40" decoding="async">`;
     }
     window.vvLogoSVG = logoSVG;
 

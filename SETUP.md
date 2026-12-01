@@ -35,6 +35,32 @@ The client calls `https://us-central1-tolexars-ac868.cloudfunctions.net/aiChat`
 (`AI_PROXY_URL` at the top of `assets/js/assessment.js`). Signed-in users get 30 requests/hour,
 anonymous visitors 8/hour (per IP). Change `LIMITS` in `functions/index.js` to taste.
 
+## 2b. AI blog images for the admin page (`generateBlogImage`)
+
+The admin editor should generate a real image from the article instead of picking a stock photo.
+
+```bash
+firebase functions:secrets:set OPENAI_API_KEY        # paste your OpenAI key when prompted (never in chat/repo)
+firebase deploy --only functions:generateBlogImage
+```
+
+Who counts as an admin (any one of these):
+* the Firebase `admin` custom claim, or
+* `admins/<uid>: true` in the Realtime Database, or
+* a verified email listed in `ADMIN_EMAILS=you@example.com,other@example.com` in `functions/.env`.
+
+How it works: the title/summary/category/opening text are turned into one concrete photo description
+(`gpt-4o-mini`), rendered by `gpt-image-1` (1536x1024, no text), saved to Storage under `blog-images/`,
+and a download URL is returned. Limit: 20 images per admin per hour. Override models with
+`OPENAI_IMAGE_MODEL` / `OPENAI_PROMPT_MODEL` in `functions/.env`. Typical cost is a few cents per image.
+
+In the admin page (`#/admin`), load `assets/js/ai-image.js` and replace the random-image code with:
+
+```js
+const { url } = await RV.generateBlogImage({ title, summary, category, content });
+post.img = url;   // save this on the blogPosts record as before
+```
+
 ## 3. Realtime Database rules to merge
 
 Merge these into your existing rules (don't replace the file). They keep AI keys and rate-limit
@@ -45,6 +71,7 @@ counters private, and let anyone *create* a booking but never read or edit one.
   "rules": {
     "tokens":     { ".read": false, ".write": false },
     "rateLimits": { ".read": false, ".write": false },
+    "admins":     { ".read": false, ".write": false },
 
     "bookings": {
       ".read": "auth != null && auth.token.admin === true",
