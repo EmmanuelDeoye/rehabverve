@@ -175,8 +175,27 @@
         if (back) back.hidden = !current || (current.name === '' && current.depth === 0);
     }
 
-    function setMeta(cfg) {
+    // Search engines index the address pages (tools/seo), not the #/ screens, so each screen points at its
+    // address-page twin (canonical) and private or personal screens ask not to be indexed.
+    const TWIN = { '': '/', professionals: '/professionals/', centers: '/rehabilitation-centers/', teletherapy: '/online-therapy/', classes: '/kids-online-classes/', updates: '/updates/', assessment: '/ai-health-check/', privacy: '/privacy/', terms: '/terms/' };
+    const PRIVATE = new Set(['settings', 'admin', 'signin', 'forgot-password', 'intake', 'join', '404', 'profile', 'class', 'article']);
+    const DESC = {
+        '': 'Find verified occupational therapists, physiotherapists, speech therapists, psychologists and counsellors in Nigeria. Book home visits, rehab centers, private online therapy and kids\' classes.',
+        professionals: 'Compare verified rehab and mental health professionals by need, location, fees, home visits and online sessions, then book.',
+        centers: 'Find rehabilitation centers, clinics, special schools and mobile rehab services across Nigeria and Africa.',
+        teletherapy: 'Private online therapy for mental health, behaviour and substance use with licensed therapists, evenings and weekends.',
+        classes: 'Small live online classes and private tutors for children who learn differently.',
+        updates: 'Rehabilitation, therapy and mental health news, research summaries and practical guides.',
+        assessment: 'A free guided AI check that suggests which type of professional to see. Not a diagnosis.'
+    };
+    function setMeta(cfg, name) {
         document.title = cfg.title.includes('RehabVerve') ? cfg.title : `${cfg.title} — RehabVerve`;
+        const set = (sel, attr, value) => { const el = document.querySelector(sel); if (el && value != null) el.setAttribute(attr, value); };
+        const key = name || '';
+        if (DESC[key]) { set('meta[name="description"]', 'content', DESC[key]); set('meta[property="og:description"]', 'content', DESC[key]); }
+        set('meta[property="og:title"]', 'content', document.title);
+        set('link[rel="canonical"]', 'href', `${location.origin}${TWIN[key] || '/'}`);
+        set('meta[name="robots"]', 'content', PRIVATE.has(key) ? 'noindex, follow' : 'index, follow, max-image-preview:large');
     }
 
     async function render() {
@@ -209,7 +228,7 @@
         showBack();
         RV.route = current;
         RV.params = new URLSearchParams(r.params);
-        setMeta(cfg);
+        setMeta(cfg, r.name);
         if (RV.markNav) RV.markNav(cfg.page, cfg.footer !== false);
         document.body.dataset.route = r.name || 'home';
         document.body.classList.add('is-loading');

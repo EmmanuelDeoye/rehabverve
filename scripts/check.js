@@ -7,6 +7,7 @@
 //   5. every file the service worker pre-caches exists
 //   6. the sitemap only lists addresses that exist
 //   7. assets/js/care-guide.js is in sync with functions/care.js
+//   8. the search-engine pages (tools/seo) are valid and up to date
 // Run: node scripts/check.js
 const fs = require('fs');
 const path = require('path');
@@ -74,6 +75,8 @@ function refExists(fromFile, ref) {
     const base = target.startsWith('/') ? path.join(root, target) : path.join(inFragment ? root : path.dirname(fromFile), target);
     if (fs.existsSync(base) && fs.statSync(base).isFile()) return true;
     if (fs.existsSync(base + '.html')) return true;
+    // a folder address such as /occupational-therapists/ is served from its index.html
+    if (fs.existsSync(path.join(base, 'index.html'))) return true;
     return false;
 }
 const REF = /\b(?:href|src)\s*=\s*["']([^"']+)["']/gi;
@@ -100,9 +103,40 @@ if (exists('sw.js')) {
 // 6. Sitemap
 if (exists('sitemap.xml')) {
     for (const m of read('sitemap.xml').matchAll(/<loc>https?:\/\/[^/]+(\/[^<]*)<\/loc>/g)) {
-        const p = m[1] === '/' ? 'index.html' : m[1].replace(/^\//, '');
+        const p = m[1] === '/' ? 'index.html' : m[1].endsWith('/') ? m[1].replace(/^\//, '') + 'index.html' : m[1].replace(/^\//, '');
         if (!exists(p) && !exists(p + '.html')) errors.push(`sitemap.xml lists a page that does not exist: ${m[1]}`);
     }
+}
+
+// 8. Search-engine pages (tools/seo): every sitemap page has a unique title and description, one h1,
+//    the right canonical address, valid structured data, and images with alt text
+if (exists('sitemap.xml')) {
+    const titles = new Map(), descs = new Map();
+    for (const m of read('sitemap.xml').matchAll(/<loc>https?:\/\/[^/]+(\/[^<]*)<\/loc>/g)) {
+        const urlPath = m[1];
+        if (urlPath === '/') continue;
+        const file = urlPath.replace(/^\//, '') + (urlPath.endsWith('/') ? 'index.html' : '');
+        if (!exists(file)) continue; // already reported by check 6
+        const html = read(file);
+        const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || '';
+        const desc = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '';
+        const canon = (html.match(/<link rel="canonical" href="([^"]*)"/) || [])[1] || '';
+        if (!title || title.length > 75) errors.push(`${file}: title missing or longer than 75 characters`);
+        if (desc.length < 50 || desc.length > 170) errors.push(`${file}: description should be 50-170 characters (is ${desc.length})`);
+        if (canon !== 'https://www.rehabverve.com.ng' + urlPath) errors.push(`${file}: canonical is "${canon}", expected "https://www.rehabverve.com.ng${urlPath}"`);
+        if ((html.match(/<h1[\s>]/g) || []).length !== 1) errors.push(`${file}: needs exactly one <h1>`);
+        if (titles.has(title)) errors.push(`${file}: same title as ${titles.get(title)}`); else titles.set(title, file);
+        if (descs.has(desc)) errors.push(`${file}: same description as ${descs.get(desc)}`); else descs.set(desc, file);
+        for (const j of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+            try { JSON.parse(j[1]); } catch (e) { errors.push(`${file}: invalid JSON-LD (${e.message})`); }
+        }
+        for (const im of html.matchAll(/<img\b[^>]*>/g)) if (!/\balt=/.test(im[0])) errors.push(`${file}: image without alt text`);
+    }
+}
+// The pages written by tools/seo from fixed content are up to date
+if (exists('tools/seo/build-seo.js')) {
+    try { execFileSync(process.execPath, ['tools/seo/build-seo.js', '--check'], { cwd: root, stdio: 'pipe' }); }
+    catch (e) { errors.push(String(e.stderr || e.stdout || 'SEO pages out of date').split('\n').filter(Boolean).slice(0, 3).join(' ')); }
 }
 
 // 7. The browser-side copy of the care chat's instructions matches functions/care.js

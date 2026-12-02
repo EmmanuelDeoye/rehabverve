@@ -3,7 +3,7 @@
 // (cheap 304s); the offline cache is only a fallback. Firebase data is never cached here.
 // When this file changes, the app shows a "New version available" button (assets/js/updater.js)
 // and the update applies when the visitor taps it.
-const CACHE_NAME = 'rehabverve-v13-neo';
+const CACHE_NAME = 'rehabverve-v14-neo';
 const STATIC_ASSETS = [
     './',
     'index.html',
@@ -22,6 +22,8 @@ const STATIC_ASSETS = [
     'assets/css/neo.css',
     'assets/js/theme.js',
     'assets/js/data.js',
+    'assets/js/slug.js',
+    'assets/js/seo-links.js',
     'assets/js/app.js',
     'assets/js/router.js',
     'assets/js/motion.js',

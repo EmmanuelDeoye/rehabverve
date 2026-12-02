@@ -40,4 +40,6 @@ database.rules.json    generated from tools/build-rules.js — run `npm run rule
 storage.rules          file upload rules
 functions/             Cloud Functions (AI assistant, admin claim, rating totals)
 tests/rules.test.js    security tests — run `npm test`
+tools/seo/             generator for the crawlable search-engine pages, sitemap and feed (see docs/SETUP.md, SEO)
+*/index.html           generated pages such as /occupational-therapists/, /conditions/…, /locations/… (do not edit by hand)
 ```
