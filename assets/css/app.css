@@ -422,7 +422,7 @@ button { cursor: pointer; }
 .rail::-webkit-scrollbar { display: none; }
 @media (max-width: 640px) { .rail { grid-auto-columns: 80vw; gap: 12px; } }
 .rail > * { scroll-snap-align: start; }
-.rail, .chips.scroll, .chips.quick, .spotlight-track { position: relative; } /* keeps hidden labels inside the scroller */
+.rail, .chips.scroll, .chips.quick { position: relative; } /* keeps hidden labels inside the scroller */
 @media (min-width: 1212px) { .rail { padding-left: calc((100vw - var(--container)) / 2 + 16px); } }
 
 .card { background: var(--surface); border: 1px solid var(--card-border); border-radius: var(--radius); box-shadow: var(--shadow); }
@@ -699,18 +699,7 @@ dialog.modal::backdrop { background: rgba(2, 6, 23, .55); }
 .ad-card p { margin: 0; font-size: .9rem; color: var(--muted); }
 .ad-card.no-img { grid-template-columns: 1fr; }
 
-/* ---------- spotlight carousel ---------- */
-.spotlight { position: relative; }
-.spotlight-track { display: grid; grid-auto-flow: column; grid-auto-columns: 100%; overflow-x: auto; scroll-snap-type: x mandatory; border-radius: var(--radius-lg); scrollbar-width: none; box-shadow: var(--shadow); }
-.spotlight-track::-webkit-scrollbar { display: none; }
-.slide { scroll-snap-align: start; position: relative; aspect-ratio: 3 / 1; background: var(--surface-2); color: #fff; display: block; }
-.slide img { width: 100%; height: 100%; object-fit: cover; }
-.slide .slide-copy { position: absolute; inset: auto 0 0 0; padding: 20px 24px; background: linear-gradient(transparent, rgba(0, 0, 0, .7)); }
-.slide h3 { color: #fff; margin: 0 0 4px; font-size: 1.3rem; }
-.slide p { margin: 0; opacity: .9; }
-.spotlight-nav { position: absolute; right: 12px; bottom: 12px; display: flex; gap: 6px; }
-.spotlight-nav button { width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .95); color: #111; font-size: 1.3rem; display: grid; place-items: center; box-shadow: var(--shadow); }
-@media (max-width: 640px) { .slide { aspect-ratio: 4 / 3; } }
+
 
 /* ---------- profile ---------- */
 .profile-hero { padding: 28px 0; background: var(--hero-glow); }

@@ -37,7 +37,7 @@
         const teaching = classes.filter(c => c.tutorId === s.user.uid);
         if (teaching.length) {
             $('#teaching').hidden = false;
-            $('#teaching-list').innerHTML = teaching.map(c => cards.klass(c, { action: `<a class="btn btn-sm btn-primary" href="#/class?id=${encodeURIComponent(c.id)}">Manage</a>` })).join('');
+            $('#teaching-list').innerHTML = teaching.map(c => cards.klass(c, { action: `<a class="vv-btn vv-btn--primary vv-btn--sm" href="#/class?id=${encodeURIComponent(c.id)}">Manage</a>` })).join('');
         }
         const mine = RV.list((await fb.db.ref('userEnrollments/' + s.user.uid).once('value').catch(() => null))?.val());
         if (!mine.length) return;

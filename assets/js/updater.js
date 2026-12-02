@@ -14,7 +14,7 @@
 
     const CHECK_EVERY = 15 * 60 * 1000;   // background check interval
     const MIN_GAP = 60 * 1000;            // never check more often than this
-    const MAX_ASSETS = 24;
+    const MAX_ASSETS = 90;
 
     let reg = null;
     let lastCheck = 0;

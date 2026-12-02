@@ -6,7 +6,7 @@
     const host = $('#article');
     const id = RV.params.get('id');
     const notFound = () => {
-        host.innerHTML = `<div class="empty"><i class='bx bx-news'></i><h2>Update not found</h2><p>It may have been moved or removed.</p><a class="btn btn-primary" href="#/updates">Back to updates</a></div>`;
+        host.innerHTML = `<div class="no-results"><i class='bx bx-news'></i><h2>Story not found</h2><p>It may have been moved or removed.</p><a class="vv-btn vv-btn--primary" href="#/updates">Back to health news</a></div>`;
     };
     if (!id || !fb) { notFound(); return; }
 
@@ -34,19 +34,24 @@
         ];
 
         host.innerHTML = `
-            <a href="#/updates" class="btn btn-sm btn-ghost"><i class='bx bx-arrow-back'></i> Rehab updates</a>
-            ${post.category ? `<span class="eyebrow" style="display:block;margin-top:16px">${esc(post.category)}</span>` : ''}
-            <h1>${esc(post.title || 'Untitled')}</h1>
-            <p class="muted">${esc(post.author || 'RehabVerve Team')} · ${esc(RV.date(post.timestamp) || 'Recent')} · ${Math.max(1, Math.round(words / 220))} min read</p>
-            <img class="article-cover" src="${esc(RV.img(post.img, 'assets/img/blog-placeholder.jpg'))}" alt="" onerror="this.src='assets/img/blog-placeholder.jpg'">
-            <div class="prose" id="content">${RV.richText(post.content || post.description || '')}</div>
-            <div class="ad-slot mt-3" data-ad-slot="article"></div>
-            <hr>
-            <div class="row-between">
-                <strong>Share this update</strong>
-                <div class="row">${share.map(([icon, href, label]) => `<a class="btn btn-icon btn-sm" href="${esc(href)}" target="_blank" rel="noopener" aria-label="Share on ${label}"><i class='bx ${icon}'></i></a>`).join('')}
-                <button class="btn btn-icon btn-sm" id="copy" aria-label="Copy link"><i class='bx bx-link'></i></button></div>
-            </div>`;
+            <header class="article-hero">
+                <img src="${esc(RV.img(post.img, 'assets/img/blog-placeholder.jpg'))}" alt="" class="blog-header-image" onerror="this.src='assets/img/blog-placeholder.jpg'">
+                <div class="article-hero-body">
+                    <a href="#/updates" class="article-back"><i class='bx bx-arrow-back'></i> Health news</a>
+                    <h1 class="blog-title">${esc(post.title || 'Untitled')}</h1>
+                    <div class="blog-meta">
+                        <span class="blog-author"><i class='bx bx-user-circle'></i>${esc(post.author || 'RehabVerve Team')}</span>
+                        <span class="blog-date"><i class='bx bx-calendar'></i>${esc(RV.date(post.timestamp) || 'Recent')}</span>
+                        <span class="blog-read"><i class='bx bx-time-five'></i>${Math.max(1, Math.round(words / 220))} min read</span>
+                        ${post.category ? `<span class="blog-category"><i class='bx bx-purchase-tag'></i>${esc(post.category)}</span>` : ''}
+                    </div>
+                </div>
+            </header>
+            <div class="blog-content"><div class="blog-text" id="content">${RV.richText(post.content || post.description || '')}</div></div>`;
+        const names = { 'bxl-whatsapp': 'whatsapp', 'bxl-facebook': 'facebook', 'bxl-twitter': 'twitter', 'bxl-linkedin': 'linkedin' };
+        $('#share').innerHTML = share.map(([icon, href, label]) => `<a class="social-share-btn ${names[icon]}" href="${esc(href)}" target="_blank" rel="noopener" aria-label="Share on ${label}"><i class='bx ${icon}'></i></a>`).join('')
+            + `<button type="button" class="social-share-btn copy" id="copy" aria-label="Copy link"><i class='bx bx-link'></i></button>`;
+        $('#share-bar').hidden = false;
 
         // Place a house ad after the third paragraph of longer articles
         const paras = host.querySelectorAll('#content > p');
@@ -59,7 +64,9 @@
         const related = all.filter(p => p.id !== key && p.published !== false && (!post.category || p.category === post.category))
             .sort((a, b) => RV.ts(b.timestamp) - RV.ts(a.timestamp)).slice(0, 3);
         if (related.length) {
-            $('#related').innerHTML = related.map(cards.post).join('');
+            $('#related').innerHTML = related.map(p => `<a class="related-post-card" href="#/article?id=${encodeURIComponent(cards.postId(p))}">
+                <img src="${esc(RV.img(p.img, 'assets/img/blog-placeholder.jpg'))}" alt="" loading="lazy" onerror="this.src='assets/img/blog-placeholder.jpg'">
+                <div class="related-post-content"><h4 class="related-post-title">${esc(p.title || '')}</h4><p class="related-post-excerpt">${esc(String(p.description || '').slice(0, 120))}</p><span class="read-more-btn">Read more</span></div></a>`).join('');
             $('#related-wrap').hidden = false;
         }
     })().catch(err => { console.error(err); notFound(); });

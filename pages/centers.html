@@ -1,10 +1,12 @@
 <div class="view">
-    <section class="page-head">
-        <div class="container">
-            <h1><span class="ph-ico green"><i class='bx bx-buildings'></i></span>Centers</h1>
+    <section class="dir-hero">
+        <div class="vv-container">
+            <span class="vv-eyebrow">Care centers</span>
+            <h1 class="vv-title">Find a <span class="vv-gradient-text">center near you.</span></h1>
+            <p class="vv-lead">Rehabilitation centers, mental health clinics, hospitals, schools and home-care teams across Africa.</p>
         </div>
     </section>
-    <section class="container mt-2">
+    <section class="vv-container dir-body">
         <form class="filter-bar" id="filters" role="search">
             <div class="filter-main">
                 <label class="pill-field"><i class='bx bx-category'></i><span class="sr-only">Type</span><select name="type"><option value="">All types</option></select></label>
@@ -24,7 +26,7 @@
             </details>
         </form>
         <div class="result-bar"><span id="count" aria-live="polite">Loading…</span><button type="button" class="link-btn" id="reset"><i class='bx bx-reset'></i> Clear</button></div>
-        <div class="grid" id="results"></div>
-        <div class="ad-slot mt-3" data-ad-slot="directory"></div>
+        <div class="dir-grid dir-grid--wide" id="results"></div>
+        <div class="ad-slot" data-ad-slot="directory"></div>
     </section>
 </div>

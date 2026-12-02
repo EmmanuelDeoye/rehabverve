@@ -1,10 +1,12 @@
 <div class="view">
-    <section class="page-head">
-        <div class="container">
-            <h1><span class="ph-ico"><i class='bx bx-search-alt'></i></span>Find care</h1>
+    <section class="dir-hero">
+        <div class="vv-container">
+            <span class="vv-eyebrow">The network</span>
+            <h1 class="vv-title">Find the right <span class="vv-gradient-text">specialist.</span></h1>
+            <p class="vv-lead">Licensed, verified professionals across rehabilitation, mental health, behaviour and substance-use care — message them directly or view their full profile.</p>
         </div>
     </section>
-    <section class="container mt-2">
+    <section class="vv-container dir-body">
         <form class="filter-bar" id="filters" role="search">
             <div class="filter-main">
                 <label class="pill-field"><i class='bx bx-user-pin'></i><span class="sr-only">Professional</span><select name="category"><option value="">Anyone</option></select></label>
@@ -32,12 +34,14 @@
             </details>
         </form>
         <div class="result-bar"><span id="count" aria-live="polite">Loading…</span><button type="button" class="link-btn" id="reset"><i class='bx bx-reset'></i> Clear</button></div>
-        <div class="grid" id="results"></div>
-        <div class="ad-slot mt-3" data-ad-slot="directory"></div>
-        <a class="promo mt-3" id="ask-wa" href="#" target="_blank" rel="noopener">
-            <span class="promo-ico promo-wa"><i class='bx bxl-whatsapp'></i></span>
-            <span class="promo-text"><strong>Not sure who to see?</strong><span>Ask us on WhatsApp</span></span>
-            <i class='bx bx-chevron-right promo-go'></i>
-        </a>
+        <div class="dir-grid professional-grid" id="results"></div>
+        <div class="ad-slot" data-ad-slot="directory"></div>
+        <div class="dir-cta">
+            <div>
+                <h3>Not sure who you need?</h3>
+                <p>Tell us what’s going on — we’ll recommend the right professional for you.</p>
+            </div>
+            <a class="vv-btn vv-btn--whatsapp" id="ask-wa" href="#" target="_blank" rel="noopener"><i class='bx bxl-whatsapp'></i> Get a recommendation</a>
+        </div>
     </section>
 </div>

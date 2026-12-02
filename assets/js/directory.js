@@ -177,7 +177,7 @@
         if (wa) wa.href = RV.waLink(cfg.whatsapp, 'Hello RehabVerve! Please recommend a rehab professional for my needs.');
     });
 
-    results.innerHTML = RV.skeletons(6);
+    results.innerHTML = RV.skeletons(6, kind === 'pros' ? 'profile' : 'card');
     const fb = RV.fb;
     if (!fb) { results.innerHTML = RV.empty('We could not load the directory. Check your connection and refresh.'); return; }
     fb.db.ref(kind === 'pros' ? 'professionals' : 'centers').once('value').then(snap => {

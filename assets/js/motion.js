@@ -10,10 +10,10 @@
 
     const SELECTOR = [
         '.page-head h1', '.section-head', '.card', '.disc', '.pz', '.promo', '.action', '.svc',
-        '.steps-row li', '.feature-post', '.chips.quick', '.rail', '.filter-bar', '.mode-pills', '.puzzle'
+        '.pf-card', '.center-card', '.blog-card', '.vv-head', '.tele-banner', '.ai-panel', '.join-card', '.care-finder', '.hx-stats', '.vv-chip'
     ].join(',');
     // Things that move on their own or sit in overlays are left alone
-    const SKIP = 'dialog, .drawer, .chat-panel, .admin-nav, .rail, .user-menu-panel, .tabbar';
+    const SKIP = 'dialog, .drawer, .chat-panel, .admin-nav, .rail-track, .user-menu-panel, .tabbar';
     let screenShownAt = performance.now();
 
     const finish = el => {

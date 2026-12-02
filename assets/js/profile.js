@@ -15,7 +15,7 @@
         if (!id) {
             if (s.user) RV.go(`#/profile?id=${encodeURIComponent(s.user.uid)}`, { replace: true });
             else {
-                head.innerHTML = `<div class="card card-pad center"><h1>Your RehabVerve profile</h1><p class="muted">Sign in to see and edit your profile.</p><button class="btn btn-primary" data-signin>Sign in</button></div>`;
+                head.innerHTML = `<div class="detail-card th-empty"><h1>Your RehabVerve profile</h1><p class="muted">Sign in to see and edit your profile.</p><button class="btn btn-primary" data-signin>Sign in</button></div>`;
                 body.innerHTML = '';
             }
             return;
@@ -25,6 +25,27 @@
             head.innerHTML = RV.empty('We could not load this profile right now. Please refresh to try again.');
         });
     });
+
+
+    // The earlier profile header: a cover banner with the photo overlapping it
+    function headerCard({ photo, fallback, name, sub, badges, actions, online }) {
+        return `
+            <section class="profile-header vv-card">
+                <div class="profile-cover" aria-hidden="true"><span class="cover-orb o1"></span><span class="cover-orb o2"></span><span class="cover-orb o3"></span><span class="cover-grid"></span></div>
+                <div class="profile-head-body">
+                    <div class="profile-image-container">
+                        <img class="profile-image" src="${esc(photo)}" alt="" onerror="this.src='${fallback}'">
+                        ${online != null ? `<div class="online-status${online ? ' is-online' : ''}" title="${online ? 'Online now' : 'Offline'}"></div>` : ''}
+                    </div>
+                    <div class="profile-identity">
+                        <h1 class="user-name">${name}</h1>
+                        <p class="user-title">${sub}</p>
+                        <div class="profile-badges">${badges}</div>
+                    </div>
+                    <div class="profile-actions">${actions}</div>
+                </div>
+            </section>`;
+    }
 
     async function find() {
         const db = fb.db;
@@ -55,14 +76,14 @@
         if (!kind) {
             if (uid === id) return renderAccountOnly(s);
             document.title = 'Profile not found — RehabVerve';
-            head.innerHTML = `<div class="card card-pad center"><h1>Profile not available</h1><p class="muted">This profile is private or no longer listed.</p><a class="btn btn-primary" href="#/professionals">Find a professional</a></div>`;
+            head.innerHTML = `<div class="detail-card th-empty"><h1>Profile not available</h1><p class="muted">This profile is private or no longer listed.</p><a class="btn btn-primary" href="#/professionals">Find a professional</a></div>`;
             body.innerHTML = '';
             return;
         }
 
         const owner = !!uid && (kind === 'pros' ? uid === key : uid === L.userId || uid === key);
         if (L.status === 'suspended' && !owner && !s.isAdmin) {
-            head.innerHTML = `<div class="card card-pad center"><h1>Profile not available</h1><p class="muted">This listing is currently not active.</p></div>`;
+            head.innerHTML = `<div class="detail-card th-empty"><h1>Profile not available</h1><p class="muted">This listing is currently not active.</p></div>`;
             body.innerHTML = '';
             return;
         }
@@ -89,12 +110,12 @@
     function renderAccountOnly(s) {
         const p = s.profile || {};
         document.title = 'My profile — RehabVerve';
-        head.innerHTML = `
-            <div class="card profile-card">
-                <img class="photo" src="${esc(RV.img(p.img))}" alt="" onerror="this.src='assets/img/profile.png'">
-                <div><h1>${esc(p.name || 'My account')}</h1><p class="sub">${esc(s.user.email || '')}</p><p class="muted mb-0"><i class='bx bx-lock-alt'></i> Only you</p></div>
-                <div class="profile-actions"><a class="btn" href="#/settings"><i class='bx bx-cog'></i> Settings</a></div>
-            </div>`;
+        head.innerHTML = headerCard({
+            photo: RV.img(p.img), fallback: 'assets/img/profile.png',
+            name: esc(p.name || 'My account'), sub: esc(s.user.email || ''),
+            badges: `<span class="p-badge"><i class='bx bx-lock-alt'></i> Only you</span>`,
+            actions: `<a class="vv-btn vv-btn--primary" href="#/settings"><i class='bx bx-cog'></i><span>Settings</span></a>`
+        });
         body.innerHTML = `
             <a class="promo promo-green mt-3" href="#/join">
                 <span class="promo-ico"><i class='bx bx-extension'></i></span>
@@ -118,30 +139,26 @@
         const price = RV.priceRange(L);
         document.title = `${name || 'Profile'} — RehabVerve`;
 
-        head.innerHTML = `
-            <div class="card profile-card">
-                <img class="photo" src="${esc(RV.img(L.img || L.ing, isCenter ? 'assets/img/center.jpg' : 'assets/img/profile.png'))}" alt="" onerror="this.src='assets/img/profile.png'">
-                <div>
-                    <h1>${esc(name || 'RehabVerve member')}${L.verified === true ? `<span class="badge badge-primary"><i class='bx bxs-badge-check'></i>Verified</span>` : ''}${L.status === 'suspended' ? '<span class="badge badge-danger">Suspended</span>' : ''}</h1>
-                    <p class="sub">${esc(title)}${place ? ' · ' + esc(place) : ''}</p>
-                    <div class="row" style="gap:10px">
-                        ${avg ? `<span><span class="stars" aria-hidden="true">${RV.stars(avg)}</span> ${avg.toFixed(1)} (${reviews.length || Number(L.ratingCount) || 0})</span>` : '<span class="muted">No reviews yet</span>'}
-                        <span class="presence${online ? ' on' : ''}"><i></i>${online ? 'Online now' : 'Offline'}</span>
-                    </div>
-                </div>
-                <div class="profile-actions">
-                    ${owner ? `<button class="btn btn-primary" data-edit><i class='bx bx-edit'></i> Edit profile</button>${views != null ? `<span class="badge"><i class='bx bx-show'></i>${Number(views) || 0} views</span>` : ''}`
-                        : kind !== 'supplier' ? `<button class="btn btn-primary" data-book><i class='bx bx-calendar-plus'></i> Book</button>` : ''}
-                    ${wa ? `<a class="btn btn-whatsapp btn-icon" href="${esc(wa)}" target="_blank" rel="noopener" aria-label="WhatsApp"><i class='bx bxl-whatsapp'></i></a>` : ''}
-                    ${RV.digits(phone) ? `<a class="btn btn-icon" href="tel:${esc(phone.replace(/[^\d+]/g, ''))}" aria-label="Call"><i class='bx bx-phone'></i></a>` : ''}
-                    ${email ? `<a class="btn btn-icon" href="mailto:${esc(email)}" aria-label="Email"><i class='bx bx-envelope'></i></a>` : ''}
-                    <button class="btn btn-icon" data-share aria-label="Share profile"><i class='bx bx-share-alt'></i></button>
-                </div>
-            </div>`;
+        const rating = avg ? `<span class="p-badge"><span class="stars" aria-hidden="true">${RV.stars(avg)}</span> ${avg.toFixed(1)} (${reviews.length || Number(L.ratingCount) || 0})</span>` : '<span class="p-badge">No reviews yet</span>';
+        head.innerHTML = headerCard({
+            photo: RV.img(L.img || L.ing, isCenter ? 'assets/img/center.jpg' : 'assets/img/profile.png'),
+            fallback: isCenter ? 'assets/img/center.jpg' : 'assets/img/profile.png',
+            online,
+            name: esc(name || 'RehabVerve member'),
+            sub: esc(title),
+            badges: `${L.verified === true ? `<span class="p-badge verified"><i class='bx bxs-badge-check'></i> Verified</span>` : ''}${L.status === 'suspended' ? '<span class="p-badge"><i class=\'bx bx-block\'></i> Suspended</span>' : ''}${place ? `<span class="p-badge"><i class='bx bx-map'></i> ${esc(place)}</span>` : ''}${rating}`,
+            actions: `
+                ${owner ? `<button type="button" class="vv-btn vv-btn--primary" data-edit><i class='bx bx-edit'></i><span>Edit profile</span></button>${views != null ? `<span class="p-badge"><i class='bx bx-show'></i> ${Number(views) || 0} views</span>` : ''}`
+                    : kind !== 'supplier' ? `<button type="button" class="vv-btn vv-btn--primary" data-book><i class='bx bx-calendar-plus'></i><span>Book</span></button>` : ''}
+                ${wa ? `<a class="vv-btn vv-btn--whatsapp contact-icon" href="${esc(wa)}" target="_blank" rel="noopener"><i class='bx bxl-whatsapp'></i><span>Chat</span></a>` : ''}
+                ${RV.digits(phone) ? `<a class="vv-btn contact-icon" href="tel:${esc(phone.replace(/[^\d+]/g, ''))}"><i class='bx bx-phone'></i><span>Call</span></a>` : ''}
+                ${email ? `<a class="vv-btn contact-icon" href="mailto:${esc(email)}"><i class='bx bx-envelope'></i><span>Email</span></a>` : ''}
+                <button type="button" class="vv-btn vv-btn--ghost icon-only" data-share aria-label="Share profile"><i class='bx bx-share-alt'></i></button>`
+        });
 
         const c = L.coverage || {};
         const feesCard = kind === 'supplier' ? '' : `
-            <div class="card card-pad">
+            <div class="detail-card">
                 <h3><i class='bx bx-wallet'></i> Fees and coverage</h3>
                 <dl class="dl">
                     <dt>Fees</dt><dd class="${price ? 'price' : 'muted'}">${esc(price || 'On request')}</dd>
@@ -167,16 +184,16 @@
         const mine = s.user && reviews.find(r => r.id === s.user.uid);
 
         body.innerHTML = `
-            <div class="profile-grid">
+            <div class="profile-layout">
                 <div class="stack">
                     ${feesCard}
-                    <div class="card card-pad"><h3>About</h3><div class="prose" style="font-size:1rem">${RV.formatText(about) || '<p class="muted">No description yet.</p>'}</div></div>
-                    ${detailRows ? `<div class="card card-pad"><h3>Details</h3><dl class="dl">${detailRows}</dl></div>` : ''}
-                    ${cvUrl ? `<div class="card card-pad row-between"><div><h3 class="mb-0"><i class='bx bx-file'></i> Curriculum vitae</h3><p class="muted mb-0">${esc(L.cv.name || 'CV')}</p></div><a class="btn" href="${esc(cvUrl)}" target="_blank" rel="noopener"><i class='bx bx-download'></i> Open CV</a></div>` : ''}
-                    ${owner ? `<div class="card card-pad" id="requests"><h3><i class='bx bx-calendar-check'></i> Booking requests for you</h3><div id="requests-list"><div class="spinner"></div></div></div>` : ''}
+                    <div class="detail-card"><h3>About</h3><div class="prose" style="font-size:1rem">${RV.formatText(about) || '<p class="muted">No description yet.</p>'}</div></div>
+                    ${detailRows ? `<div class="detail-card"><h3>Details</h3><dl class="dl">${detailRows}</dl></div>` : ''}
+                    ${cvUrl ? `<div class="detail-card row-between"><div><h3 class="mb-0"><i class='bx bx-file'></i> Curriculum vitae</h3><p class="muted mb-0">${esc(L.cv.name || 'CV')}</p></div><a class="btn" href="${esc(cvUrl)}" target="_blank" rel="noopener"><i class='bx bx-download'></i> Open CV</a></div>` : ''}
+                    ${owner ? `<div class="detail-card" id="requests"><h3><i class='bx bx-calendar-check'></i> Booking requests for you</h3><div id="requests-list"><div class="spinner"></div></div></div>` : ''}
                 </div>
                 <div class="stack">
-                    <div class="card card-pad">
+                    <div class="detail-card">
                         <h3>Reviews</h3>
                         <div id="reviews">${reviews.length ? reviews.slice(0, 20).map(r => `
                             <div class="review"><div class="row-between"><strong>${esc(r.name || 'RehabVerve member')}</strong><span class="stars" aria-label="${r.stars} stars">${RV.stars(r.stars)}</span></div>
@@ -189,7 +206,7 @@
                             <button type="submit" class="btn btn-primary">Post review</button>
                         </form>` : (!s.user && kind !== 'supplier' ? '<p class="muted mb-0"><button class="link-btn" data-signin>Sign in</button> to leave a review.</p>' : '')}
                     </div>
-                    <div class="card card-pad">
+                    <div class="detail-card">
                         <h3>Contact</h3>
                         <dl class="dl">
                             ${phone ? `<dt>Phone</dt><dd>${esc(phone)}</dd>` : ''}
