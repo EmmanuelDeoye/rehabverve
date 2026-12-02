@@ -641,7 +641,7 @@
         const u = state.user;
         if (!u) {
             document.body.classList.remove('signed-in');
-            host.innerHTML = `<button type="button" class="vv-btn vv-btn--primary vv-btn--sm" data-signin>Sign in</button>`;
+            host.innerHTML = `<button type="button" class="vv-btn vv-btn--primary vv-btn--sm" data-signin aria-label="Sign in"><i class='bx bx-log-in vv-signin-ico'></i><span class="vv-signin-label">Sign in</span></button>`;
             drawer.innerHTML = `<button type="button" class="vv-btn vv-btn--primary" data-signin><i class='bx bx-log-in'></i> Sign in or create account</button>
                 <a href="#/join" class="vv-btn"><i class='bx bx-user-plus'></i> Join the network</a>
                 <button type="button" class="vv-btn" data-install hidden><i class='bx bx-download'></i> Install the app</button>`;
