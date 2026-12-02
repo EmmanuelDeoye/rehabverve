@@ -1,0 +1,94 @@
+/* RehabRoom design tokens: the RehabVerve Neomorphic look, light and dark.
+   Default = follow the device. [data-theme="light"|"dark"] (set by js/theme.js) overrides it. */
+
+@font-face { font-family: "Inter"; font-weight: 400; font-style: normal; font-display: swap; src: url(../assets/fonts/inter-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 500; font-style: normal; font-display: swap; src: url(../assets/fonts/inter-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 600; font-style: normal; font-display: swap; src: url(../assets/fonts/inter-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 700; font-style: normal; font-display: swap; src: url(../assets/fonts/inter-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "Sora"; font-weight: 600; font-style: normal; font-display: swap; src: url(../assets/fonts/sora-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "Sora"; font-weight: 700; font-style: normal; font-display: swap; src: url(../assets/fonts/sora-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "Sora"; font-weight: 800; font-style: normal; font-display: swap; src: url(../assets/fonts/sora-latin-800-normal.woff2) format("woff2"); }
+
+:root {
+  color-scheme: light;
+  --bg: #e4e9f1;
+  --bg-2: #dce2ec;
+  --bg-3: #d3dae6;
+  --text: #1f2a3d;
+  --text-2: #46526a;
+  --text-3: #5a667e;
+  --line: rgba(143, 157, 184, 0.35);
+
+  --cyan: #087187;
+  --cyan-bright: #22d3ee;
+  --green: #087553;
+  --green-bright: #34d399;
+  --violet: #6a4bd6;
+  --amber: #a8650a;
+  --red: #c0392b;
+  --on-brand: #04161c;
+  --grad: linear-gradient(135deg, #22d3ee 0%, #34d399 100%);
+  --grad-soft: linear-gradient(135deg, rgba(34, 211, 238, 0.18), rgba(52, 211, 153, 0.18));
+
+  --n-light: #ffffff;
+  --n-dark: #b9c3d6;
+  --raised-sm: 4px 4px 9px var(--n-dark), -4px -4px 9px var(--n-light);
+  --raised: 7px 7px 16px var(--n-dark), -7px -7px 16px var(--n-light);
+  --raised-lg: 12px 12px 28px var(--n-dark), -12px -12px 28px var(--n-light);
+  --inset-sm: inset 3px 3px 6px var(--n-dark), inset -3px -3px 6px var(--n-light);
+  --inset: inset 5px 5px 11px var(--n-dark), inset -5px -5px 11px var(--n-light);
+  --focus: 0 0 0 3px var(--bg), 0 0 0 5px #0a8aa3;
+
+  --stage: #0f1722;            /* behind the video */
+  --scrim: rgba(31, 42, 61, 0.45);
+
+  --r-sm: 12px; --r: 18px; --r-lg: 26px; --r-xl: 34px;
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Sora", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ease: cubic-bezier(0.22, 0.8, 0.2, 1);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #1e222a;
+    --bg-2: #191c23;
+    --bg-3: #14171d;
+    --text: #eaeef6;
+    --text-2: #c3cce0;
+    --text-3: #9aa6bd;
+    --line: rgba(255, 255, 255, 0.08);
+    --cyan: #3fd8ec;
+    --green: #4ade99;
+    --violet: #a78bfa;
+    --amber: #fbbf24;
+    --red: #f87171;
+    --n-light: #2a303b;
+    --n-dark: #111419;
+    --focus: 0 0 0 3px var(--bg), 0 0 0 5px #3fd8ec;
+    --stage: #0b0f16;
+    --scrim: rgba(0, 0, 0, 0.6);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1e222a;
+  --bg-2: #191c23;
+  --bg-3: #14171d;
+  --text: #eaeef6;
+  --text-2: #c3cce0;
+  --text-3: #9aa6bd;
+  --line: rgba(255, 255, 255, 0.08);
+  --cyan: #3fd8ec;
+  --green: #4ade99;
+  --violet: #a78bfa;
+  --amber: #fbbf24;
+  --red: #f87171;
+  --n-light: #2a303b;
+  --n-dark: #111419;
+  --focus: 0 0 0 3px var(--bg), 0 0 0 5px #3fd8ec;
+  --stage: #0b0f16;
+  --scrim: rgba(0, 0, 0, 0.6);
+}

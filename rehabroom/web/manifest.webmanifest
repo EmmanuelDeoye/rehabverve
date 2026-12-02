@@ -1,0 +1,23 @@
+{
+  "name": "RehabRoom: private video sessions for therapy",
+  "short_name": "RehabRoom",
+  "description": "A calm, private video room made for therapy sessions, by RehabVerve.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone"],
+  "orientation": "any",
+  "background_color": "#e4e9f1",
+  "theme_color": "#e4e9f1",
+  "categories": ["health", "medical", "lifestyle"],
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Start a session", "short_name": "Start", "url": "./#/start", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Join a session", "short_name": "Join", "url": "./#/join", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
