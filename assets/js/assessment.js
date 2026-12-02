@@ -12,15 +12,22 @@
     form.questionCount.addEventListener('input', () => { $('#count-val').textContent = form.questionCount.value; });
 
     const callAI = async payload => {
-        if (fb && !fb.functions && RV.loadSdk) await RV.loadSdk(['functions']);
-        if (!fb || !fb.functions) throw new Error('The AI service is not available right now.');
         await RV.requireAuth('Create a free account or sign in to use the AI assessment.');
-        const res = await fb.functions.httpsCallable('aiAssist', { timeout: 120000 })(payload);
-        return (res.data && res.data.html) || '';
+        try {
+            if (fb && !fb.functions && RV.loadSdk) await RV.loadSdk(['functions']);
+            if (!fb || !fb.functions) throw new Error('The AI service is not available right now.');
+            const res = await fb.functions.httpsCallable('aiAssist', { timeout: 120000 })(payload);
+            return (res.data && res.data.html) || '';
+        } catch (err) {
+            // Functions not deployed yet: use the browser-side AI when an admin has switched it on
+            if (RV.ai && RV.ai.unreachable(err) && await RV.ai.enabled()) return RV.ai.assist(payload);
+            throw err;
+        }
     };
     const aiError = err => {
         const code = String((err && err.code) || '').replace(/^functions\//, '');
         if (['resource-exhausted', 'unauthenticated', 'invalid-argument', 'permission-denied', 'failed-precondition'].includes(code)) return err.message;
+        if (err && err.name === 'AIError' && ['limit', 'invalid', 'rejected', 'balance'].includes(err.code)) return err.message;
         if (/cancelled/i.test((err && err.message) || '')) return 'Please sign in to continue.';
         return 'The AI service is busy or unreachable. Please try again in a minute.';
     };

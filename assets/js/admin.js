@@ -167,12 +167,18 @@
     const isAiCredit = c => !!(c && c.creator === 'RehabVerve AI');
     // Calls the aiImage function: a specific picture for one post (the admin may steer it with a prompt)
     async function makeAiImage(post) {
-        await RV.loadSdk(['functions']);
-        if (!fb.functions) throw new Error('The AI service is not available right now.');
-        const res = await fb.functions.httpsCallable('aiImage', { timeout: 180000 })({
-            title: post.title, description: post.description, category: post.category, content: post.content, prompt: post.prompt || ''
-        });
-        return res.data || {};
+        try {
+            await RV.loadSdk(['functions']);
+            if (!fb.functions) throw new Error('The AI service is not available right now.');
+            const res = await fb.functions.httpsCallable('aiImage', { timeout: 180000 })({
+                title: post.title, description: post.description, category: post.category, content: post.content, prompt: post.prompt || ''
+            });
+            return res.data || {};
+        } catch (err) {
+            // Functions not deployed yet: use browser AI mode when it is switched on (AI newsroom page)
+            if (RV.ai && RV.ai.unreachable(err) && await RV.ai.enabled()) return RV.ai.image(post);
+            throw err;
+        }
     }
     // Swaps the old "Cover image: …" line of a post for the right one
     const withCoverNote = (content, ai) => {
@@ -1064,6 +1070,7 @@
         main.innerHTML = `
             <div class="row-between"><h2><i class='bx bx-bot'></i> AI newsroom</h2><div class="row" style="gap:8px"><button class="btn btn-sm" data-check><i class='bx bx-pulse'></i> Check AI setup</button><a class="btn btn-sm" href="#/admin/news"><i class='bx bx-news'></i> Published posts</a></div></div>
             <div data-status hidden></div>
+            <div class="card card-pad" data-browser-ai><div class="spinner"></div></div>
             <div class="card card-pad stack">
                 <div class="mode-pills" role="group" aria-label="What to write">
                     <label><input type="radio" name="nr-mode" value="mix" checked><span><i class='bx bx-shuffle'></i>Mix</span></label>
@@ -1080,6 +1087,30 @@
             </div>
             <div class="row-between" data-bar hidden><strong data-n></strong><div class="row"><button class="btn btn-sm btn-ghost" data-clear><i class='bx bx-trash'></i> Discard all</button><button class="btn btn-sm btn-primary" data-all><i class='bx bx-send'></i> Publish all</button></div></div>
             <div class="grid" data-drafts></div>`;
+
+        // Browser AI mode (temporary): lets the website read the AI keys from the database while the functions are not deployed
+        const bai = $('[data-browser-ai]', main);
+        const paintBai = on => {
+            bai.innerHTML = `<div class="row-between" style="gap:12px;align-items:flex-start">
+                <div><strong><i class='bx bx-bolt-circle'></i> Browser AI mode</strong> <span class="badge ${on ? 'badge-warning' : ''}">${on ? 'ON' : 'off'}</span>
+                <p class="muted mb-0" style="font-size:.9rem">${on
+                    ? 'The AI keys in <code>tokens/</code> can be read by anyone who opens the site. Turn this off and replace the keys as soon as the Cloud Functions are deployed.'
+                    : 'Until the Cloud Functions are deployed, the website can use the AI keys from the database directly (chat, AI check, newsroom, covers). Turning it on lets anyone who opens the site read those keys.'}</p></div>
+                <button type="button" class="btn btn-sm ${on ? '' : 'btn-primary'}" data-bai>${on ? 'Turn off' : 'Turn on'}</button></div>`;
+        };
+        fb.db.ref('siteConfig/browserAiKeys').once('value').then(v => paintBai(v.val() === true), () => paintBai(false));
+        bai.addEventListener('click', async e => {
+            const b = e.target.closest('[data-bai]');
+            if (!b) return;
+            const turnOn = b.textContent.trim() === 'Turn on';
+            if (turnOn && !await RV.confirm('Turn on browser AI mode? Anyone who opens the site will be able to read your AI keys. Use keys with a low spending limit, and turn this off after deploying the functions.', { ok: 'Turn on', danger: true })) return;
+            RV.busy(b, true, 'Saving…');
+            try {
+                await fb.db.ref('siteConfig/browserAiKeys').set(turnOn);
+                paintBai(turnOn);
+                ok(turnOn ? 'Browser AI mode is on' : 'Browser AI mode is off');
+            } catch (err) { RV.busy(b, false); fail(err); }
+        });
 
         const host = $('[data-drafts]', main);
         const draw = () => {
@@ -1104,10 +1135,19 @@
             const btn = e.currentTarget;
             RV.busy(btn, true, 'Searching and writing… about a minute');
             try {
-                await RV.loadSdk(['functions']);
-                if (!fb.functions) throw new Error('The AI service is not available right now.');
                 const mode = (main.querySelector('[name=nr-mode]:checked') || {}).value || 'mix';
-                const res = await fb.functions.httpsCallable('aiNewsroom', { timeout: 300000 })({ mode, count: Number($('[data-count]', main).value) });
+                const count = Number($('[data-count]', main).value);
+                let res;
+                try {
+                    await RV.loadSdk(['functions']);
+                    if (!fb.functions) throw new Error('The AI service is not available right now.');
+                    res = await fb.functions.httpsCallable('aiNewsroom', { timeout: 300000 })({ mode, count });
+                } catch (err) {
+                    if (RV.ai && RV.ai.unreachable(err) && await RV.ai.enabled()) {
+                        res = { data: await RV.ai.newsroom({ mode, count }) };
+                        RV.toast('Cloud Functions are not deployed, so browser AI mode wrote these (guides and topics, no live headlines).', 'info', 8000);
+                    } else throw err;
+                }
                 const fresh = (res.data && res.data.posts) || [];
                 drafts = fresh.concat(drafts).slice(0, 20);
                 draw();
@@ -1144,9 +1184,17 @@
                     + (r.imageKey ? row(r.imageOk === 'ok' || /will be used/.test(r.imageOk || ''), r.imageOk === 'ok' ? `OpenAI image model ready (${esc(r.imageModel)})` : `OpenAI images: ${esc(r.imageOk)}`) : '');
             } catch (err) {
                 const code = (err && err.code) || '';
-                html = /internal|not-found|unavailable/.test(code)
-                    ? row(false, 'The Cloud Functions cannot be reached. They are probably not deployed yet: run <code>firebase deploy --only functions</code> (needs the Blaze plan). See docs/SETUP.md.')
-                    : row(false, esc(RV.errorMessage(err)));
+                if (/internal|not-found|unavailable/.test(code)) {
+                    html = row(false, 'The Cloud Functions cannot be reached. They are probably not deployed yet: run <code>firebase deploy --only functions</code> (needs the Blaze plan). See docs/SETUP.md.');
+                    // Browser AI mode: is it on, and do the keys work from here?
+                    try {
+                        const r = await RV.ai.status();
+                        html += row(r.flag, r.flag ? 'Browser AI mode is ON (temporary)' : 'Browser AI mode is off. Turn it on above to use the AI before the functions are deployed.')
+                            + (r.flag ? row(r.key, r.key ? 'AI key readable from the browser' : 'No AI key at <code>tokens/deepseek/api_key</code>, or the database rules are not updated yet (see docs/SETUP.md)') : '')
+                            + (r.flag && r.key ? row(r.ai === 'ok', r.ai === 'ok' ? 'DeepSeek accepts the key from this browser' : `DeepSeek: ${esc(r.ai)}`) : '')
+                            + (r.flag ? row(r.imageKey, r.imageKey ? 'OpenAI key readable for cover images' : 'No OpenAI key at <code>tokens/openai/api_key</code> — posts will have no AI cover') : '');
+                    } catch (e2) { /* ignore */ }
+                } else html = row(false, esc(RV.errorMessage(err)));
             } finally {
                 RV.busy(btn, false);
             }

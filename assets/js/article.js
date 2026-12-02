@@ -25,7 +25,8 @@
         const meta = document.querySelector('meta[name="description"]');
         if (meta && post.description) meta.setAttribute('content', String(post.description).slice(0, 160));
 
-        const url = location.href;
+        // The address page of this story (tools/seo): chat apps and search engines read its title and picture
+        const url = RV.slug ? `${location.origin}/updates/${RV.slug.article(post.title, post.push || key)}/` : location.href;
         const share = [
             ['bxl-whatsapp', `https://wa.me/?text=${encodeURIComponent(`${post.title} ${url}`)}`, 'WhatsApp'],
             ['bxl-facebook', `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`, 'Facebook'],

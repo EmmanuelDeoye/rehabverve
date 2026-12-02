@@ -9,7 +9,7 @@
         'Not sure — help me choose', 'Instant consultation (15 min)',
         'Mental health counselling', 'Substance use counselling', 'Trauma & PTSD therapy', 'Behaviour therapy', 'ADHD & autism support',
         'Family & couples therapy', 'Grief & life transitions',
-        'Physiotherapy & rehab', 'Occupational therapy', 'Speech & language therapy',
+        'Occupational therapy', 'Physiotherapy & rehab', 'Speech & language therapy',
         'Special education support', 'Private tutoring', 'Prosthetics & orthotics', 'Hearing / audiology', 'Nutrition', 'Nursing care at home'
     ];
     const AUDIENCE = ['Myself', 'My child', 'A family member', 'Couple'];

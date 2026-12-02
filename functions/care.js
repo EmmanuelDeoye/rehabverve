@@ -19,7 +19,7 @@ const WHATSAPP = 'https://wa.me/2348132912880';
 const GUIDE = `
 ABOUT REHABVERVE
 RehabVerve is the rehabilitation network for Africa. Patients and caregivers find, compare and book every member of the
-rehab team (physiotherapists, occupational therapists, speech & language therapists, psychologists, behaviour
+rehab team (occupational therapists, physiotherapists, speech & language therapists, psychologists, behaviour
 therapists, rehab nurses, doctors / rehab physicians, prosthetists & orthotists, audiologists, special educators and
 tutors, dietitians, social workers, rehab consultants, pharmacists), rehab centers, hospitals/clinics, special schools,
 home-care providers and mobile rehab services. It also offers teletherapy (online video sessions), online classes and
@@ -28,7 +28,7 @@ tutoring with assignments for children at home and abroad, rehab news ("Rehab up
 SCREENS (link to them exactly as written; replace the CAPITALS)
 - Home: #/  (search by professional and location, quick links, featured professionals, home visits, centers, updates)
 - Find care: #/professionals  — filters in the link:
-    category=physiotherapy | occupational-therapy | speech-therapy | psychology | behaviour-therapy | nursing | doctor |
+    category=occupational-therapy | physiotherapy | speech-therapy | psychology | behaviour-therapy | nursing | doctor |
              prosthetics-orthotics | audiology | special-education | dietetics | social-work | consultant | pharmacy
     loc=CITY_OR_STATE (e.g. loc=Ikeja), mode=home (home visits) | clinic | tele (online), max=MAX_FEE_PER_SESSION,
     sort=price | rating | experience, verified=1

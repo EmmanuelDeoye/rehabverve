@@ -11,6 +11,10 @@
             var routes = {"index":"","professionals":"professionals","centers":"centers","users":"profile","teletherapy":"teletherapy","classes":"classes","class":"class","blogs":"updates","fullgist":"article","registration":"join","settings":"settings","assessment":"assessment","account":"signin","forgot-password":"forgot-password","form":"intake","privacy":"privacy","terms":"terms","admin":"admin","404":"404","home":"","profile":"profile","updates":"updates","article":"article","join":"join","signin":"signin","intake":"intake"};
             var seg = location.pathname.replace(/\/+$/, '').split('/').pop().replace(/\.html$/i, '').toLowerCase();
             var route = Object.prototype.hasOwnProperty.call(routes, seg) ? routes[seg] : '404';
+            // A removed page inside a section (e.g. /professionals/old-name/): send people to that section of the app
+            var section = { 'professionals': 'professionals', 'rehabilitation-centers': 'centers', 'updates': 'updates', 'locations': 'professionals', 'conditions': 'professionals' };
+            var first = location.pathname.split('/').filter(Boolean)[0] || '';
+            if (route === '404' && Object.prototype.hasOwnProperty.call(section, first)) route = section[first];
             location.replace('/#/' + route + location.search);
         })();
     </script>

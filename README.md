@@ -1,7 +1,7 @@
 # RehabVerve
 
 The rehabilitation and mental health network for Africa: patients and caregivers find and book
-physiotherapists, occupational and speech therapists, psychologists, counsellors and the rest of the
+occupational therapists, physiotherapists, speech therapists, psychologists, counsellors and the rest of the
 rehab team, rehab centers and mobile rehab services. RehabVerve also offers private online therapy
 focused on mental health, behaviour and substance use (with a safety check in the intake), online
 classes and tutoring for children (with assignments), rehab news with AI-written drafts and
@@ -40,4 +40,6 @@ database.rules.json    generated from tools/build-rules.js — run `npm run rule
 storage.rules          file upload rules
 functions/             Cloud Functions (AI assistant, admin claim, rating totals)
 tests/rules.test.js    security tests — run `npm test`
+tools/seo/             generator for the crawlable search-engine pages, sitemap and feed (see docs/SETUP.md, SEO)
+*/index.html           generated pages such as /occupational-therapists/, /conditions/…, /locations/… (do not edit by hand)
 ```

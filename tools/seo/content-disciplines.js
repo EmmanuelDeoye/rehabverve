@@ -1,0 +1,190 @@
+'use strict';
+// Search-engine pages for each type of professional. `value` matches the directory category in assets/js/data.js.
+// Copy is general information, written for families and patients; it is not medical advice.
+const faqFees = (who) => [`How much does ${who} cost?`, `Fees are set by each professional and shown on their RehabVerve profile, usually per session or per home visit. Prices differ by city, experience and whether the session is at a clinic, at home or online, so compare a few profiles and message them before you book.`];
+const faqVerified = ['How do I know a professional on RehabVerve is genuine?', 'Professionals apply with their licence or registration, and our team checks it before a listing goes live. Checked listings show a “Verified” badge. You can also read reviews and ask about their registration number before you start.'];
+
+module.exports = [
+    {
+        slug: 'occupational-therapists', value: 'occupational-therapy', singular: 'occupational therapist', plural: 'Occupational therapists',
+        title: 'Occupational Therapists in Nigeria — Find & Book',
+        desc: 'Find verified occupational therapists in Nigeria for children and adults. Compare fees and areas covered, then book a clinic, home or online session.',
+        h1: 'Find an occupational therapist in Nigeria',
+        intro: 'Occupational therapists (OTs) help people do the everyday things that matter to them: dressing, eating, writing, playing, learning, working and caring for family. On RehabVerve you can compare verified occupational therapists by location, fees and how they work, then book a session at a clinic, at home or online.',
+        does: ['Assess how an illness, injury or developmental condition affects daily life, school or work', 'Build practical skills step by step, such as dressing, feeding, handwriting and organising a routine', 'Retrain the arm and hand after stroke, hand injury or surgery', 'Use sensory integration and play-based therapy with children', 'Recommend home changes, adaptive equipment and safer ways of doing tasks', 'Coach parents, caregivers and teachers so progress carries on between sessions'],
+        treats: ['Developmental delay, autism and ADHD in children', 'Cerebral palsy and other movement difficulties', 'Stroke, spinal cord injury and brain injury recovery', 'Hand, wrist and arm injuries', 'Handwriting, fine motor and school-readiness difficulties', 'Sensory processing difficulties', 'Ageing, falls and staying independent at home', 'Anxiety, depression and daily routines (mental health occupational therapy)'],
+        when: ['Your child struggles with dressing, feeding, handwriting, play or coping with noise, textures or change', 'After a stroke or injury, everyday tasks such as washing, cooking or writing have become difficult', 'You are caring for someone and need safe ways to help with transfers, bathing and mealtimes', 'You want to return to work or school after illness or injury'],
+        expect: 'The first visit is usually a conversation and an assessment of your goals, routines and environment. Your therapist then agrees a plan with you, shows exercises and activities to practise at home, and reviews progress every few weeks. Children’s sessions are often play-based and parents are involved.',
+        faqs: [faqFees('an occupational therapist in Nigeria'), ['What is the difference between an occupational therapist and a physiotherapist?', 'Physiotherapists mainly work on movement, strength, balance and pain. Occupational therapists focus on the activities of daily life, such as self-care, play, school and work, and on adapting tasks and surroundings. Many people, especially after stroke or in childhood development, benefit from seeing both.'], ['Do occupational therapists see children?', 'Yes. Paediatric occupational therapy is one of the most common reasons families look for an OT, for example for delayed milestones, handwriting, sensory difficulties and autism or ADHD support.'], faqVerified],
+        conditions: ['developmental-delay', 'autism', 'stroke-rehabilitation', 'cerebral-palsy', 'adhd']
+    },
+    {
+        slug: 'physiotherapists', value: 'physiotherapy', singular: 'physiotherapist', plural: 'Physiotherapists',
+        title: 'Physiotherapists in Nigeria — Home Visits & Clinics',
+        desc: 'Find verified physiotherapists in Nigeria for back pain, sports injury, stroke and children. Compare fees, book home visits, clinic or online sessions.',
+        h1: 'Find a physiotherapist in Nigeria',
+        intro: 'Physiotherapists help you move better, get stronger and feel less pain after injury, surgery, illness or with a long-term condition. On RehabVerve you can compare verified physiotherapists near you, see their fees and whether they offer home visits, and book in minutes.',
+        does: ['Assess posture, movement, strength and pain, then explain what is going on in plain language', 'Use hands-on treatment, exercise programmes and education to reduce pain and restore movement', 'Help you walk, balance and transfer safely after stroke, surgery or injury', 'Plan a graded return to sport, work or school', 'Treat children with movement and developmental difficulties', 'Teach breathing, posture and exercise routines you can do at home'],
+        treats: ['Low back pain, neck pain and sciatica', 'Shoulder, knee, hip and ankle injuries', 'Sports injuries and post-surgery rehabilitation', 'Stroke and other neurological conditions such as Parkinson’s disease', 'Arthritis and joint pain', 'Cerebral palsy and developmental delay in children', 'Falls prevention and mobility in older adults', 'Breathing problems and pelvic floor health'],
+        when: ['Pain that is not settling or keeps coming back', 'Difficulty walking, balancing or using an arm or leg after a stroke, fracture or operation', 'A child who is late to sit, crawl or walk, or walks differently', 'You want to return to sport or heavy work safely'],
+        expect: 'Your physiotherapist will ask about your history and goals, examine how you move and explain the likely cause. Treatment may include manual therapy, exercises, walking practice or equipment advice, with a home programme between visits. Many physiotherapists also visit at home, which helps after surgery or stroke.',
+        faqs: [faqFees('a physiotherapist in Nigeria'), ['Can a physiotherapist come to my home?', 'Many can. On RehabVerve, professionals show whether they offer home visits and which areas they cover, so you can filter for home-visit physiotherapists near you.'], ['Do I need a doctor’s referral to see a physiotherapist?', 'For most private physiotherapy you can book directly. Your physiotherapist will tell you if they think you need a doctor first, for example for sudden severe pain, weakness, numbness or after a serious injury.'], faqVerified],
+        conditions: ['low-back-pain', 'stroke-rehabilitation', 'cerebral-palsy', 'spinal-cord-injury', 'amputation-prosthetics']
+    },
+    {
+        slug: 'speech-therapists', value: 'speech-therapy', singular: 'speech and language therapist', plural: 'Speech and language therapists',
+        title: 'Speech Therapists in Nigeria — Children & Adults',
+        desc: 'Find verified speech and language therapists in Nigeria for speech delay, stammering, voice, swallowing and stroke. Compare fees and book online or in person.',
+        h1: 'Find a speech and language therapist in Nigeria',
+        intro: 'Speech and language therapists help children and adults communicate, understand language, speak clearly, use their voice and swallow safely. RehabVerve lists verified speech therapists you can compare by location, fees and online availability.',
+        does: ['Assess speech sounds, understanding, expression, voice, fluency and swallowing', 'Run play-based language therapy with young children and coach parents to continue at home', 'Treat stammering and voice problems', 'Help adults regain speech and language after stroke or brain injury', 'Assess and manage swallowing difficulties (dysphagia)', 'Introduce alternative communication such as picture systems and devices'],
+        treats: ['Late talking and language delay', 'Unclear speech in children', 'Stammering (stuttering)', 'Voice problems', 'Aphasia and speech difficulty after stroke', 'Swallowing difficulties', 'Communication in autism and developmental delay', 'Hearing-related speech and language difficulties'],
+        when: ['Your child has few words for their age, is hard to understand or is not responding to their name', 'Someone speaks slowly, slurs words or cannot find words after a stroke', 'Eating or drinking leads to coughing or choking', 'Stammering is affecting school, work or confidence'],
+        expect: 'The therapist will take a history, play or talk with the person to assess communication, and explain what they find. Therapy is usually weekly or fortnightly, with short daily activities for the family. Many speech therapy sessions work well by video.',
+        faqs: [faqFees('a speech therapist in Nigeria'), ['At what age should I worry about my child’s speech?', 'If your child is not saying words by about 18 months, not joining words by about two years, or is very hard to understand by three, it is worth asking a speech and language therapist. Early help usually makes therapy easier.'], ['Can speech therapy be done online?', 'Yes. Many speech and language therapists offer video sessions for children and adults, with the parent or caregiver helping at home. Look for professionals marked as working online.'], faqVerified],
+        conditions: ['speech-delay-children', 'autism', 'stroke-rehabilitation', 'developmental-delay', 'hearing-loss']
+    },
+    {
+        slug: 'psychologists-counsellors', value: 'psychology', singular: 'psychologist or counsellor', plural: 'Psychologists and counsellors',
+        title: 'Psychologists & Counsellors in Nigeria — Online or In Person',
+        desc: 'Find verified psychologists and counsellors in Nigeria for anxiety, depression, trauma, grief and substance use. Private online or in-person sessions.',
+        h1: 'Find a psychologist or counsellor in Nigeria',
+        intro: 'Psychologists and counsellors offer talking therapy for emotional, mental health and behaviour difficulties, including anxiety, depression, trauma, grief, stress and substance use. On RehabVerve you can choose a verified professional and meet them privately online or in person.',
+        does: ['Listen without judgement and help you understand what you are feeling and why', 'Use talking therapies such as cognitive behavioural therapy (CBT) and motivational interviewing', 'Build coping, relapse-prevention and problem-solving skills', 'Support children, teenagers, couples and families', 'Carry out psychological assessments where needed', 'Work alongside doctors and other professionals when medicines or medical care are needed'],
+        treats: ['Depression and low mood', 'Anxiety, panic and worry', 'Stress, burnout and sleep difficulties', 'Trauma and post-traumatic stress', 'Grief and major life changes', 'Alcohol, drug and other substance use', 'Relationship and family difficulties', 'ADHD, anger and behaviour difficulties in children and teenagers'],
+        when: ['Worry, sadness or stress is getting in the way of work, school, sleep or relationships', 'You are using alcohol or drugs more than you want to, or someone you love is', 'You have been through something frightening or painful and cannot move on', 'You want a private place to talk to a trained professional'],
+        expect: 'The first session is usually a conversation about what brings you, your history and what you want to change. Your therapist agrees goals with you and meets weekly or every two weeks. Everything you share is confidential, apart from the rare situations where someone is at serious risk.',
+        faqs: [['What is the difference between a psychologist, a counsellor and a psychiatrist?', 'Psychologists and counsellors provide talking therapy. Psychiatrists are doctors who can diagnose and prescribe medicines. Many people benefit from talking therapy alone; some also need medical care, and a good therapist will tell you when to see a doctor.'], faqFees('a psychologist or counsellor in Nigeria'), ['Is online therapy private and effective?', 'Online therapy is private when you join from a quiet place, and research shows video therapy can work as well as in-person therapy for many people with depression, anxiety and substance use. It is not an emergency service: in a crisis call 112 or go to the nearest hospital.'], faqVerified],
+        conditions: ['depression', 'anxiety', 'trauma-ptsd', 'substance-use-recovery', 'adhd']
+    },
+    {
+        slug: 'behaviour-therapists', value: 'behaviour-therapy', singular: 'behaviour therapist', plural: 'Behaviour therapists',
+        title: 'Behaviour Therapists in Nigeria — Autism & ADHD Support',
+        desc: 'Find verified behaviour therapists in Nigeria for autism, ADHD, tantrums and school difficulties. Parent coaching and sessions at home, clinic or online.',
+        h1: 'Find a behaviour therapist in Nigeria',
+        intro: 'Behaviour therapists help children and adults build helpful skills and reduce behaviours that get in the way of learning, family life and friendships. They work with autism, ADHD, anger, defiance and school difficulties, and they coach parents and teachers as well as the person themselves.',
+        does: ['Observe behaviour in context and work out what triggers and maintains it', 'Write a behaviour support plan with clear, kind strategies', 'Teach communication, social, play and daily-living skills', 'Use positive reinforcement and structured routines', 'Coach parents and teachers to use the same approach at home and in class', 'Track progress and adjust the plan'],
+        treats: ['Autism spectrum support', 'ADHD: focus, impulsivity and routines', 'Tantrums, aggression and defiance', 'School refusal and classroom difficulties', 'Toilet training and sleep routines', 'Social skills and friendships', 'Anxiety-related behaviours in children', 'Habits and compulsive behaviours'],
+        when: ['Behaviour at home or school is hard to manage and nothing seems to work', 'Your child has an autism or ADHD diagnosis and you want practical strategies', 'A teacher has raised concerns about attention, aggression or refusal to go to school', 'Daily routines such as meals, bedtime or getting ready are a battle'],
+        expect: 'Expect a first meeting with parents or caregivers, observation of the child, and a written plan with a few focus goals. Sessions combine work with the child and coaching for adults, with regular reviews.',
+        faqs: [faqFees('a behaviour therapist in Nigeria'), ['Is behaviour therapy only for autism?', 'No. It is also used for ADHD, anger, anxiety, school refusal, toilet training and many other everyday behaviour difficulties, in children and adults.'], ['Will my child need to attend in person?', 'Not always. Many behaviour therapists coach parents by video and observe routines at home, which is often where the strategies matter most.'], faqVerified],
+        conditions: ['autism', 'adhd', 'developmental-delay', 'anxiety']
+    },
+    {
+        slug: 'rehabilitation-nurses', value: 'nursing', singular: 'rehabilitation nurse', plural: 'Rehabilitation nurses',
+        title: 'Rehabilitation & Home Care Nurses in Nigeria',
+        desc: 'Find verified rehabilitation and home care nurses in Nigeria for wound care, post-stroke and elderly care at home. Compare fees and book.',
+        h1: 'Find a rehabilitation or home care nurse in Nigeria',
+        intro: 'Rehabilitation and home care nurses support recovery at home or in a clinic, with wound care, medicines, personal care and training for family caregivers. Compare verified nurses on RehabVerve by area covered and fees.',
+        does: ['Dress wounds and prevent pressure sores', 'Give medicines and injections as prescribed and watch for side effects', 'Help with personal care, mobility and safe transfers', 'Monitor blood pressure, blood sugar and recovery', 'Care for catheters, feeding tubes and stomas', 'Teach family caregivers what to do and when to call a doctor'],
+        treats: ['Recovery after stroke or surgery', 'Wound and pressure-sore care', 'Elderly and long-term home care', 'Diabetes and blood-pressure monitoring', 'Palliative and end-of-life support', 'Newborn and postnatal home care'],
+        when: ['Someone has been discharged from hospital and needs nursing care at home', 'A wound needs regular dressing', 'A relative is bedridden and the family needs training and support', 'Regular medicines or injections must be given on time'],
+        expect: 'The nurse will review the doctor’s instructions, assess the person and the home, agree a visiting schedule and show family members what they can safely do. They will tell you clearly when something needs a doctor.',
+        faqs: [faqFees('a home care nurse in Nigeria'), ['Can a nurse give injections or drips at home?', 'Registered nurses can give prescribed injections and some treatments at home. Always have a written prescription, and check the nurse’s registration before the visit.'], ['How do I choose a nurse for an elderly parent?', 'Look for verified listings, read reviews, ask about experience with your parent’s condition and agree on visiting hours and what is included before you start.'], faqVerified],
+        conditions: ['stroke-rehabilitation', 'spinal-cord-injury', 'dementia-care']
+    },
+    {
+        slug: 'rehabilitation-doctors', value: 'doctor', singular: 'doctor or rehabilitation physician', plural: 'Doctors and rehabilitation physicians',
+        title: 'Rehabilitation Doctors & Physicians in Nigeria',
+        desc: 'Find verified doctors and rehabilitation physicians in Nigeria who coordinate recovery plans for stroke, pain, injury and disability. Book a consultation.',
+        h1: 'Find a doctor or rehabilitation physician in Nigeria',
+        intro: 'Doctors and rehabilitation physicians (physiatrists) diagnose conditions, prescribe medicines and coordinate the rest of the rehab team. Use RehabVerve to find verified doctors with experience in rehabilitation, pain, stroke, child development and mental health.',
+        does: ['Diagnose conditions and explain your options', 'Prescribe medicines and arrange tests and scans', 'Treat pain, spasticity and other medical problems that limit recovery', 'Decide when you need therapy, equipment, surgery or a specialist referral', 'Coordinate physiotherapists, occupational therapists, speech therapists and nurses', 'Review progress and adjust the plan'],
+        treats: ['Stroke and brain or spinal cord injury', 'Chronic pain and musculoskeletal problems', 'Cerebral palsy and developmental conditions', 'Withdrawal safety and medical care for substance use', 'Medication review for mental health conditions', 'Post-surgical and post-accident recovery'],
+        when: ['You need a diagnosis or a medical plan before starting therapy', 'You are thinking of stopping alcohol, sleeping pills, tramadol or codeine and want to do it safely', 'Symptoms are getting worse or are new, such as weakness, numbness or severe pain', 'You want one clinician to coordinate several therapists'],
+        expect: 'Your doctor will take a history, examine you, explain the diagnosis and plan, and may request tests or refer you onward. You will leave knowing what to do next, which therapies to book and when to come back.',
+        faqs: [faqFees('a rehabilitation doctor in Nigeria'), ['When should I see a doctor rather than a therapist?', 'See a doctor for a diagnosis, for sudden or severe symptoms, for medicines and before stopping alcohol or drugs that cause withdrawal. Therapists then carry out the day-to-day rehabilitation, and your doctor and therapists can work together.'], ['Are emergencies handled here?', 'No. For chest pain, stroke signs, severe bleeding, breathing difficulty or thoughts of self-harm, call 112 or go to the nearest hospital immediately.'], faqVerified],
+        conditions: ['stroke-rehabilitation', 'substance-use-recovery', 'spinal-cord-injury']
+    },
+    {
+        slug: 'prosthetists-orthotists', value: 'prosthetics-orthotics', singular: 'prosthetist or orthotist', plural: 'Prosthetists and orthotists',
+        title: 'Prosthetists & Orthotists in Nigeria — Limbs, Braces',
+        desc: 'Find verified prosthetists and orthotists in Nigeria for artificial limbs, braces, splints and footwear. Compare providers and book an assessment.',
+        h1: 'Find a prosthetist or orthotist in Nigeria',
+        intro: 'Prosthetists design and fit artificial limbs. Orthotists provide braces, splints, supports and special footwear. RehabVerve helps you find verified providers and compare how and where they work.',
+        does: ['Assess your needs, measurements and goals', 'Make and fit artificial limbs, braces, splints and supportive footwear', 'Adjust the device so it is comfortable and safe', 'Teach you to wear, care for and use it', 'Work with physiotherapists and doctors on training and follow-up', 'Repair and replace devices as your needs change'],
+        treats: ['Limb loss and amputation', 'Foot drop and weak muscles', 'Clubfoot and other foot and leg differences in children', 'Scoliosis and spinal bracing', 'Fracture and post-surgery support', 'Diabetic foot and flat feet', 'Cerebral palsy and low muscle tone'],
+        when: ['You or your child needs a brace, splint or special shoe', 'You have had an amputation and want to start walking again', 'An existing device is painful, loose or worn out', 'Your doctor or therapist suggested an orthosis'],
+        expect: 'You will have an assessment and measurements, sometimes a cast or scan, then one or more fittings. Expect follow-up visits for adjustments, because a good fit often takes a few attempts.',
+        faqs: [faqFees('a prosthetic limb or brace in Nigeria'), ['How long does it take to get a prosthesis or brace?', 'Simple braces and supports can be ready in days. Custom prostheses usually take longer because of measurement, fabrication, fitting and adjustments; your provider will give you a timeline.'], ['Do I need a prescription?', 'A referral from your doctor or therapist helps, especially for children and complex needs, but you can usually book an assessment directly to discuss your options.'], faqVerified],
+        conditions: ['amputation-prosthetics', 'cerebral-palsy', 'spinal-cord-injury']
+    },
+    {
+        slug: 'audiologists', value: 'audiology', singular: 'audiologist', plural: 'Audiologists',
+        title: 'Audiologists in Nigeria — Hearing Tests & Hearing Aids',
+        desc: 'Find verified audiologists in Nigeria for hearing tests, hearing aids, tinnitus and balance problems. Compare providers and book an appointment.',
+        h1: 'Find an audiologist in Nigeria',
+        intro: 'Audiologists test hearing and balance, fit hearing aids and help with tinnitus. If you or your child may not be hearing well, RehabVerve helps you find verified audiologists and book a hearing assessment.',
+        does: ['Test hearing for babies, children and adults', 'Explain the results and what they mean for daily life and learning', 'Choose, fit and adjust hearing aids', 'Assess dizziness and balance problems', 'Advise on tinnitus (ringing in the ears) and hearing protection', 'Refer to ENT doctors and speech therapists when needed'],
+        treats: ['Hearing loss in children and adults', 'Delayed speech where hearing may be involved', 'Tinnitus', 'Dizziness and balance problems', 'Ear infections and glue ear follow-up', 'Noise-related hearing damage'],
+        when: ['A baby or child does not react to sounds or is slow to talk', 'You often ask people to repeat themselves or turn the television up', 'You hear ringing or feel dizzy', 'A teacher or doctor suggested a hearing test'],
+        expect: 'A hearing assessment is quick and painless. Results are explained straight away, and if you need hearing aids the audiologist will discuss options, fit them and book a follow-up.',
+        faqs: [faqFees('a hearing test in Nigeria'), ['How early can a baby’s hearing be tested?', 'Hearing can be checked from the first weeks of life. If you have any concern about how your baby responds to sound, ask for a test rather than waiting.'], ['Does hearing loss affect speech?', 'Yes. Children who cannot hear well can be slow to talk, so a hearing test is often the first step if speech is delayed.'], faqVerified],
+        conditions: ['hearing-loss', 'speech-delay-children']
+    },
+    {
+        slug: 'special-educators', value: 'special-education', singular: 'special educator or tutor', plural: 'Special educators and tutors',
+        title: 'Special Educators & Tutors in Nigeria — Learning Support',
+        desc: 'Find verified special educators and tutors in Nigeria for dyslexia, autism and learning differences. Private tutoring and online classes for children.',
+        h1: 'Find a special educator or tutor in Nigeria',
+        intro: 'Special educators and tutors help children who learn differently to read, write, calculate and enjoy school. On RehabVerve you can find verified tutors for one-to-one help and join small online classes taught by trained educators.',
+        does: ['Assess how a child learns and where they need support', 'Write an individual learning plan with achievable goals', 'Teach reading, writing and number skills in step-by-step ways', 'Use visual, hands-on and assistive tools', 'Work with parents, teachers and therapists', 'Prepare children for exams and school transitions'],
+        treats: ['Dyslexia and other learning differences', 'Autism and intellectual disability', 'ADHD and attention difficulties', 'Hearing or visual impairment (sign language, braille)', 'Gaps in reading and maths', 'Exam and homework support'],
+        when: ['Your child is struggling to read, write or do maths despite trying hard', 'A school report mentions learning difficulties', 'Your child needs a quiet, structured environment with a patient teacher', 'You want home or online lessons rather than a crowded class'],
+        expect: 'Tutoring starts with getting to know your child’s strengths and difficulties. Lessons are short, structured and encouraging, with simple activities to practise at home and regular feedback for parents.',
+        faqs: [faqFees('a special educator or private tutor in Nigeria'), ['Do you offer online classes for children?', 'Yes. RehabVerve lists small live online classes by subject and age, plus private tutors. Children can join from home or abroad.'], ['How do I know if my child needs a special educator?', 'If your child is working hard but falling behind, or if a teacher suggests extra help, a learning assessment and a few sessions with a special educator can show what support would help most.'], faqVerified],
+        conditions: ['autism', 'adhd', 'developmental-delay']
+    },
+    {
+        slug: 'dietitians', value: 'dietetics', singular: 'dietitian or nutritionist', plural: 'Dietitians and nutritionists',
+        title: 'Dietitians & Nutritionists in Nigeria — Find & Book',
+        desc: 'Find verified dietitians and nutritionists in Nigeria for diabetes, child feeding, weight, swallowing and recovery diets. Book a consultation.',
+        h1: 'Find a dietitian or nutritionist in Nigeria',
+        intro: 'Dietitians and nutritionists help you eat in ways that support your health, treatment and recovery. Compare verified professionals on RehabVerve for medical nutrition, children’s feeding and everyday healthy eating.',
+        does: ['Review what you eat and your health goals', 'Plan meals that fit your condition, budget and culture', 'Advise on diabetes, blood pressure, kidney and heart conditions', 'Support children with feeding problems and poor growth', 'Adapt food textures for people with swallowing difficulties', 'Follow progress and adjust the plan'],
+        treats: ['Diabetes and high blood pressure', 'Weight management', 'Child feeding and growth concerns', 'Nutrition after stroke or surgery', 'Swallowing diets', 'Malnutrition and low appetite in older adults', 'Pregnancy and breastfeeding nutrition'],
+        when: ['A doctor suggested a special diet', 'A child is a very fussy eater or is not gaining weight', 'You want practical meal plans using local foods', 'Someone has difficulty chewing or swallowing'],
+        expect: 'Your dietitian will ask about your usual meals, health and lifestyle, then give a practical plan with local foods and follow-up visits to adjust it.',
+        faqs: [faqFees('a dietitian in Nigeria'), ['Do dietitians use local Nigerian foods?', 'Good dietitians build plans from foods you already eat and can afford, adjusting portions and cooking methods rather than asking you to change your whole diet.'], ['Can I see a dietitian online?', 'Yes. Many offer video consultations and share meal plans by message.'], faqVerified],
+        conditions: ['stroke-rehabilitation', 'dementia-care']
+    },
+    {
+        slug: 'social-workers', value: 'social-work', singular: 'social worker', plural: 'Social workers',
+        title: 'Social Workers in Nigeria — Family & Community Support',
+        desc: 'Find verified social workers in Nigeria for family support, disability, caregiver stress and substance use recovery. Book a private consultation.',
+        h1: 'Find a social worker in Nigeria',
+        intro: 'Social workers help people and families deal with the practical and emotional side of illness, disability and hardship. They connect you with services, support caregivers and help families through recovery.',
+        does: ['Listen to the whole family’s situation and priorities', 'Connect you with community, school, health and legal services', 'Support caregivers who are tired, stressed or isolated', 'Help with discharge planning and returning to school or work', 'Work with families affected by substance use', 'Protect children and vulnerable adults and speak up for their rights'],
+        treats: ['Family and caregiver stress', 'Disability and long-term illness', 'Substance use and its impact on families', 'Child welfare and school difficulties', 'Returning to community after hospital', 'Bereavement and major life changes'],
+        when: ['You are caring for someone and feel overwhelmed', 'You are not sure what help or services you are entitled to', 'Family relationships are strained by illness or addiction', 'A child is at risk or struggling at school'],
+        expect: 'A social worker will meet you and your family, understand your needs, agree on goals and link you to the right services, checking in over time.',
+        faqs: [faqFees('a social worker in Nigeria'), ['How is a social worker different from a counsellor?', 'Counsellors focus on talking therapy. Social workers also help with practical matters such as services, schools, benefits and family arrangements, alongside emotional support.'], ['Is what I share confidential?', 'Yes, with limited exceptions where someone is at serious risk. Your social worker will explain the rules at the start.'], faqVerified],
+        conditions: ['substance-use-recovery', 'dementia-care', 'depression']
+    },
+    {
+        slug: 'rehabilitation-consultants', value: 'consultant', singular: 'rehabilitation consultant', plural: 'Rehabilitation consultants',
+        title: 'Rehabilitation Consultants in Nigeria — Plans & Assessments',
+        desc: 'Find verified rehabilitation consultants in Nigeria to coordinate care plans, return-to-work assessments and complex recovery. Book a consultation.',
+        h1: 'Find a rehabilitation consultant in Nigeria',
+        intro: 'Rehabilitation consultants bring the whole picture together: they assess what you need, build a plan across several professionals and keep it on track. They are especially useful for complex or long-term recovery.',
+        does: ['Review your medical, therapy and social situation', 'Set clear, realistic goals with you and your family', 'Coordinate therapists, doctors, nurses and equipment suppliers', 'Plan return to school or work and workplace adjustments', 'Advise employers, insurers and schools where appropriate', 'Review progress and update the plan'],
+        treats: ['Complex injuries and long-term conditions', 'Stroke and brain injury', 'Return-to-work planning', 'Disability assessments and equipment advice', 'Programme design for centers and schools'],
+        when: ['You are seeing several professionals and want one clear plan', 'Recovery has stalled and you want a fresh look', 'You are planning to return to work after injury or illness', 'An employer, school or insurer needs an independent assessment'],
+        expect: 'You will usually have a longer first appointment that covers history, goals and your current care, then a written plan and review dates.',
+        faqs: [faqFees('a rehabilitation consultant in Nigeria'), ['When do I need a rehabilitation consultant?', 'Consider one when care involves many professionals, when progress is slow, or when you need help planning a return to work or school.'], ['Can a consultant replace my therapist?', 'No. A consultant coordinates and advises; your therapists continue the hands-on treatment.'], faqVerified],
+        conditions: ['stroke-rehabilitation', 'spinal-cord-injury', 'amputation-prosthetics']
+    },
+    {
+        slug: 'pharmacists', value: 'pharmacy', singular: 'pharmacist', plural: 'Pharmacists',
+        title: 'Pharmacists in Nigeria — Medicine Advice & Reviews',
+        desc: 'Find verified pharmacists in Nigeria for medicine advice, safe use and reviews for long-term conditions. Compare providers on RehabVerve.',
+        h1: 'Find a pharmacist in Nigeria',
+        intro: 'Pharmacists help you use medicines safely and get the best from them. Compare verified pharmacists on RehabVerve for medicine reviews, advice on side effects and interactions, and support for long-term treatment.',
+        does: ['Explain what each medicine is for and how to take it', 'Review all your medicines to check for interactions and duplicates', 'Advise on side effects and what to do about them', 'Support people on long-term treatment to keep taking medicines correctly', 'Advise on safe use of pain relievers, sleeping pills and other medicines that can cause dependence', 'Know when to send you back to your doctor'],
+        treats: ['Long-term conditions such as diabetes and high blood pressure', 'Pain medicines and safe use', 'Medicines for mental health conditions', 'Medicines for children and older adults', 'Questions about side effects and interactions'],
+        when: ['You take several medicines and are not sure they fit together', 'You have side effects or are tempted to stop a medicine', 'You are worried about dependence on pain or sleeping tablets', 'You want clear advice for a child or an older parent'],
+        expect: 'The pharmacist will ask what you take and why, explain each medicine in plain language and suggest changes to discuss with your doctor.',
+        faqs: [faqFees('a pharmacist consultation in Nigeria'), ['Can a pharmacist change my prescription?', 'Pharmacists advise and can raise concerns with your prescriber, but changes to a prescription are made by your doctor.'], ['Is it safe to stop a medicine by myself?', 'No. Stopping some medicines suddenly can be dangerous. Speak to your doctor or pharmacist first.'], faqVerified],
+        conditions: ['substance-use-recovery', 'depression']
+    }
+];

@@ -31,7 +31,7 @@ const AI_DAILY_LIMIT = defineInt('AI_DAILY_LIMIT', { default: 20 });
 
 // Directory categories the report may link to (must match assets/js/data.js).
 const CATEGORIES = [
-    'physiotherapy', 'occupational-therapy', 'speech-therapy', 'psychology', 'behaviour-therapy',
+    'occupational-therapy', 'physiotherapy', 'speech-therapy', 'psychology', 'behaviour-therapy',
     'nursing', 'doctor', 'prosthetics-orthotics', 'audiology', 'special-education', 'dietetics',
     'social-work', 'consultant', 'pharmacy'
 ];

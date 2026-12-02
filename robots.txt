@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /offline.html
 
 Sitemap: https://www.rehabverve.com.ng/sitemap.xml

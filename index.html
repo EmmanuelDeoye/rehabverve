@@ -3,26 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>RehabVerve — Rehabilitation and mental health care across Africa</title>
-    <meta name="description" content="Find verified physiotherapists, psychologists, counsellors, behaviour and rehab specialists, centers and mobile services across Africa. Private online therapy for mental health, behaviour and substance use, plus online classes for children.">
+    <title>Therapists, Rehab Centers &amp; Online Therapy in Nigeria | RehabVerve</title>
+    <meta name="description" content="Find verified occupational therapists, physiotherapists, speech therapists, psychologists and counsellors in Nigeria. Book home visits, rehab centers, private online therapy and kids' classes.">
     <meta name="theme-color" content="#e4e9f1">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="RehabVerve">
-    <meta property="og:title" content="RehabVerve — Rehabilitation and mental health care across Africa">
-    <meta property="og:description" content="Rehab professionals, centers, private online therapy for mental health and substance use, and classes for children — in one app.">
+    <meta property="og:title" content="RehabVerve — Therapists, Rehab Centers &amp; Online Therapy in Nigeria">
+    <meta property="og:description" content="Verified occupational therapists, physiotherapists, psychologists and rehab centers, private online therapy for mental health and substance use, and classes for children.">
     <meta property="og:image" content="https://www.rehabverve.com.ng/assets/img/og-card.png">
     <meta property="og:url" content="https://www.rehabverve.com.ng/">
     <meta property="og:locale" content="en_NG">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="RehabVerve — Rehabilitation and mental health care across Africa">
-    <meta name="twitter:description" content="Rehab professionals, centers, private online therapy for mental health and substance use, and classes for children — in one app.">
+    <meta name="twitter:title" content="RehabVerve — Therapists, Rehab Centers &amp; Online Therapy in Nigeria">
+    <meta name="twitter:description" content="Verified therapists and rehab centers, private online therapy and classes for children.">
     <meta name="twitter:image" content="https://www.rehabverve.com.ng/assets/img/og-card.png">
     <link rel="canonical" href="https://www.rehabverve.com.ng/">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
     <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
     <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
     <link rel="manifest" href="manifest.json">
+    <link rel="alternate" type="application/rss+xml" title="RehabVerve health news" href="/feed.xml">
+    <meta name="author" content="RehabVerve">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="RehabVerve">
@@ -46,19 +48,25 @@
         "@context": "https://schema.org",
         "@graph": [
             {
-                "@type": "Organization",
+                "@type": ["Organization", "MedicalOrganization"],
                 "@id": "https://www.rehabverve.com.ng/#org",
                 "name": "RehabVerve",
                 "url": "https://www.rehabverve.com.ng/",
                 "logo": "https://www.rehabverve.com.ng/assets/img/icon-512.png",
-                "description": "A rehabilitation and mental health care network connecting families with verified professionals and centers across Africa.",
-                "contactPoint": { "@type": "ContactPoint", "contactType": "customer support", "email": "rehabverve@gmail.com", "availableLanguage": "English" }
+                "image": "https://www.rehabverve.com.ng/assets/img/og-card.png",
+                "description": "A rehabilitation and mental health network connecting families with verified therapists, doctors and care centers across Africa.",
+                "email": "rehabverve@gmail.com",
+                "telephone": "+234 813 291 2880",
+                "address": { "@type": "PostalAddress", "streetAddress": "44 Shonola Street, Ogba", "addressLocality": "Ikeja", "addressRegion": "Lagos", "addressCountry": "NG" },
+                "areaServed": [{ "@type": "Country", "name": "Nigeria" }, { "@type": "Place", "name": "Africa" }],
+                "contactPoint": { "@type": "ContactPoint", "contactType": "customer support", "email": "rehabverve@gmail.com", "telephone": "+234 813 291 2880", "availableLanguage": "English" }
             },
             {
                 "@type": "WebSite",
                 "@id": "https://www.rehabverve.com.ng/#website",
                 "url": "https://www.rehabverve.com.ng/",
                 "name": "RehabVerve",
+                "inLanguage": "en-NG",
                 "publisher": { "@id": "https://www.rehabverve.com.ng/#org" }
             }
         ]
@@ -69,15 +77,30 @@
 <main id="main" tabindex="-1">
     <div class="view section"><div class="container"><div class="spinner"></div></div></div>
 </main>
-<noscript><div class="container section"><p>RehabVerve needs JavaScript. Please enable it in your browser settings.</p></div></noscript>
+<noscript>
+    <div class="container section">
+        <h1>RehabVerve: therapists, rehab centers and online therapy in Nigeria</h1>
+        <p>RehabVerve needs JavaScript to run the app. You can still browse our guides:</p>
+        <ul>
+            <li><a href="/professionals/">Find a professional</a>: <a href="/occupational-therapists/">occupational therapists</a>, <a href="/physiotherapists/">physiotherapists</a>, <a href="/speech-therapists/">speech therapists</a>, <a href="/psychologists-counsellors/">psychologists and counsellors</a></li>
+            <li><a href="/online-therapy/">Private online therapy</a> for mental health, behaviour and substance use</li>
+            <li><a href="/rehabilitation-centers/">Rehabilitation centers</a>, <a href="/home-visit-therapy/">home visit therapy</a> and <a href="/kids-online-classes/">online classes for children</a></li>
+            <li><a href="/conditions/">Condition guides</a>, <a href="/locations/">cities</a> and <a href="/updates/">health news</a></li>
+        </ul>
+    </div>
+</noscript>
 
 <script src="assets/js/data.js"></script>
+<script src="assets/js/slug.js"></script>
+<script src="assets/js/seo-links.js"></script>
 <script src="assets/js/app.js"></script>
 <script src="assets/js/motion.js"></script>
 <script src="assets/js/router.js"></script>
 <script defer src="https://www.gstatic.com/firebasejs/12.18.0/firebase-app-compat.js"></script>
 <script defer src="https://www.gstatic.com/firebasejs/12.18.0/firebase-auth-compat.js"></script>
 <script defer src="https://www.gstatic.com/firebasejs/12.18.0/firebase-database-compat.js"></script>
+<script defer src="assets/js/care-guide.js"></script>
+<script defer src="assets/js/ai-direct.js"></script>
 <script defer src="assets/js/chat-local.js"></script>
 <script defer src="assets/js/chat.js"></script>
 <script defer src="assets/js/firebase-init.js"></script>

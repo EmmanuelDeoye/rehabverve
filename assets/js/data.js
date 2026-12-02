@@ -6,8 +6,8 @@
     // The rehabilitation team. `match` finds older listings that only have a free-text job title;
     // `legacy` keeps old ?category= links working.
     const CATEGORIES = [
-        { value: 'physiotherapy', label: 'Physiotherapist', short: 'Physiotherapy', icon: 'bx-body', match: /physio/i, legacy: ['Physiotherapist'] },
         { value: 'occupational-therapy', label: 'Occupational Therapist', short: 'Occupational therapy', icon: 'bx-brush', match: /occupational/i, legacy: ['Occupational', 'Occupational Therapist'] },
+        { value: 'physiotherapy', label: 'Physiotherapist', short: 'Physiotherapy', icon: 'bx-body', match: /physio/i, legacy: ['Physiotherapist'] },
         { value: 'speech-therapy', label: 'Speech & Language Therapist', short: 'Speech therapy', icon: 'bx-message-rounded-dots', match: /speech|language/i, legacy: ['Speech', 'Speech Therapist'] },
         { value: 'psychology', label: 'Psychologist', short: 'Psychology', icon: 'bx-brain', match: /psycholog|counsel/i, legacy: ['Psychologist'] },
         { value: 'behaviour-therapy', label: 'Behaviour Therapist', short: 'Behaviour therapy', icon: 'bx-happy-alt', match: /behavio|aba\b/i, legacy: ['Behavioural'] },

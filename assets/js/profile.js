@@ -222,7 +222,7 @@
         RV.renderAds();
 
         head.querySelector('[data-book]') && head.querySelector('[data-book]').addEventListener('click', () => RV.book({ listing: L, listingKind: kind }));
-        head.querySelector('[data-share]').addEventListener('click', () => share(name));
+        head.querySelector('[data-share]').addEventListener('click', () => share(name, shareUrl(kind, L, key)));
         if (owner) {
             head.querySelector('[data-edit]').addEventListener('click', () => openEditor({ kind, L, key, s }));
             loadRequests(s.user.uid);
@@ -230,8 +230,15 @@
         if (canReview) wireReview(key, s, mine);
     }
 
-    function share(name) {
-        const url = location.href.replace(/[?&]book=1/, '');
+    // Verified listings have an address page for search engines and chat apps (tools/seo); share that one
+    function shareUrl(kind, L, key) {
+        if (!RV.slug || L.verified !== true) return location.href.replace(/[?&]book=1/, '');
+        if (kind === 'pros') return `${location.origin}/professionals/${RV.slug.listing(L.name, L.job, L.city, key)}/`;
+        if (kind === 'centers') return `${location.origin}/rehabilitation-centers/${RV.slug.listing(L.centerName, L.centerType, L.city, key)}/`;
+        return location.href.replace(/[?&]book=1/, '');
+    }
+    function share(name, url) {
+        url = url || location.href.replace(/[?&]book=1/, '');
         if (navigator.share) navigator.share({ title: `${name} on RehabVerve`, url }).catch(() => {});
         else navigator.clipboard.writeText(url).then(() => RV.toast('Profile link copied', 'success'), () => RV.toast(url));
     }
