@@ -14,7 +14,7 @@
 
     const CHECK_EVERY = 15 * 60 * 1000;   // background check interval
     const MIN_GAP = 60 * 1000;            // never check more often than this
-    const MAX_ASSETS = 14;
+    const MAX_ASSETS = 24;
 
     let reg = null;
     let lastCheck = 0;
@@ -50,14 +50,18 @@
         });
     }
 
+    // Files worth checking: the shell, plus every screen, script and style the app has loaded so far
+    // (the router fetches screens and scripts itself, so they are found in the performance log).
     function sameOriginAssets() {
         const urls = new Set([location.origin + location.pathname + location.search]);
-        document.querySelectorAll('link[rel="stylesheet"][href], script[src]').forEach(el => {
+        const add = raw => {
             try {
-                const u = new URL(el.getAttribute('href') || el.getAttribute('src'), location.href);
-                if (u.origin === location.origin) urls.add(u.origin + u.pathname + u.search);
+                const u = new URL(raw, location.href);
+                if (u.origin === location.origin && /\.(html|js|css|json)$/i.test(u.pathname)) urls.add(u.origin + u.pathname);
             } catch (e) { /* ignore */ }
-        });
+        };
+        document.querySelectorAll('link[rel="stylesheet"][href], script[src]').forEach(el => add(el.getAttribute('href') || el.getAttribute('src')));
+        (performance.getEntriesByType ? performance.getEntriesByType('resource') : []).forEach(r => add(r.name));
         return Array.from(urls).slice(0, MAX_ASSETS);
     }
 
@@ -138,7 +142,7 @@
 
     function registerWorker() {
         if (!('serviceWorker' in navigator)) return;
-        navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).then(r => {
+        navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => {
             reg = r;
             if (r.waiting && navigator.serviceWorker.controller) showButton('sw:' + r.waiting.scriptURL);
             watchWorker(r.installing);

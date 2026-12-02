@@ -2,77 +2,22 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Care Centers — RehabVerve</title>
-    <!-- SEO / social -->
-    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Rehab centers and mobile rehab services — RehabVerve</title>
+    <meta name="description" content="Rehabilitation centers, hospitals, special schools, home-care and mobile rehab teams across Africa — compare services, fees and the areas they cover.">
+    <meta property="og:title" content="Rehab centers and mobile rehab services — RehabVerve">
+    <meta property="og:description" content="Find a center or mobile rehab team near you.">
+    <meta property="og:image" content="https://www.rehabverve.com.ng/assets/img/icon-512.png">
     <link rel="canonical" href="https://www.rehabverve.com.ng/centers.html">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="RehabVerve">
-    <meta property="og:title" content="Care Centers — RehabVerve">
-    <meta property="og:description" content="Rehabilitation centers, hospitals, schools and home-care teams on the RehabVerve network.">
-    <meta property="og:image" content="https://www.rehabverve.com.ng/assets/img/og-card.png">
-    <meta property="og:locale" content="en_NG">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Care Centers — RehabVerve">
-    <meta name="twitter:description" content="Rehabilitation centers, hospitals, schools and home-care teams on the RehabVerve network.">
-    <meta name="twitter:image" content="https://www.rehabverve.com.ng/assets/img/og-card.png">
-    <meta property="og:url" content="https://www.rehabverve.com.ng/centers.html">
-    <link rel="manifest" href="/manifest.json">
-    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-
-    <meta name="description" content="Rehabilitation centers, hospitals, schools and home-care teams on the RehabVerve network.">
-    <meta name="theme-color" content="#e4e9f1">
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-    <link rel="stylesheet" href="assets/css/styles.css">
-    <link rel="stylesheet" href="assets/css/directory.css">
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
-    <link rel="stylesheet" href="assets/css/neo.css">
+    <meta name="robots" content="noindex">
+    <script>
+        // This page moved into the RehabVerve app: keep the query and section, then go there
+        (function () {
+            var sub = (location.hash.match(/^#([\w-]+)$/) || [])[1];
+            location.replace('./#/centers' + (sub ? '/' + sub : '') + location.search);
+        })();
+    </script>
+    <meta http-equiv="refresh" content="1;url=./#/centers">
 </head>
-<body class="page-directory">
-    <main class="l-main">
-        <section class="dir-hero">
-            <div class="vv-container">
-                <span class="vv-eyebrow" data-reveal>Approved centers</span>
-                <h1 class="vv-title" data-split>Care centers, <span class="vv-gradient-text">closer to you.</span></h1>
-                <p class="vv-lead" data-reveal>Rehabilitation centers, hospitals, schools and home‑care teams — reviewed and listed on the network.</p>
-                <div class="dir-search" role="search" data-reveal>
-                    <i class='bx bx-search'></i>
-                    <input type="search" id="center-search-input" placeholder="Search centers by name or location" aria-label="Search centers" autocomplete="off">
-                </div>
-                <div class="dir-chips" id="category-chips" role="toolbar" aria-label="Filter by type"></div>
-            </div>
-        </section>
-
-        <section class="vv-container">
-            <div class="dir-toolbar"><p class="dir-count" id="centers-count" aria-live="polite">Loading centers…</p></div>
-            <div class="dir-grid dir-grid--wide centers-container" id="centers-container">
-                <div class="card-skel vv-skel"></div><div class="card-skel vv-skel"></div><div class="card-skel vv-skel"></div>
-            </div>
-
-            <div class="dir-cta" data-reveal>
-                <div>
-                    <h3>Run a center or clinic?</h3>
-                    <p>List your facility and reach families searching for care.</p>
-                </div>
-                <a class="vv-btn vv-btn--primary" href="registration.html"><i class='bx bx-building'></i> Register your center</a>
-            </div>
-        </section>
-    </main>
-
-    <a href="assessment.html" class="floating-ai-button22" style="display: none;">
-        <i class='bx bx-bot'></i>
-        <span class="ai-button-text">Quick Assessment</span>
-    </a>
-
-    <script src="assets/js/navmodal.js"></script>
-    <script src="assets/js/verve.js"></script>
-    <script src="assets/js/updater.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/5.5.0/firebase.js"></script>
-    <script src="assets/js/configuration.js"></script>
-    <script src="assets/js/auth.js"></script>
-    <script src="assets/js/main.js"></script>
-    <script src="assets/js/centers.js"></script>
-    <script src="assets/js/track.js"></script>
-</body>
+<body><p><a href="./#/centers">Continue to RehabVerve</a></p></body>
 </html>
