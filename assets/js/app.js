@@ -324,8 +324,49 @@
     /* ================================================================== */
     /* Theme                                                                */
     /* ================================================================== */
-    // The earlier Neomorphic design is light only
-    RV.theme = { get: () => 'light', set() { /* light only */ }, toggle() { /* light only */ } };
+    // Theme: "light", "dark" or "system" (follow the device). The choice is saved as rv-theme and applied
+    // before first paint by assets/js/theme.js; this is the API the toggles and Settings use.
+    (function () {
+        const KEY = 'rv-theme';
+        const root = document.documentElement;
+        const prefersDark = () => !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+        const saved = () => { try { return localStorage.getItem(KEY) || 'system'; } catch (e) { return 'system'; } };
+        function sync() {
+            const dark = root.getAttribute('data-theme') === 'dark';
+            document.querySelectorAll('[data-theme-toggle]').forEach(b => {
+                const icon = b.querySelector('i');
+                if (icon) icon.className = `bx ${dark ? 'bx-sun' : 'bx-moon'}`;
+                const label = b.querySelector('.theme-label');
+                if (label) label.textContent = dark ? 'Light mode' : 'Dark mode';
+                b.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+                b.setAttribute('title', dark ? 'Light mode' : 'Dark mode');
+            });
+            document.querySelectorAll('[data-theme-choice]').forEach(r => { r.checked = r.value === saved(); });
+        }
+        function apply(dark) {
+            root.setAttribute('data-theme', dark ? 'dark' : 'light');
+            root.style.colorScheme = dark ? 'dark' : 'light';
+            const meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', dark ? '#1e222a' : '#e4e9f1');
+            sync();
+            document.dispatchEvent(new CustomEvent('rv:theme', { detail: dark ? 'dark' : 'light' }));
+        }
+        RV.theme = {
+            mode: saved,
+            get: () => (root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'),
+            set(mode) {
+                try { if (mode === 'system') localStorage.removeItem(KEY); else localStorage.setItem(KEY, mode); } catch (e) { /* storage blocked */ }
+                apply(mode === 'dark' || (mode === 'system' && prefersDark()));
+            },
+            toggle() { this.set(this.get() === 'dark' ? 'light' : 'dark'); },
+            sync
+        };
+        document.addEventListener('click', e => {
+            const t = e.target.closest('[data-theme-toggle]');
+            if (t) RV.theme.toggle();
+        });
+        document.addEventListener('rv:route', sync);
+    })();
 
     /* ================================================================== */
     /* Auth state                                                           */
@@ -442,14 +483,16 @@
                     </ul>
                     <div class="vv-drawer-extra">
                         <a href="#/assessment" class="vv-btn vv-btn--violet" data-nav="assessment"><i class='bx bx-bot'></i> AI Quick Assessment</a>
+                        <button type="button" class="vv-btn" data-theme-toggle><i class='bx bx-moon'></i> <span class="theme-label">Dark mode</span></button>
                         <div class="vv-drawer-account" id="rv-drawer-account"></div>
                         <div class="vv-drawer-legal"><a href="#/privacy">Privacy</a><a href="#/terms">Terms</a></div>
                     </div>
                 </div>
                 <div class="vv-scrim" id="rv-backdrop"></div>
                 <div class="vv-actions">
-                    <a href="#/assessment" class="vv-btn vv-btn--ghost vv-btn--sm vv-hide-mobile" data-nav="assessment"><i class='bx bx-bot'></i> AI Assessment</a>
+                    <a href="#/assessment" class="vv-btn vv-btn--ghost vv-btn--sm vv-hide-mobile" data-nav="assessment" aria-label="AI Assessment" title="AI Assessment"><i class='bx bx-bot'></i> AI Assessment</a>
                     <button type="button" class="vv-btn vv-btn--ghost vv-btn--sm vv-back" id="rv-back" aria-label="Go back" title="Back" hidden><i class='bx bx-chevron-left'></i></button>
+                    <button type="button" class="vv-btn vv-btn--ghost vv-btn--sm vv-theme" data-theme-toggle aria-label="Switch to dark mode" title="Dark mode"><i class='bx bx-moon'></i></button>
                     <div class="auth-buttons" id="rv-account"></div>
                     <button type="button" class="nav__toggle" id="rv-menu" aria-label="Open menu" aria-controls="rv-drawer" aria-expanded="false"><i class='bx bx-menu-alt-right'></i></button>
                 </div>
@@ -693,6 +736,7 @@
             });
         }
         updateInstallButtons();
+        if (RV.theme) RV.theme.sync();
     }
     RV.renderAccount = renderAccount;
 

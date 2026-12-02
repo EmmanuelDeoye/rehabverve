@@ -283,3 +283,31 @@ dialog.modal::backdrop { background: rgba(40, 50, 72, .5); }
 .options label { display: flex; }
 .options label > span { flex: 1; }
 .chat-who small i.off { background: #f59e0b; }
+
+
+/* ---------- dark mode: app component tokens (design tokens are in neo-ui.css) ---------- */
+html[data-theme="dark"] {
+    --bg: #1e222a;
+    --surface: #1e222a;
+    --surface-2: #191c23;
+    --surface-3: #14171d;
+    --text: #eaeef6;
+    --text-2: #c3cce0;
+    --muted: #9aa6bd;
+    --border: rgba(255, 255, 255, .08);
+    --primary: #3fd8ec;
+    --primary-strong: #72e4f2;
+    --primary-soft: #1c3a43;
+    --accent: #4ade99;
+    --accent-soft: #1c3a2c;
+    --success: #4ade99;
+    --success-soft: #1c3a2c;
+    --warning: #fbbf24;
+    --warning-soft: #3d3216;
+    --danger: #f87171;
+    --danger-soft: #402122;
+    --n-light: #2a303b;
+    --n-dark: #111419;
+    --neo-focus: 0 0 0 3px var(--bg), 0 0 0 5px #3fd8ec;
+    --focus: 0 0 0 3px rgba(63, 216, 236, .5);
+}
