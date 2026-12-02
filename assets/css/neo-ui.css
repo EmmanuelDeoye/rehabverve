@@ -808,3 +808,50 @@ input[type="range"] { background: transparent; box-shadow: none; min-height: 0; 
 .cf-seg { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .cf-seg label, .cf-seg span { min-width: 0; }
 @media (max-width: 360px) { .cf-seg span { padding: 0 6px; gap: 4px; font-size: 13px; } .cf-seg span i { font-size: 16px; } }
+
+/* ---------- Wordmark: REHABVERVE in capitals, cyan + green ---------- */
+.vv-word { text-transform: uppercase; font-weight: 800; letter-spacing: 0.03em; color: #0cb7e0; font-size: clamp(14px, 4.4vw, 19px); white-space: nowrap; }
+.vv-word b { background: none; -webkit-background-clip: border-box; background-clip: border-box; -webkit-text-fill-color: currentColor; color: #3cc34f; font-weight: 800; }
+@media (max-width: 400px) { .vv-word { font-size: clamp(13px, 4.2vw, 16px); letter-spacing: 0.02em; } }
+
+/* ---------- "New version available": compact on phones ---------- */
+.vv-update-go b .u-short { display: none; }
+@media (max-width: 600px) {
+  .vv-update { gap: 4px; padding: 4px; max-width: calc(100vw - 32px); }
+  .vv-update-go { gap: 8px; padding: 4px 14px 4px 4px; }
+  .vv-update-go i { width: 30px; height: 30px; font-size: 19px; }
+  .vv-update-go small { display: none; }
+  .vv-update-go b { font-size: 13px; white-space: nowrap; }
+  .vv-update-go b .u-long { display: none; }
+  .vv-update-go b .u-short { display: inline; }
+  .vv-update-x { width: 28px; height: 28px; font-size: 17px; }
+}
+
+/* ---------- Signed in on a phone: the photo opens the menu, so the menu button steps aside ---------- */
+@media (max-width: 991px) { body.signed-in .nav__toggle { display: none; } }
+
+/* ---------- Home rails: shorter professional cards (no bio) ---------- */
+@media (max-width: 767px) {
+  .rail-track .pf-card .pc-bio { display: none; }
+  .rail-track .pf-card .pc-role { margin-bottom: 8px; min-height: 0; }
+}
+
+/* ---------- Profile on phones: contact buttons as round icons, and nothing wider than the screen ---------- */
+.profile-layout { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 992px) { .profile-layout { grid-template-columns: minmax(0, 1fr) 340px; } }
+.profile-layout > *, #profile-body .stack, #profile-body .detail-card, .profile-head-body > * { min-width: 0; }
+#profile-body .stack { grid-template-columns: minmax(0, 1fr); }
+.detail-card, .detail-card .dl dd, .detail-card .dl dt, .detail-card p, .detail-card h3, .profile-identity { overflow-wrap: anywhere; }
+.cv-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; }
+.cv-info-text { flex: 1 1 200px; min-width: 0; }
+.cv-name { word-break: break-all; font-size: 14px; margin-top: 4px; }
+.cv-row .vv-btn { flex: 0 0 auto; }
+@media (max-width: 767px) {
+  .profile-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .profile-actions > [data-book], .profile-actions > [data-edit] { flex: 1 1 100%; justify-content: center; }
+  .profile-actions .contact-icon, .profile-actions .icon-only { flex: 0 0 48px; width: 48px; height: 48px; min-height: 48px; padding: 0; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; gap: 0; }
+  .profile-actions .contact-icon span { display: none; }
+  .profile-actions .contact-icon i, .profile-actions .icon-only i { font-size: 22px; line-height: 1; margin: 0; }
+  .profile-actions > .p-badge { flex: 1 1 100%; justify-content: center; }
+  .cv-row .vv-btn { width: 100%; justify-content: center; }
+}

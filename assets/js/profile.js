@@ -150,9 +150,9 @@
             actions: `
                 ${owner ? `<button type="button" class="vv-btn vv-btn--primary" data-edit><i class='bx bx-edit'></i><span>Edit profile</span></button>${views != null ? `<span class="p-badge"><i class='bx bx-show'></i> ${Number(views) || 0} views</span>` : ''}`
                     : kind !== 'supplier' ? `<button type="button" class="vv-btn vv-btn--primary" data-book><i class='bx bx-calendar-plus'></i><span>Book</span></button>` : ''}
-                ${wa ? `<a class="vv-btn vv-btn--whatsapp contact-icon" href="${esc(wa)}" target="_blank" rel="noopener"><i class='bx bxl-whatsapp'></i><span>Chat</span></a>` : ''}
-                ${RV.digits(phone) ? `<a class="vv-btn contact-icon" href="tel:${esc(phone.replace(/[^\d+]/g, ''))}"><i class='bx bx-phone'></i><span>Call</span></a>` : ''}
-                ${email ? `<a class="vv-btn contact-icon" href="mailto:${esc(email)}"><i class='bx bx-envelope'></i><span>Email</span></a>` : ''}
+                ${wa ? `<a class="vv-btn vv-btn--whatsapp contact-icon" aria-label="Chat on WhatsApp" href="${esc(wa)}" target="_blank" rel="noopener"><i class='bx bxl-whatsapp'></i><span>Chat</span></a>` : ''}
+                ${RV.digits(phone) ? `<a class="vv-btn contact-icon" aria-label="Call" href="tel:${esc(phone.replace(/[^\d+]/g, ''))}"><i class='bx bx-phone'></i><span>Call</span></a>` : ''}
+                ${email ? `<a class="vv-btn contact-icon" aria-label="Email" href="mailto:${esc(email)}"><i class='bx bx-envelope'></i><span>Email</span></a>` : ''}
                 <button type="button" class="vv-btn vv-btn--ghost icon-only" data-share aria-label="Share profile"><i class='bx bx-share-alt'></i></button>`
         });
 
@@ -189,7 +189,7 @@
                     ${feesCard}
                     <div class="detail-card"><h3>About</h3><div class="prose" style="font-size:1rem">${RV.formatText(about) || '<p class="muted">No description yet.</p>'}</div></div>
                     ${detailRows ? `<div class="detail-card"><h3>Details</h3><dl class="dl">${detailRows}</dl></div>` : ''}
-                    ${cvUrl ? `<div class="detail-card row-between"><div><h3 class="mb-0"><i class='bx bx-file'></i> Curriculum vitae</h3><p class="muted mb-0">${esc(L.cv.name || 'CV')}</p></div><a class="btn" href="${esc(cvUrl)}" target="_blank" rel="noopener"><i class='bx bx-download'></i> Open CV</a></div>` : ''}
+                    ${cvUrl ? `<div class="detail-card cv-row"><div class="cv-info-text"><h3 class="mb-0"><i class='bx bx-file'></i> Curriculum vitae</h3><p class="muted mb-0 cv-name">${esc(L.cv.name || 'CV')}</p></div><a class="vv-btn" href="${esc(cvUrl)}" target="_blank" rel="noopener"><i class='bx bx-download'></i> Open CV</a></div>` : ''}
                     ${owner ? `<div class="detail-card" id="requests"><h3><i class='bx bx-calendar-check'></i> Booking requests for you</h3><div id="requests-list"><div class="spinner"></div></div></div>` : ''}
                 </div>
                 <div class="stack">

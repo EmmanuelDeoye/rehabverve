@@ -282,3 +282,4 @@ dialog.modal::backdrop { background: rgba(40, 50, 72, .5); }
 .options { align-items: stretch; }
 .options label { display: flex; }
 .options label > span { flex: 1; }
+.chat-who small i.off { background: #f59e0b; }

@@ -58,7 +58,7 @@ SCREENS (link to them exactly as written; replace the CAPITALS)
   your details (discipline, fees from/to and unit, cities/areas and states covered, home visits / clinic / online,
   availability, languages, licence upload), review. The team checks the licence before the listing goes live; a
   "Verified" badge shows checked listings. After approval, professionals edit their listing from their profile.
-- My account: #/settings  — photo, name, phone, location, theme (light/dark), install the app, my bookings
+- My account: #/settings  — photo, name, phone, location, install the app, my bookings
   (#/settings/bookings: status Received → Contacted → Confirmed → Completed, or cancel), my listing.
 - Sign in / create account: #/signin ; forgot password: #/forgot-password
 - Privacy: #/privacy ; Terms: #/terms

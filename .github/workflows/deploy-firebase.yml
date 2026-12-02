@@ -1,0 +1,66 @@
+# Deploys the Firebase back end (Cloud Functions, database rules, storage rules) when they change on `main`.
+# The website itself is published by GitHub Pages; this only covers what Pages cannot host:
+# careChat (AI care chat), aiAssist, aiNewsroom, aiImage, aiStatus, syncAdminClaim, aggregateRatings.
+#
+# One-time setup (see docs/SETUP.md, "Automatic back-end deploys"):
+#   1. Firebase console -> Project settings -> Service accounts -> Generate new private key (JSON).
+#   2. GitHub -> Settings -> Secrets and variables -> Actions -> New repository secret:
+#        name: FIREBASE_SERVICE_ACCOUNT   value: the whole JSON file
+# Until that secret exists the job skips itself, so nothing fails.
+# You can also run it by hand: Actions -> "Deploy Firebase back end" -> Run workflow.
+name: Deploy Firebase back end
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'functions/**'
+      - 'database.rules.json'
+      - 'storage.rules'
+      - 'firebase.json'
+      - '.github/workflows/deploy-firebase.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-firebase
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy functions and rules
+    runs-on: ubuntu-latest
+    env:
+      FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+    steps:
+      - name: Check for the service-account secret
+        id: gate
+        run: |
+          if [ -z "$FIREBASE_SERVICE_ACCOUNT" ]; then
+            echo "FIREBASE_SERVICE_ACCOUNT is not set; skipping the deploy. See docs/SETUP.md (Automatic back-end deploys)."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.run == 'true'
+
+      - uses: actions/setup-node@v4
+        if: steps.gate.outputs.run == 'true'
+        with:
+          node-version: 22
+
+      - name: Install function dependencies
+        if: steps.gate.outputs.run == 'true'
+        working-directory: functions
+        run: npm ci
+
+      - name: Deploy
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$RUNNER_TEMP/sa.json"
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json"
+          npx --yes firebase-tools@14 deploy --only functions,database,storage --project tolexars-ac868 --non-interactive --force
