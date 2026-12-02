@@ -99,7 +99,7 @@
         return `You can reach the care team here:${bits.length ? '\n- ' + bits.join('\n- ') : ''}${wa ? `\n[Chat with the care team on WhatsApp](${wa})` : ''}`;
     }
 
-    const MENU = `I can help with:\n- **Finding care**: “physiotherapist in Lagos”, “counsellor online”\n- **Online therapy** for mental health, behaviour and substance use\n- **Centers**, **kids classes**, **plans and prices**\n- Booking, joining the network and your account\nTell me what you need, or pick a link:\n- [Find a professional](#/professionals)\n- [Online therapy](#/teletherapy)\n- [Get matched (3-minute intake)](#/intake)`;
+    const MENU = `I can help with:\n- **Finding care**: “occupational therapist in Lagos”, “counsellor online”\n- **Online therapy** for mental health, behaviour and substance use\n- **Centers**, **kids classes**, **plans and prices**\n- Booking, joining the network and your account\nTell me what you need, or pick a link:\n- [Find a professional](#/professionals)\n- [Online therapy](#/teletherapy)\n- [Get matched (3-minute intake)](#/intake)`;
 
     // Returns Markdown in the same style the AI uses (links start with #/ so the chat can render them)
     RV.localCare = async function (input) {

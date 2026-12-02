@@ -29,7 +29,7 @@
         pros: [
             { section: 'About' },
             { k: 'name', label: 'Full name', required: true },
-            { k: 'job', label: 'Professional title', placeholder: 'e.g. Paediatric physiotherapist' },
+            { k: 'job', label: 'Professional title', placeholder: 'e.g. Paediatric occupational therapist' },
             { k: 'category', label: 'Discipline', type: 'select', options: [{ value: '', label: 'Not set' }, ...D.CATEGORIES.map(c => ({ value: c.value, label: c.label }))], admin: true },
             { k: 'experience', label: 'Years of experience', type: 'number' },
             { k: 'education', label: 'Qualifications', placeholder: 'e.g. BMR (PT), MSc Neuro-rehab' },

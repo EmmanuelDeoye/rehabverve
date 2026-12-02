@@ -1,7 +1,7 @@
 # RehabVerve
 
 The rehabilitation and mental health network for Africa: patients and caregivers find and book
-physiotherapists, occupational and speech therapists, psychologists, counsellors and the rest of the
+occupational therapists, physiotherapists, speech therapists, psychologists, counsellors and the rest of the
 rehab team, rehab centers and mobile rehab services. RehabVerve also offers private online therapy
 focused on mental health, behaviour and substance use (with a safety check in the intake), online
 classes and tutoring for children (with assignments), rehab news with AI-written drafts and
