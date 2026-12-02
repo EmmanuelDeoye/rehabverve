@@ -1,5 +1,5 @@
 // chat.js — the floating "RehabVerve Care" chat: an AI assistant that knows the app, with a
-// one-tap hand-over to customer care on WhatsApp. Replies come from the careChat Cloud Function.
+// one-tap hand-over to customer care on WhatsApp. Replies come from the careChat Cloud Function, with built-in quick answers when it is unavailable.
 (function () {
     'use strict';
     const RV = window.RV;
@@ -35,7 +35,7 @@
     panel.innerHTML = `
         <header class="chat-head">
             <img src="assets/img/logo-96.png" width="38" height="38" alt="">
-            <div class="chat-who"><strong>RehabVerve Care</strong><small><i></i>AI assistant · online</small></div>
+            <div class="chat-who"><strong>RehabVerve Care</strong><small><i></i>Here to help</small></div>
             <a class="chat-icon wa" href="${WA}?text=${encodeURIComponent('Hello RehabVerve, I need help.')}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" title="WhatsApp customer care"><i class='bx bxl-whatsapp'></i></a>
             <button type="button" class="chat-icon" data-reset aria-label="New chat" title="New chat"><i class='bx bx-refresh'></i></button>
             <button type="button" class="chat-icon" data-close aria-label="Close chat"><i class='bx bx-x'></i></button>
@@ -94,6 +94,33 @@
     }
 
     /* ---------- talking to the assistant ---------- */
+    // The AI service (the careChat Cloud Function) answers when it can. If it cannot be reached (not
+    // deployed, offline, rate-limited) the chat switches to "quick answers" from chat-local.js, which
+    // understands common questions and searches the live directory, instead of only pointing to WhatsApp.
+    // After a failure the AI is not retried for a few minutes, so replies stay instant.
+    let aiDownUntil = 0;
+    const status = panel.querySelector('.chat-who small');
+    function setMode(ai) {
+        if (!status) return;
+        status.innerHTML = ai ? `<i></i>AI assistant · online` : `<i class="off"></i>Quick answers · AI is resting`;
+    }
+
+    async function askAI(history) {
+        const fb = await RV.ready;
+        if (!fb || !RV.loadSdk) throw new Error('offline');
+        await RV.loadSdk(['functions']);
+        if (!fb.functions) throw new Error('offline');
+        const res = await fb.functions.httpsCallable('careChat', { timeout: 40000 })({ messages: history, page: (RV.route && RV.route.name) || 'home' });
+        return String((res.data && res.data.reply) || '').slice(0, 4000) || 'Sorry, I did not catch that. Could you rephrase?';
+    }
+
+    async function quick(q, lead) {
+        let text;
+        try { text = await RV.localCare(q); } catch (e) { text = ''; }
+        if (!text) text = `I can help you find care or use the app. [Find a professional](#/professionals) · [Online therapy](#/teletherapy)\nTo talk to a person: [chat with our team on WhatsApp](${WA}).`;
+        return (lead ? lead + '\n' : '') + text;
+    }
+
     async function ask(text) {
         const q = String(text || '').trim().slice(0, 1000);
         if (!q || busy) return;
@@ -101,29 +128,28 @@
         busy = true;
         draw();
         save();
-        try {
-            const fb = await RV.ready;
-            if (!fb || !RV.loadSdk) throw new Error('offline');
-            await RV.loadSdk(['functions']);
-            if (!fb.functions) throw new Error('offline');
-            const history = messages.filter(m => !m.error).slice(-12).map(m => ({ role: m.role, content: m.content }));
-            const res = await fb.functions.httpsCallable('careChat', { timeout: 95000 })({ messages: history, page: (RV.route && RV.route.name) || 'home' });
-            messages.push({ role: 'assistant', content: String((res.data && res.data.reply) || '').slice(0, 4000) || 'Sorry, I did not catch that. Could you rephrase?' });
-        } catch (err) {
-            // Show the server's own message when it sent one; "internal [0]" means it could not be reached
-            const raw = String((err && err.message) || '');
-            const msg = raw.replace(/ \[\d+\]$/, ''); // Firebase adds the HTTP status, e.g. " [429]"
-            const own = msg && !/^(internal|INTERNAL|offline|not[ -]found)( \[\d+\])?$/.test(raw) && !/^(functions\/)?(unavailable|deadline-exceeded)$/.test(msg);
-            messages.push({
-                role: 'assistant', error: true,
-                content: own ? `${msg}\n[Chat on WhatsApp](${WA})`
-                    : `I can’t reply right now. Please try again, or [chat with our team on WhatsApp](${WA}).`
-            });
-        } finally {
-            busy = false;
-            save();
-            draw();
+        let reply = null;
+        if (Date.now() >= aiDownUntil) {
+            try {
+                const history = messages.filter(m => !m.error).slice(-12).map(m => ({ role: m.role, content: m.content }));
+                reply = await askAI(history);
+                setMode(true);
+            } catch (err) {
+                // The server's own message (e.g. a daily limit) is shown; anything else means it cannot be reached
+                const raw = String((err && err.message) || '');
+                const msg = raw.replace(/ \[\d+\]$/, '');
+                const own = msg && !/^(internal|INTERNAL|offline|not[ -]found|NOT_FOUND)( \[\d+\])?$/.test(raw) && !/^(functions\/)?(unavailable|deadline-exceeded|internal|not-found)$/.test(msg) && !/Firebase functions|Could not load|took too long/.test(raw);
+                aiDownUntil = Date.now() + (own ? 60 * 1000 : 3 * 60 * 1000);
+                if (own) reply = await quick(q, msg);
+                setMode(false);
+                console.warn('careChat unavailable, using quick answers:', raw);
+            }
         }
+        if (reply == null) { reply = await quick(q); setMode(false); }
+        messages.push({ role: 'assistant', content: reply });
+        busy = false;
+        save();
+        draw();
     }
 
     /* ---------- opening, closing and events ---------- */

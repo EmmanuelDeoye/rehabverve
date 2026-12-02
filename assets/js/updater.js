@@ -36,7 +36,7 @@
         bar.setAttribute('aria-live', 'polite');
         bar.innerHTML =
             '<button type="button" class="vv-update-go"><i class="bx bx-refresh"></i>' +
-            '<span><b>New version available</b><small>Tap to refresh</small></span></button>' +
+            '<span><b><span class="u-long">New version available</span><span class="u-short">Update available</span></b><small>Tap to refresh</small></span></button>' +
             '<button type="button" class="vv-update-x" aria-label="Dismiss">&times;</button>';
         document.body.appendChild(bar);
         requestAnimationFrame(() => bar.classList.add('is-in'));

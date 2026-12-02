@@ -98,6 +98,15 @@ platform.deepseek.com, because it was readable.
 5. `firebase deploy --only database,storage,functions --project tolexars-ac868`
 6. Open the website → **Admin → AI newsroom → Check AI setup**. All rows must be green.
 
+**Automatic back-end deploys (optional, recommended):** `.github/workflows/deploy-firebase.yml`
+deploys functions and rules whenever they change on `main`, so you never run step 5 by hand.
+One-time setup: Firebase Console → ⚙ Project settings → *Service accounts* → *Generate new
+private key*, then GitHub → *Settings → Secrets and variables → Actions → New repository
+secret* named `FIREBASE_SERVICE_ACCOUNT` with the whole JSON as the value. (The first time,
+run the workflow by hand from the *Actions* tab to deploy what is already on `main`.) Until the
+secret exists the job skips itself. Until the functions are deployed the care chat still
+answers common questions from the built-in quick answers (`assets/js/chat-local.js`).
+
 If the check says the functions cannot be reached, step 5 did not finish — run it again and
 read the last lines it prints. A plain **“internal [0]”** error anywhere on the site means the
 same thing: the browser could not reach the functions at all.
