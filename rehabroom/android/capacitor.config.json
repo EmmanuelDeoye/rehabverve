@@ -1,0 +1,14 @@
+{
+  "appId": "ng.com.rehabverve.rehabroom",
+  "appName": "RehabRoom",
+  "webDir": "../web",
+  "backgroundColor": "#e4e9f1",
+  "server": {
+    "androidScheme": "https",
+    "allowNavigation": ["www.rehabverve.com.ng", "www.gstatic.com", "*.firebaseio.com", "*.firebaseapp.com", "identitytoolkit.googleapis.com", "securetoken.googleapis.com"]
+  },
+  "android": {
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  }
+}

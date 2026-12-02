@@ -8,6 +8,9 @@ const path = require('path');
 
 // ---------- building blocks ----------
 const ADMIN = "(auth != null && root.child('admins/' + auth.uid).val() === true)";
+// RehabRoom: "the signed-in person who created this room"
+const ROOM_HOST_EXPR = "root.child('rooms').child($room).child('host').val() === auth.uid";
+const ROOM_HOST = 'auth != null && ' + ROOM_HOST_EXPR;
 const BROWSER_AI = "root.child('siteConfig').child('browserAiKeys').val() === true";
 const FREE = "(auth != null && !root.child('blocked/' + auth.uid).exists())";
 const or = (...xs) => '(' + xs.join(' || ') + ')';
@@ -312,6 +315,59 @@ const rules = {
             openai: { api_key: { '.read': BROWSER_AI } }
         },
         // Daily AI use counters, written only by the Cloud Functions
+        // ---------- RehabRoom (video sessions): waiting room and call set-up ----------
+        // A room is created by whoever writes its `host` first. A guest knocks (lobby), the host admits, and
+        // only then can the two exchange the short messages that set up the call. Video and audio never pass through here.
+        rooms: {
+            '$room': {
+                '.read': false,
+                // only the host can remove the room
+                '.write': "auth != null && !newData.exists() && data.child('host').val() === auth.uid",
+                host: { '.read': 'auth != null', '.write': 'auth != null && !data.exists() && newData.val() === auth.uid', '.validate': 'newData.isString()' },
+                hostName: { '.read': 'auth != null', '.write': ROOM_HOST, '.validate': 'newData.isString() && newData.val().length <= 60' },
+                minutes: { '.read': 'auth != null', '.write': ROOM_HOST, '.validate': 'newData.isNumber() && newData.val() >= 5 && newData.val() <= 180' },
+                state: { '.read': 'auth != null', '.write': ROOM_HOST, '.validate': "newData.val() === 'open' || newData.val() === 'ended'" },
+                createdAt: { '.write': ROOM_HOST, '.validate': 'newData.isNumber()' },
+                // guests knock here; the host sees the list
+                lobby: {
+                    '.read': ROOM_HOST,
+                    '$uid': {
+                        '.read': 'auth != null && (auth.uid === $uid || ' + ROOM_HOST_EXPR + ')',
+                        '.write': 'auth != null && (auth.uid === $uid || ' + ROOM_HOST_EXPR + ") && root.child('rooms').child($room).child('host').exists()",
+                        '.validate': '!newData.exists() || (newData.hasChildren([\'name\', \'at\']) && newData.child(\'name\').isString() && newData.child(\'name\').val().length <= 60)',
+                        name: { '.validate': 'newData.isString()' },
+                        at: { '.validate': 'newData.isNumber()' },
+                        '$other': { '.validate': false }
+                    }
+                },
+                // the host's answer to a knock
+                admitted: {
+                    '$uid': {
+                        '.read': 'auth != null && (auth.uid === $uid || ' + ROOM_HOST_EXPR + ')',
+                        '.write': ROOM_HOST,
+                        '.validate': 'newData.isBoolean()'
+                    }
+                },
+                // short messages from one person in the room to the other; only the recipient can read them
+                signal: {
+                    '$to': {
+                        '.read': 'auth != null && auth.uid === $to',
+                        '$msg': {
+                            '.write': 'auth != null && ((!newData.exists() && auth.uid === $to) || (newData.exists() && newData.child(\'from\').val() === auth.uid'
+                                + ' && (' + ROOM_HOST_EXPR + " || root.child('rooms').child($room).child('admitted').child(auth.uid).val() === true)"
+                                + " && ($to === root.child('rooms').child($room).child('host').val() || root.child('rooms').child($room).child('admitted').child($to).val() === true)))",
+                            '.validate': '!newData.exists() || (newData.hasChildren([\'from\', \'type\', \'data\']) && newData.child(\'type\').isString() && newData.child(\'type\').val().length <= 20 && newData.child(\'data\').isString() && newData.child(\'data\').val().length <= 20000)',
+                            from: { '.validate': 'newData.isString()' },
+                            type: { '.validate': 'newData.isString()' },
+                            data: { '.validate': 'newData.isString()' },
+                            at: { '.validate': 'newData.isNumber()' },
+                            '$other': { '.validate': false }
+                        }
+                    }
+                }
+            }
+        },
+
         aiChat: { '.read': ADMIN },
         aiNewsroom: { '.read': ADMIN },
         // Nodes left over from an earlier marketplace build.

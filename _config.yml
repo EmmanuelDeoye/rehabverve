@@ -11,6 +11,11 @@ exclude:
   - functions
   - tests
   - tools
+  - rehabroom/desktop
+  - rehabroom/android
+  - rehabroom/docs
+  - rehabroom/tools
+  - rehabroom/tests
   - scripts
   - node_modules
   - package.json

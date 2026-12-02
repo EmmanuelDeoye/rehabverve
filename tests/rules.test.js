@@ -198,3 +198,45 @@ test('browser AI mode: the two AI keys are readable only while an admin has swit
     await assertSucceeds(as('boss').ref('siteConfig/browserAiKeys').set(false));
     await assertFails(as(null).ref('tokens/deepseek/api_key').once('value'));
 });
+
+test('RehabRoom: only the host admits, only the recipient reads messages, nobody outside the room can write', async () => {
+    const db = uid => as(uid);
+    const room = 'room-test-01';
+    // the first writer of host owns the room; nobody else can take it over
+    await assertSucceeds(db('host1').ref(`rooms/${room}/host`).set('host1'));
+    await assertFails(db('guest1').ref(`rooms/${room}/host`).set('guest1'));
+    await assertSucceeds(db('host1').ref(`rooms/${room}/hostName`).set('Dr A'));
+    await assertSucceeds(db('host1').ref(`rooms/${room}/minutes`).set(50));
+    await assertSucceeds(db('host1').ref(`rooms/${room}/state`).set('open'));
+    await assertFails(db('guest1').ref(`rooms/${room}/state`).set('ended'));
+    await assertFails(db('host1').ref(`rooms/${room}/minutes`).set(5000));
+    // anyone signed in can read the basics, nobody can read the whole room
+    await assertSucceeds(db('guest1').ref(`rooms/${room}/hostName`).once('value'));
+    await assertFails(db('guest1').ref(`rooms/${room}`).once('value'));
+    await assertFails(as(null).ref(`rooms/${room}/hostName`).once('value'));
+    // a guest knocks; only the host (and the guest) can see the knock
+    await assertSucceeds(db('guest1').ref(`rooms/${room}/lobby/guest1`).set({ name: 'Ada', at: 1 }));
+    await assertFails(db('guest1').ref(`rooms/${room}/lobby/guest2`).set({ name: 'Eve', at: 1 }));
+    await assertSucceeds(db('host1').ref(`rooms/${room}/lobby`).once('value'));
+    await assertFails(db('guest1').ref(`rooms/${room}/lobby`).once('value'));
+    // before being admitted a guest cannot send call messages, and cannot admit themselves
+    const msg = { from: 'guest1', type: 'ready', data: '{}', at: 1 };
+    await assertFails(db('guest1').ref(`rooms/${room}/signal/host1`).push(msg));
+    await assertFails(db('guest1').ref(`rooms/${room}/admitted/guest1`).set(true));
+    await assertSucceeds(db('host1').ref(`rooms/${room}/admitted/guest1`).set(true));
+    // now they can exchange messages, but cannot pretend to be someone else or write to a stranger
+    await assertSucceeds(db('guest1').ref(`rooms/${room}/signal/host1`).push(msg));
+    await assertFails(db('guest1').ref(`rooms/${room}/signal/host1`).push({ ...msg, from: 'host1' }));
+    await assertFails(db('guest1').ref(`rooms/${room}/signal/someone-else`).push(msg));
+    await assertSucceeds(db('host1').ref(`rooms/${room}/signal/guest1`).push({ from: 'host1', type: 'rtc', data: '{}', at: 1 }));
+    // only the recipient can read, and an outsider can neither read nor write
+    await assertSucceeds(db('host1').ref(`rooms/${room}/signal/host1`).once('value'));
+    await assertFails(db('guest1').ref(`rooms/${room}/signal/host1`).once('value'));
+    await assertFails(db('stranger').ref(`rooms/${room}/signal/host1`).push({ from: 'stranger', type: 'rtc', data: '{}', at: 1 }));
+    // oversized or malformed messages are refused
+    await assertFails(db('host1').ref(`rooms/${room}/signal/guest1`).push({ from: 'host1', type: 'rtc', data: 'x'.repeat(20001), at: 1 }));
+    await assertFails(db('host1').ref(`rooms/${room}/signal/guest1`).push({ from: 'host1', type: 'rtc', data: '{}', at: 1, extra: 1 }));
+    // only the host can delete the room
+    await assertFails(db('guest1').ref(`rooms/${room}`).remove());
+    await assertSucceeds(db('host1').ref(`rooms/${room}`).remove());
+});

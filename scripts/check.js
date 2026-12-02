@@ -7,6 +7,7 @@
 //   5. every file the service worker pre-caches exists
 //   6. the sitemap only lists addresses that exist
 //   7. assets/js/care-guide.js is in sync with functions/care.js
+//   8. rehabroom/web/sw.js is in sync with the RehabRoom files
 //   8. the search-engine pages (tools/seo) are valid and up to date
 // Run: node scripts/check.js
 const fs = require('fs');
@@ -143,6 +144,12 @@ if (exists('tools/seo/build-seo.js')) {
 if (exists('tools/sync-care-guide.js')) {
     try { execFileSync(process.execPath, ['tools/sync-care-guide.js', '--check'], { cwd: root, stdio: 'pipe' }); }
     catch (e) { errors.push('assets/js/care-guide.js is out of date: run `node tools/sync-care-guide.js`'); }
+}
+
+// 8. RehabRoom's offline file list (rehabroom/web/sw.js) matches the files in rehabroom/web
+if (exists('rehabroom/tools/sync-sw.js')) {
+    try { execFileSync(process.execPath, ['rehabroom/tools/sync-sw.js', '--check'], { cwd: root, stdio: 'pipe' }); }
+    catch (e) { errors.push('rehabroom/web/sw.js is out of date: run `node rehabroom/tools/sync-sw.js`'); }
 }
 
 if (errors.length) {
