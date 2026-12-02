@@ -1,6 +1,11 @@
 # Plan: RehabVerve Sessions — an in-built video and conference room for advanced teletherapy
 
-Status: **draft for decision**. Nothing in this plan is built yet. It lists what we would build, in what order,
+Status: **draft, first decisions made**. Nothing in this plan is built yet.
+
+Decisions so far (owner): **(1) peer-to-peer WebRTC first** (own signalling on Firebase plus a rented TURN relay, option A in section 3);
+**(2) first release is 1:1 sessions only**; **(3) recording is not in the first release; it may be added later, only with both people's consent.**
+Consequences: the room is built behind the thin engine interface from section 3 so a group-capable engine (LiveKit) can replace it for Phase 3;
+TURN credentials are minted by a Cloud Function, so the functions must be deployed first; group and family rooms move to Phase 3 as already planned. It lists what we would build, in what order,
 the options for the video engine, the clinical and legal safeguards, and the decisions needed from the owner.
 
 ## 1. Goal
@@ -146,9 +151,9 @@ no-show rate before and after reminders; share of bookings that become repeat se
 
 ## 13. Decisions needed from the owner
 
-1. **Engine:** managed service first (recommended), peer-to-peer first, or self-hosted from the start?
-2. **Launch scope:** 1:1 only, or include group/family sessions from the first release?
-3. **Recording:** never, or allowed later with both parties’ consent?
+1. ~~Engine~~ **Decided: peer-to-peer first.**
+2. ~~Launch scope~~ **Decided: 1:1 only.**
+3. ~~Recording~~ **Decided: not at launch; possibly later with both parties’ consent.**
 4. **Who builds and reviews:** who is the clinical advisor, and who will review the privacy and data-protection design?
 5. **Budget and timing:** monthly cost ceiling for the video service, and the target launch date.
 6. **Existing practice:** do therapists already use another video tool whose workflow we should match?
