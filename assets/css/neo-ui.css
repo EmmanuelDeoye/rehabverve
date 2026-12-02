@@ -784,10 +784,10 @@ input[type="range"] { background: transparent; box-shadow: none; min-height: 0; 
 .ph-ico { color: var(--cyan) !important; background: var(--bg) !important; box-shadow: var(--neo-raised-sm) !important; }
 
 /* ---------- Small screens: nothing may push the page wider than the phone ---------- */
-.vv-signin-ico { display: none; font-size: 20px; }
+.vv-btn .vv-signin-ico { display: none; font-size: 20px; }
 @media (max-width: 400px) {
     .vv-signin-label { display: none; }
-    .vv-signin-ico { display: inline-block; }
+    .vv-btn .vv-signin-ico { display: inline-block; }
     [data-signin].vv-btn--sm { width: 40px; padding: 0; }
     .vv-actions { gap: 6px; }
     .vv-word { font-size: clamp(15px, 4.6vw, 20px); }
@@ -863,3 +863,58 @@ input[type="range"] { background: transparent; box-shadow: none; min-height: 0; 
 .footer-seo ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .footer-seo a { font-size: 13.5px; color: var(--text-2); text-decoration: none; }
 .footer-seo a:hover { color: var(--cyan); }
+
+/* ---------- Chat open: the bottom tab bar and the update pill step aside, so the message box is never covered ---------- */
+body.chat-open .vv-tabbar, body.chat-open .vv-update { display: none !important; }
+@media (max-width: 760px) {
+  body.chat-open .chat-panel { z-index: 1200; height: min(92dvh, 720px); }
+}
+
+
+/* =====================================================================
+   DARK MODE — the same soft, extruded surfaces on a deep slate.
+   html[data-theme="dark"] is set by assets/js/theme.js (saved choice, else the device setting).
+   ===================================================================== */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1e222a;
+  --bg-2: #191c23;
+  --bg-3: #14171d;
+  --surface: #1e222a;
+  --surface-2: #191c23;
+  --surface-3: #14171d;
+  --surface-solid: #1e222a;
+  --border: rgba(255, 255, 255, 0.07);
+  --border-2: rgba(255, 255, 255, 0.14);
+
+  --text: #eaeef6;
+  --text-2: #c3cce0;
+  --text-3: #9aa6bd;
+
+  --cyan: #3fd8ec;
+  --cyan-2: #22d3ee;
+  --green: #4ade99;
+  --violet: #a78bfa;
+  --pink: #f472b6;
+  --amber: #fbbf24;
+  --red: #f87171;
+  --whatsapp: #25d366;
+  --grad-text: linear-gradient(100deg, #67e8f9 0%, #a78bfa 55%, #6ee7b7 100%);
+
+  --n-light: #2a303b;
+  --n-dark: #111419;
+  --neo-focus: 0 0 0 3px var(--bg), 0 0 0 5px #3fd8ec;
+}
+html[data-theme="dark"] ::selection { background: rgba(63, 216, 236, 0.35); color: #fff; }
+html[data-theme="dark"] * { scrollbar-color: #3a4150 transparent; }
+html[data-theme="dark"] ::-webkit-scrollbar-thumb { background: #3a4150; background-clip: padding-box; }
+html[data-theme="dark"] ::-webkit-scrollbar-thumb:hover { background: #505a6e; background-clip: padding-box; }
+html[data-theme="dark"] input:focus-visible, html[data-theme="dark"] textarea:focus-visible, html[data-theme="dark"] select:focus-visible { box-shadow: var(--neo-inset-sm), 0 0 0 3px rgba(63, 216, 236, 0.55); }
+/* theme toggle in the header: desktop only (phones have it in the menu and in Settings) */
+.vv-theme { width: 40px; padding: 0; font-size: 20px; }
+@media (max-width: 991px) { .vv-actions .vv-theme { display: none; } }
+/* mid-width desktops: the AI Assessment button in the header shrinks to its icon so nothing is pushed off screen */
+@media (min-width: 992px) and (max-width: 1399px) {
+  .vv-actions .vv-hide-mobile { font-size: 0; gap: 0; width: 40px; padding: 0; justify-content: center; }
+  .vv-actions .vv-hide-mobile i { font-size: 20px; }
+}

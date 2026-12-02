@@ -76,8 +76,9 @@ function header() {
 <header class="seo-header"><div class="vv-container seo-header-in">
 <a class="vv-brand" href="/" aria-label="RehabVerve home">${BRAND}</a>
 <nav class="seo-nav" aria-label="Main">${links}</nav>
+<button type="button" class="vv-btn vv-btn--ghost vv-btn--sm seo-theme" data-theme-toggle aria-label="Switch to dark mode" title="Dark mode"><i class='bx bx-moon'></i></button>
 <a class="vv-btn vv-btn--primary vv-btn--sm seo-open" href="${app('')}">Open app</a>
-<details class="seo-menu"><summary aria-label="Menu"><i class='bx bx-menu-alt-right'></i></summary><nav aria-label="Menu">${links}<a href="${app('assessment')}">Free AI check</a><a href="/contact/">Contact</a></nav></details>
+<details class="seo-menu"><summary aria-label="Menu"><i class='bx bx-menu-alt-right'></i></summary><nav aria-label="Menu">${links}<a href="${app('assessment')}">Free AI check</a><a href="/contact/">Contact</a><button type="button" data-theme-toggle><i class='bx bx-moon'></i> <span class="theme-label">Dark mode</span></button></nav></details>
 </div></header>`;
 }
 function footer() {
@@ -114,6 +115,7 @@ function layout(p) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="/assets/js/theme.js"></script>
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
@@ -148,6 +150,7 @@ ${crumbHtml}
 ${p.body}
 </main>
 ${footer()}
+<script src="/assets/js/seo-page.js" defer></script>
 </body>
 </html>
 `;

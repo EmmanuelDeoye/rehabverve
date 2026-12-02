@@ -27,10 +27,10 @@ pages/*.html           one fragment per screen (home, professionals, profile, ad
 assets/js/router.js    navigation, deep links, loading each screen and cleaning up after it
 assets/css/app.css     base components used by the app screens (forms, dialogs, tables, chat)
 assets/css/ui-*.css    the Neomorphic interface: header, hero, directory, teletherapy, article, profile
-assets/css/neo-ui.css  Neomorphic surfaces for those pages (soft raised / pressed shadows, light only)
+assets/css/neo-ui.css  Neomorphic surfaces for those pages (soft raised / pressed shadows, light and dark)
 assets/css/neo.css     the same Neomorphic skin for the app components (buttons, cards, forms, dialogs)
 assets/css/admin.css   admin console and dashboard layout, charts and animations
-assets/js/theme.js     pins the light Neomorphic theme before first paint
+assets/js/theme.js     applies the saved light/dark/device theme before first paint (dark mode is in neo-ui.css / neo.css)
 assets/js/app.js       shared shell: header, sign-in, toasts, safe-HTML helpers, ads, announcements
 assets/js/admin-dash.js  chart and animation toolkit for the admin dashboard (plain SVG, no libraries)
 assets/js/updater.js   service-worker registration and the "New version available" button

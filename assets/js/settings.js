@@ -6,6 +6,10 @@
 
     const STATUS = { new: ['badge-warning', 'Received'], contacted: ['badge-accent', 'Contacted'], confirmed: ['badge-primary', 'Confirmed'], completed: ['badge-success', 'Completed'], cancelled: ['badge-danger', 'Cancelled'] };
 
+    // Appearance: light, dark or follow the device
+    document.querySelectorAll('[data-theme-choice]').forEach(r => r.addEventListener('change', () => { if (r.checked) RV.theme.set(r.value); }));
+    RV.theme.sync();
+
     RV.onAuth(s => {
         const signed = !!s.user;
         $('#signed-out').hidden = signed;
