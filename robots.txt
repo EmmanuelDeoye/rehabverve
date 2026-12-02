@@ -1,9 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /account.html
-Disallow: /settings.html
-Disallow: /forgot-password.html
-Disallow: /offline.html
-Disallow: /functions/
 
 Sitemap: https://www.rehabverve.com.ng/sitemap.xml

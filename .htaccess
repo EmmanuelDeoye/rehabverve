@@ -1,9 +1,10 @@
-# ---- Caching: always revalidate site code so visitors never get a stale copy ----
+# Only used if the site is ever hosted on Apache; GitHub Pages ignores this file.
+
+# Always revalidate site code so visitors never get a stale copy (images may be cached a week)
 <IfModule mod_headers.c>
   <FilesMatch "\.(html|js|css|json|xml|txt)$">
     Header set Cache-Control "no-cache, must-revalidate"
   </FilesMatch>
-  # the service worker must never be served from cache
   <Files "sw.js">
     Header set Cache-Control "no-cache, no-store, must-revalidate"
   </Files>
@@ -11,26 +12,18 @@
     Header set Cache-Control "public, max-age=604800"
   </FilesMatch>
 </IfModule>
-<IfModule mod_expires.c>
-  ExpiresActive On
-  ExpiresByType text/html "access plus 0 seconds"
-  ExpiresByType text/css "access plus 0 seconds"
-  ExpiresByType application/javascript "access plus 0 seconds"
-  ExpiresByType text/javascript "access plus 0 seconds"
-</IfModule>
 
 RewriteEngine On
 
-# Force HTTPS + WWW
+# Force HTTPS + www
 RewriteCond %{HTTPS} !=on [OR]
 RewriteCond %{HTTP_HOST} !^www\.rehabverve\.com\.ng$ [NC]
 RewriteRule ^ https://www.rehabverve.com.ng%{REQUEST_URI} [L,R=301]
 
-# Allow clean URLs WITHOUT breaking .html usage
+# Clean URLs without breaking .html links
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME}.html -f
 RewriteRule ^(.+)$ $1.html [L]
 
-# Custom routes (optional)
-RewriteRule ^blog/([a-zA-Z0-9-]+)/?$ blog-single.html?slug=$1 [L,QSA]
+ErrorDocument 404 /404.html
