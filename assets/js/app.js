@@ -324,20 +324,8 @@
     /* ================================================================== */
     /* Theme                                                                */
     /* ================================================================== */
-    RV.theme = {
-        get: () => { try { return localStorage.getItem('rv-theme') || 'system'; } catch (e) { return 'system'; } },
-        set(choice) {
-            try { localStorage.setItem('rv-theme', choice); } catch (e) { /* ignore */ }
-            const dark = choice === 'dark' || (choice === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
-            document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-            const meta = $('meta[name="theme-color"]');
-            if (meta) meta.setAttribute('content', dark ? '#20242c' : '#e4e9f1');
-            $$('[data-theme-toggle] .bx').forEach(i => { i.className = 'bx ' + (dark ? 'bx-sun' : 'bx-moon'); });
-            document.dispatchEvent(new CustomEvent('rv:theme', { detail: choice }));
-        },
-        toggle() { RV.theme.set(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); }
-    };
-    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (RV.theme.get() === 'system') RV.theme.set('system'); });
+    // The earlier Neomorphic design is light only
+    RV.theme = { get: () => 'light', set() { /* light only */ }, toggle() { /* light only */ } };
 
     /* ================================================================== */
     /* Auth state                                                           */
@@ -423,65 +411,75 @@
     /* ================================================================== */
     /* Shell markup                                                         */
     /* ================================================================== */
-    const LOGO = `<img src="assets/img/logo-96.png" width="36" height="36" alt="" decoding="async">`;
+    const LOGO = `<img src="assets/img/logo-96.png" width="40" height="40" alt="" decoding="async">`;
     RV.logo = LOGO;
-    // Written as on the original site: REHAB in cyan, VERVE in black (white in dark mode)
-    const BRAND = `${LOGO}<span class="wordmark"><span>REHAB</span>VERVE</span>`;
+    // The RehabVerve brand: the puzzle logo and the "Rehab" + gradient "Verve" wordmark
+    const BRAND = `<span class="vv-logo">${LOGO}</span><span class="vv-word">Rehab<b>Verve</b></span>`;
 
     const NAV = [
-        { id: 'professionals', href: '#/professionals', icon: 'bx-search', label: 'Find care' },
-        { id: 'centers', href: '#/centers', icon: 'bx-buildings', label: 'Centers' },
+        { id: 'home', href: '#/', icon: 'bx-home-alt-2', label: 'Home' },
+        { id: 'professionals', href: '#/professionals', icon: 'bx-group', label: 'Professionals' },
         { id: 'teletherapy', href: '#/teletherapy', icon: 'bx-video', label: 'Teletherapy' },
+        { id: 'centers', href: '#/centers', icon: 'bx-buildings', label: 'Centers' },
         { id: 'classes', href: '#/classes', icon: 'bx-book-open', label: 'Classes' },
-        { id: 'news', href: '#/updates', icon: 'bx-news', label: 'Updates' }
+        { id: 'news', href: '#/updates', icon: 'bx-news', label: 'News' }
     ];
-    const navLink = (n, icon) => `<a href="${n.href}" data-nav="${n.id}">${icon ? `<i class='bx ${n.icon}'></i>` : ''}${n.label}</a>`;
 
     function headerHTML() {
+        const links = NAV.map(n => `
+                        <li class="nav__item"><a href="${n.href}" class="nav__link" data-nav="${n.id}"><i class='bx ${n.icon}'></i><span>${n.label}</span></a></li>`).join('');
         return `
         <a class="skip-link" href="#main">Skip to content</a>
-        <div class="announce" id="rv-announce" hidden></div>
-        <header class="site-header">
-            <div class="container">
-                <a href="#/" class="brand" aria-label="RehabVerve home">${BRAND}</a>
-                <nav class="main-nav" aria-label="Main">${NAV.map(n => navLink(n)).join('')}</nav>
-                <div class="header-actions">
-                    <a href="#/assessment" class="hdr-btn hide-md" data-nav="assessment" aria-label="AI check" title="AI check"><i class='bx bx-bot'></i></a>
-                    <button type="button" class="hdr-btn hdr-back" id="rv-back" aria-label="Go back" title="Back" hidden><i class='bx bx-chevron-left'></i></button>
-                    <div id="rv-account" class="hdr-account"></div>
-                    <button type="button" class="hdr-btn menu-toggle" id="rv-menu" aria-label="Open menu" aria-controls="rv-drawer" aria-expanded="false"><i class='bx bx-menu-alt-right'></i></button>
+        <header class="l-header" id="vv-header">
+            <nav class="nav vv-nav" aria-label="Main">
+                <a href="#/" class="vv-brand" aria-label="RehabVerve home">${BRAND}</a>
+                <div class="nav__menu" id="rv-drawer">
+                    <div class="vv-drawer-head">
+                        <span class="vv-brand">${BRAND}</span>
+                        <button class="vv-drawer-close" id="rv-drawer-close" type="button" aria-label="Close menu"><i class='bx bx-x'></i></button>
+                    </div>
+                    <ul class="nav__list">${links}
+                    </ul>
+                    <div class="vv-drawer-extra">
+                        <a href="#/assessment" class="vv-btn vv-btn--violet" data-nav="assessment"><i class='bx bx-bot'></i> AI Quick Assessment</a>
+                        <div class="vv-drawer-account" id="rv-drawer-account"></div>
+                        <div class="vv-drawer-legal"><a href="#/privacy">Privacy</a><a href="#/terms">Terms</a></div>
+                    </div>
                 </div>
-            </div>
-        </header>
-        <div class="drawer-backdrop" id="rv-backdrop" hidden></div>
-        <aside class="drawer" id="rv-drawer" aria-label="Menu">
-            <div class="drawer-head">
-                <span class="brand">${BRAND}</span>
-                <button type="button" class="modal-close" id="rv-drawer-close" aria-label="Close menu"><i class='bx bx-x'></i></button>
-            </div>
-            <nav class="drawer-grid">${[{ id: 'home', href: '#/', icon: 'bx-home-alt-2', label: 'Home' }, ...NAV,
-                { id: 'assessment', href: '#/assessment', icon: 'bx-bot', label: 'AI check' },
-                { id: 'register', href: '#/join', icon: 'bx-user-plus', label: 'Join' }].map(n => navLink(n, true)).join('')}
+                <div class="vv-scrim" id="rv-backdrop"></div>
+                <div class="vv-actions">
+                    <a href="#/assessment" class="vv-btn vv-btn--ghost vv-btn--sm vv-hide-mobile" data-nav="assessment"><i class='bx bx-bot'></i> AI Assessment</a>
+                    <button type="button" class="vv-btn vv-btn--ghost vv-btn--sm vv-back" id="rv-back" aria-label="Go back" title="Back" hidden><i class='bx bx-chevron-left'></i></button>
+                    <div class="auth-buttons" id="rv-account"></div>
+                    <button type="button" class="nav__toggle" id="rv-menu" aria-label="Open menu" aria-controls="rv-drawer" aria-expanded="false"><i class='bx bx-menu-alt-right'></i></button>
+                </div>
             </nav>
-            <div class="drawer-section" id="rv-drawer-account"></div>
-        </aside>`;
+        </header>
+        <div class="announce" id="rv-announce" hidden></div>`;
     }
 
     function tabbarHTML() {
         const tabs = [
             { id: 'home', href: '#/', icon: 'bx-home-alt-2', label: 'Home' },
-            { id: 'professionals', href: '#/professionals', icon: 'bx-search', label: 'Find' },
-            { id: 'teletherapy', href: '#/teletherapy', icon: 'bx-video', label: 'Online', fab: true },
-            { id: 'classes', href: '#/classes', icon: 'bx-book-open', label: 'Classes' },
-            { id: 'news', href: '#/updates', icon: 'bx-news', label: 'Updates' }
+            { id: 'professionals', href: '#/professionals', icon: 'bx-group', label: 'Network' },
+            { id: 'teletherapy', href: '#/teletherapy', icon: 'bx-video', label: 'Teletherapy', fab: true },
+            { id: 'centers', href: '#/centers', icon: 'bx-buildings', label: 'Centers' },
+            { id: 'news', href: '#/updates', icon: 'bx-news', label: 'News' }
         ];
-        return `<nav class="tabbar" aria-label="Quick links">${tabs.map(t => `<a href="${t.href}" data-nav="${t.id}"${t.fab ? ' class="fab"' : ''} aria-label="${t.label}"><i class='bx ${t.icon}'></i><span>${t.label}</span></a>`).join('')}</nav>`;
+        return `<nav class="vv-tabbar" id="vv-tabbar" aria-label="Quick navigation">${tabs.map(t => `
+            <a href="${t.href}" class="vv-tab${t.fab ? ' vv-tab--fab' : ''}" data-nav="${t.id}"><i class='bx ${t.icon}'></i><span>${t.label}</span></a>`).join('')}
+        </nav>`;
     }
 
-    // Highlights the current screen in the header, drawer and tab bar
+    // Highlights the current screen in the header, menu and tab bar
     RV.markNav = (page, footer = true) => {
-        $$('[data-nav]').forEach(a => { if (a.dataset.nav === page) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-        const f = $('.site-footer');
+        $$('[data-nav]').forEach(a => {
+            const on = a.dataset.nav === page;
+            a.classList.toggle('active-link', on && a.classList.contains('nav__link'));
+            a.classList.toggle('is-active', on && a.classList.contains('vv-tab'));
+            if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+        });
+        const f = $('.modern-footer');
         if (f) f.hidden = !footer;
         document.body.dataset.page = page;
     };
@@ -494,30 +492,49 @@
         const wa = RV.waLink(cfg.whatsapp, 'Hello RehabVerve!');
         const phone = RV.digits(cfg.phone) ? '+' + RV.digits(cfg.phone) : '';
         return `
-        <footer class="site-footer">
-            <div class="container">
-                <div class="footer-grid">
-                    <div>
-                        <a href="#/" class="brand">${BRAND}</a>
-                        <p class="muted mt-1 mb-0">Rehab care across Africa.</p>
-                        <div class="socials">${social}${wa ? `<a href="${wa}" target="_blank" rel="noopener" aria-label="WhatsApp"><i class='bx bxl-whatsapp'></i></a>` : ''}${phone ? `<a href="tel:${RV.esc(phone)}" aria-label="Call us"><i class='bx bx-phone'></i></a>` : ''}${cfg.email ? `<a href="mailto:${RV.esc(cfg.email)}" aria-label="Email us"><i class='bx bx-envelope'></i></a>` : ''}</div>
-                    </div>
-                    <div class="hide-sm"><h4>Care</h4><ul>
-                        <li><a href="#/professionals">Professionals</a></li>
-                        <li><a href="#/centers">Centers</a></li>
-                        <li><a href="#/teletherapy">Teletherapy</a></li>
-                        <li><a href="#/classes">Classes</a></li>
-                    </ul></div>
-                    <div class="hide-sm"><h4>RehabVerve</h4><ul>
-                        <li><a href="#/updates">Updates</a></li>
-                        <li><a href="#/assessment">AI check</a></li>
-                        <li><a href="#/join">Join</a></li>
-                        <li><a href="#/settings">Account</a></li>
-                    </ul></div>
+        <footer class="modern-footer">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <div class="footer-brand-row">${BRAND}</div>
+                    <p>The rehabilitation and mental health network for Africa — connecting patients, families, therapists and care centers.</p>
+                    <div class="social-links">${social}${wa ? `<a href="${wa}" target="_blank" rel="noopener" aria-label="WhatsApp"><i class='bx bxl-whatsapp'></i></a>` : ''}</div>
                 </div>
-                <div class="footer-bottom">
-                    <span>© ${new Date().getFullYear()} RehabVerve${cfg.address ? ` · ${RV.esc(cfg.address)}` : ''}</span>
-                    <nav><a href="#/privacy">Privacy</a><a href="#/terms">Terms</a><button type="button" class="link-btn" data-theme-toggle><i class='bx bx-moon'></i> Theme</button></nav>
+                <div class="footer-column">
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="#/professionals">Professionals</a></li>
+                        <li><a href="#/teletherapy">Teletherapy</a></li>
+                        <li><a href="#/centers">Centers</a></li>
+                        <li><a href="#/classes">Classes</a></li>
+                        <li><a href="#/updates">Health News</a></li>
+                        <li><a href="#/assessment">AI Assessment</a></li>
+                        <li><a href="#/join">Join the Network</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Contact</h4>
+                    <div class="contact-info">
+                        ${cfg.address ? `<p><i class='bx bx-map'></i> ${RV.esc(cfg.address)}</p>` : ''}
+                        ${phone ? `<p><i class='bx bx-phone'></i> <a href="tel:${RV.esc(phone)}">${RV.esc(cfg.phone)}</a></p>` : ''}
+                        ${cfg.email ? `<p><i class='bx bx-envelope'></i> <a href="mailto:${RV.esc(cfg.email)}">${RV.esc(cfg.email)}</a></p>` : ''}
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Need help?</h4>
+                    <p>Ask our AI assistant, or message the care team on WhatsApp.</p>
+                    <div class="footer-help">
+                        <button type="button" class="vv-btn vv-btn--primary vv-btn--sm" data-open-chat><i class='bx bx-message-rounded-dots'></i> Chat with us</button>
+                        ${wa ? `<a class="vv-btn vv-btn--sm" href="${wa}" target="_blank" rel="noopener"><i class='bx bxl-whatsapp'></i> WhatsApp</a>` : ''}
+                    </div>
+                </div>
+            </div>
+            <div class="vv-footer-mega" aria-hidden="true">REHABVERVE</div>
+            <div class="footer-bottom">
+                <p>&copy; ${new Date().getFullYear()} RehabVerve. All rights reserved.</p>
+                <div class="legal-links">
+                    <a href="#/privacy">Privacy Policy</a>
+                    <a href="#/terms">Terms of Service</a>
+                    <a href="#/settings">My account</a>
                 </div>
             </div>
         </footer>`;
@@ -624,10 +641,10 @@
         const u = state.user;
         if (!u) {
             document.body.classList.remove('signed-in');
-            host.innerHTML = `<button type="button" class="btn btn-primary btn-sm hdr-signin" data-signin aria-label="Sign in"><i class='bx bx-log-in'></i><span class="hdr-signin-label">Sign in</span></button>`;
-            drawer.innerHTML = `<button type="button" class="btn btn-primary btn-block" data-signin>Sign in or create account</button>
-                <button type="button" class="btn btn-block" data-theme-toggle><i class='bx bx-moon'></i> Light / dark theme</button>
-                <button type="button" class="btn btn-block" data-install hidden><i class='bx bx-download'></i> Install the app</button>`;
+            host.innerHTML = `<button type="button" class="vv-btn vv-btn--primary vv-btn--sm" data-signin>Sign in</button>`;
+            drawer.innerHTML = `<button type="button" class="vv-btn vv-btn--primary" data-signin><i class='bx bx-log-in'></i> Sign in or create account</button>
+                <a href="#/join" class="vv-btn"><i class='bx bx-user-plus'></i> Join the network</a>
+                <button type="button" class="vv-btn" data-install hidden><i class='bx bx-download'></i> Install the app</button>`;
         } else {
             const p = state.profile || {};
             const name = p.name || u.displayName || u.email;
@@ -641,46 +658,43 @@
             const menuLinks = links.map(([i, l, h]) => `<a href="${h}"><i class='bx ${i}'></i>${l}</a>`).join('');
             const photo = RV.esc(RV.img([p.img, p.ing, p.photoURL, p.profileImage, state.listingPhoto, u.photoURL].find(v => RV.img(v, ''))));
             document.body.classList.add('signed-in');
-            // On phones and tablets the photo opens the menu drawer; on wide screens, the account menu
+            // On phones and tablets the photo opens the menu; on wide screens, the account menu
             host.innerHTML = `
                 <div class="user-menu">
                     <button type="button" class="avatar-btn" id="rv-user-btn" aria-haspopup="true" aria-expanded="false" aria-label="Menu and account">
-                        <img class="avatar" src="${photo}" alt="" onerror="this.src='assets/img/profile.png'"><span class="avatar-menu" aria-hidden="true"><i class='bx bx-menu'></i></span>
+                        <img class="nav-profile-img" src="${photo}" alt="" onerror="this.src='assets/img/profile.png'">
                     </button>
                     <div class="user-menu-panel" id="rv-user-panel" hidden>
                         <div class="menu-head"><strong>${RV.esc(name)}</strong><small>${RV.esc(u.email || '')}</small></div>
                         ${menuLinks}
-                        <button type="button" data-theme-toggle><i class='bx bx-moon'></i>Light / dark theme</button>
                         <button type="button" data-signout><i class='bx bx-log-out'></i>Sign out</button>
                     </div>
                 </div>`;
             drawer.innerHTML = `<div class="drawer-user"><img src="${photo}" alt="" onerror="this.src='assets/img/profile.png'"><span><strong>${RV.esc(name)}</strong><small>${RV.esc(u.email || '')}</small></span></div>
-                ${links.map(([i, l, h]) => `<a class="btn btn-block" href="${h}"><i class='bx ${i}'></i> ${l}</a>`).join('')}
-                <button type="button" class="btn btn-block" data-theme-toggle><i class='bx bx-moon'></i> Light / dark theme</button>
-                <button type="button" class="btn btn-block" data-install hidden><i class='bx bx-download'></i> Install the app</button>
-                <button type="button" class="btn btn-block" data-signout><i class='bx bx-log-out'></i> Sign out</button>`;
+                ${links.map(([i, l, h]) => `<a class="vv-btn" href="${h}"><i class='bx ${i}'></i> ${l}</a>`).join('')}
+                <button type="button" class="vv-btn" data-install hidden><i class='bx bx-download'></i> Install the app</button>
+                <button type="button" class="vv-btn" data-signout><i class='bx bx-log-out'></i> Sign out</button>`;
             const btn = $('#rv-user-btn'), panel = $('#rv-user-panel');
             btn.addEventListener('click', e => {
                 e.stopPropagation();
-                if (matchMedia('(max-width: 960px)').matches) { RV.openDrawer(); return; }
+                if (matchMedia('(max-width: 991px)').matches) { RV.openDrawer(); return; }
                 panel.hidden = !panel.hidden;
                 btn.setAttribute('aria-expanded', String(!panel.hidden));
             });
         }
-        RV.theme.set(RV.theme.get());
         updateInstallButtons();
     }
     RV.renderAccount = renderAccount;
 
     function wireShell() {
-        const drawer = $('#rv-drawer'), backdrop = $('#rv-backdrop'), toggle = $('#rv-menu');
+        const menu = $('#rv-drawer'), backdrop = $('#rv-backdrop'), toggle = $('#rv-menu'), header = $('#vv-header');
         const open = on => {
-            drawer.classList.toggle('open', on);
-            backdrop.hidden = !on;
+            menu.classList.toggle('show', on);
+            backdrop.classList.toggle('show', on);
             toggle.setAttribute('aria-expanded', String(on));
             document.body.style.overflow = on ? 'hidden' : '';
         };
-        RV.closeDrawer = () => { if (drawer.classList.contains('open')) open(false); };
+        RV.closeDrawer = () => { if (menu.classList.contains('show')) open(false); };
         // Back: the previous screen in this visit, or home when the visit started here
         $('#rv-back').addEventListener('click', () => {
             if (RV.route && RV.route.depth > 0) history.back(); else RV.go('#/');
@@ -690,6 +704,8 @@
         backdrop.addEventListener('click', () => open(false));
         $('#rv-drawer-close').addEventListener('click', () => open(false));
         document.addEventListener('keydown', e => { if (e.key === 'Escape') open(false); });
+        // Following a link inside the menu closes it
+        menu.addEventListener('click', e => { if (e.target.closest('a[href]')) open(false); });
         // Close the account menu when clicking anywhere else
         document.addEventListener('click', e => {
             const panel = $('#rv-user-panel');
@@ -700,13 +716,26 @@
         });
 
         document.addEventListener('click', e => {
-            const t = e.target.closest('[data-signin], [data-signout], [data-theme-toggle], [data-install]');
+            const t = e.target.closest('[data-signin], [data-signout], [data-install], [data-open-chat]');
             if (!t) return;
             if (t.matches('[data-signin]')) { open(false); RV.openAuth('signin'); }
             else if (t.matches('[data-signout]')) { open(false); RV.signOut(); }
-            else if (t.matches('[data-theme-toggle]')) RV.theme.toggle();
             else if (t.matches('[data-install]')) RV.install();
+            else if (t.matches('[data-open-chat]')) { if (RV.openChat) RV.openChat(); }
         });
+
+        // The header turns into a soft raised bar once the page scrolls, and tucks away while reading
+        let last = scrollY, ticking = false;
+        const update = () => {
+            const y = scrollY;
+            header.classList.toggle('is-scrolled', y > 10);
+            if (!menu.classList.contains('show') && y > last + 6 && y > 160) header.classList.add('is-hidden');
+            else if (y < last - 6 || y < 160) header.classList.remove('is-hidden');
+            last = y;
+            ticking = false;
+        };
+        window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+        update();
     }
 
     /* ================================================================== */
@@ -796,12 +825,11 @@
     /* ================================================================== */
     document.body.insertAdjacentHTML('afterbegin', headerHTML());
     document.body.insertAdjacentHTML('beforeend', footerHTML(D.DEFAULT_CONFIG));
-    RV.config().then(cfg => { const f = $('.site-footer'); if (f) { const hidden = f.hidden; f.outerHTML = footerHTML(cfg); $('.site-footer').hidden = hidden; } });
+    RV.config().then(cfg => { const f = $('.modern-footer'); if (f) { const hidden = f.hidden; f.outerHTML = footerHTML(cfg); $('.modern-footer').hidden = hidden; } });
     document.body.insertAdjacentHTML('beforeend', tabbarHTML() + authDialogHTML());
     wireShell();
     wireAuthDialog();
     renderAccount();
-    RV.theme.set(RV.theme.get());
 
     RV._fbReady = () => {
         fb = RV.fb;

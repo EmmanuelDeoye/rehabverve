@@ -1,15 +1,11 @@
-// home.js — home page: disciplines, spotlight, featured and mobile professionals, classes, centers, news.
+// home.js — home page: care finder, spotlight, featured and mobile professionals, classes, centers, news.
 (function () {
     'use strict';
     const { $, esc, data: D, cards } = RV;
 
-    $('#home-category').insertAdjacentHTML('beforeend', RV.optionList(D.CATEGORIES.map(c => ({ value: c.value, label: c.label }))));
+    $('#stat-disc').textContent = D.CATEGORIES.length;
     $('#disciplines').innerHTML = D.CATEGORIES.map(c => `
-        <a class="disc" href="#/professionals?category=${c.value}"><i class='bx ${c.icon}'></i><span>${esc(c.short.replace(/ & .*/, ''))}</span></a>`).join('');
-    // Phones show the first eight; the rest open on request
-    const more = $('#disc-more');
-    more.hidden = D.CATEGORIES.length <= 8;
-    more.addEventListener('click', () => { $('#disciplines').classList.add('open'); more.hidden = true; });
+        <a class="vv-chip" href="#/professionals?category=${c.value}"><i class='bx ${c.icon}'></i>${esc(c.short.replace(/ & .*/, ''))}</a>`).join('');
 
     /* ---------- Find your care: what do you need → how would you like care ---------- */
     // "online" for the first three opens the teletherapy booking (mental health is what we offer online);
@@ -50,7 +46,8 @@
     });
     finderHint();
 
-    ['#featured', '#mobile', '#centers'].forEach(id => { $(id).innerHTML = RV.skeletons(4); });
+    ['#featured', '#mobile'].forEach(id => { $(id).innerHTML = RV.skeletons(4, 'profile'); });
+    $('#centers').innerHTML = RV.skeletons(4);
     $('#news').innerHTML = RV.skeletons(3);
 
     const byPos = (a, b) => (Number(a.pos) || 9999) - (Number(b.pos) || 9999);
@@ -64,11 +61,13 @@
         pros.forEach(p => { const c = D.listingCategory(p); if (c) proCounts[c.value] = (proCounts[c.value] || 0) + 1; });
         finderHint();
         centers = centers.filter(RV.isLive);
+        $('#stat-pros').textContent = pros.length;
+        $('#stat-centers').textContent = centers.length;
         const open = classes.filter(c => c.status === 'open');
 
         // Featured first, then verified, then the admin's order
         const featured = pros.slice().sort((a, b) => (b.featured === true) - (a.featured === true) || (b.verified === true) - (a.verified === true) || byPos(a, b)).slice(0, 10);
-        $('#featured').innerHTML = featured.length ? featured.map(p => cards.pro(p)).join('') : `<div class="container">${RV.empty('Professionals will appear here soon.')}</div>`;
+        $('#featured').innerHTML = featured.length ? featured.map(p => cards.pro(p)).join('') : RV.empty('Professionals will appear here soon.');
 
         const mobilePros = pros.filter(p => p.serviceModes && p.serviceModes.home).sort(byPos);
         const mobileCenters = centers.filter(c => (c.serviceModes && c.serviceModes.home) || /mobile|home/i.test(c.centerType || ''));
@@ -76,7 +75,7 @@
         if (mobile.length) $('#mobile').innerHTML = mobile.join('');
         else $('#mobile-section').hidden = true;
 
-        $('#centers').innerHTML = centers.length ? centers.sort(byPos).slice(0, 8).map(cards.center).join('') : `<div class="container">${RV.empty('Centers will appear here soon.', 'bx-buildings')}</div>`;
+        $('#centers').innerHTML = centers.length ? centers.sort(byPos).slice(0, 8).map(cards.center).join('') : RV.empty('Centers will appear here soon.', 'bx-buildings');
 
         if (open.length) {
             $('#classes-section').hidden = false;
@@ -90,31 +89,35 @@
         else $('#news-section').hidden = true;
     });
 
-    // Spotlight carousel (admin-managed slides)
+    // Spotlight slider (admin-managed slides)
     get('slider').then(slides => {
         slides = slides.filter(s => s.active !== false && RV.img(s.imageUrl || s.image, '')).sort(byPos);
         if (!slides.length) return;
-        const track = $('#spotlight');
+        const track = $('#slider-container'), dotsHost = $('#hero-slider .slider-dots');
         track.innerHTML = slides.map(s => {
             const link = RV.safeUrl(s.link);
-            const tag = link ? 'a' : 'div';
-            return `<${tag} class="slide"${link ? ` href="${esc(link)}"` : ''}>
+            return `<${link ? 'a' : 'div'} class="slide"${link ? ` href="${esc(link)}"` : ''}>
                 <img src="${esc(RV.img(s.imageUrl || s.image))}" alt="${esc(s.title || '')}" loading="lazy">
-                ${s.title ? `<div class="slide-copy"><h3>${esc(s.title)}</h3>${s.description ? `<p>${esc(s.description)}</p>` : ''}</div>` : ''}
-            </${tag}>`;
+                ${s.title ? `<div class="slide-content"><h2>${esc(s.title)}</h2>${s.description ? `<p>${esc(s.description)}</p>` : ''}</div>` : ''}
+            </${link ? 'a' : 'div'}>`;
         }).join('');
+        dotsHost.innerHTML = slides.map((_, i) => `<span class="slider-dot${i ? '' : ' active'}" data-i="${i}"></span>`).join('');
         $('#spotlight-section').hidden = false;
-        const go = dir => track.scrollBy({ left: dir * track.clientWidth, behavior: 'smooth' });
-        document.querySelectorAll('.spotlight-nav button').forEach(b => b.addEventListener('click', () => go(Number(b.dataset.dir))));
+        let at = 0;
+        const show = i => {
+            at = (i + slides.length) % slides.length;
+            track.style.transform = `translateX(-${at * 100}%)`;
+            dotsHost.querySelectorAll('.slider-dot').forEach((d, k) => d.classList.toggle('active', k === at));
+        };
+        $('#hero-slider .slider-prev').addEventListener('click', () => show(at - 1));
+        $('#hero-slider .slider-next').addEventListener('click', () => show(at + 1));
+        dotsHost.addEventListener('click', e => { const d = e.target.closest('[data-i]'); if (d) show(Number(d.dataset.i)); });
         if (slides.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
             let paused = false;
-            track.addEventListener('pointerenter', () => { paused = true; });
-            track.addEventListener('pointerleave', () => { paused = false; });
-            setInterval(() => {
-                if (paused || document.hidden) return;
-                const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
-                if (atEnd) track.scrollTo({ left: 0, behavior: 'smooth' }); else go(1);
-            }, 6000);
+            const box = $('#hero-slider');
+            box.addEventListener('pointerenter', () => { paused = true; });
+            box.addEventListener('pointerleave', () => { paused = false; });
+            setInterval(() => { if (!paused && !document.hidden) show(at + 1); }, 6000);
         }
     });
 

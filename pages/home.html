@@ -1,143 +1,279 @@
-<div class="view">
-    <section class="hero">
-        <div class="container hero-grid">
-            <div>
-                <h1>Rehab &amp; mental health care, <span>closer to home.</span></h1>
-                <form class="search-bar" action="#/professionals" method="get" role="search">
-                    <label><i class='bx bx-search'></i><span class="sr-only">Who do you need?</span>
-                        <select name="category" id="home-category"><option value="">Who?</option></select>
-                    </label>
-                    <label><i class='bx bx-map'></i><span class="sr-only">Where?</span>
-                        <input name="loc" placeholder="City or state" autocomplete="address-level2">
-                    </label>
-                    <button type="submit" class="btn btn-primary" aria-label="Find care"><i class='bx bx-right-arrow-alt'></i><span class="hide-sm">Find care</span></button>
+<div class="view page-home">
+    <!-- ===================== HERO ===================== -->
+    <section class="hx">
+        <div class="vv-container hx-grid">
+            <div class="hx-copy">
+                <span class="vv-eyebrow">The rehabilitation &amp; mental health network</span>
+                <h1 class="hx-title">Rehab &amp; mental health care, <span class="vv-gradient-text">closer to home.</span></h1>
+                <p class="vv-lead">Find verified therapists and care centers, book private online therapy for mental health, behaviour and substance use, and get an AI-guided assessment — in one network.</p>
+
+                <form class="hx-search" action="#/professionals" method="get" role="search">
+                    <i class='bx bx-search'></i>
+                    <input type="search" name="q" placeholder="e.g. counsellor, speech therapist" aria-label="Search professionals" autocomplete="off">
+                    <button type="submit" class="vv-btn vv-btn--primary vv-btn--sm">Search</button>
                 </form>
-                <div class="chips quick">
-                    <a class="chip" href="#/teletherapy"><i class='bx bx-video'></i>Online therapy</a>
-                    <a class="chip" href="#/professionals?mode=home"><i class='bx bx-car'></i>Home visits</a>
-                    <a class="chip" href="#/centers?type=Mobile%20Rehab%20Service"><i class='bx bx-plus-medical'></i>Mobile rehab</a>
-                    <a class="chip" href="#/centers"><i class='bx bx-buildings'></i>Centers</a>
-                    <a class="chip" href="#/updates"><i class='bx bx-news'></i>Updates</a>
+
+                <div class="hx-cta">
+                    <a href="#/teletherapy" class="vv-btn vv-btn--primary vv-btn--lg"><i class='bx bx-video'></i> Book teletherapy</a>
+                    <a href="#/professionals" class="vv-btn vv-btn--lg">Explore the network <i class='bx bx-right-arrow-alt'></i></a>
                 </div>
+
+                <dl class="hx-stats">
+                    <div><dt><span id="stat-pros">–</span></dt><dd>Verified specialists</dd></div>
+                    <div><dt><span id="stat-centers">–</span></dt><dd>Care centers</dd></div>
+                    <div><dt><span id="stat-disc">9</span></dt><dd>Disciplines</dd></div>
+                </dl>
             </div>
-            <aside class="finder" aria-labelledby="finder-title">
-                <header class="finder-head">
-                    <span class="finder-ico" aria-hidden="true"><i class='bx bx-compass'></i></span>
+
+            <!-- Care Finder: two quick choices, straight to the right place -->
+            <aside class="care-finder" aria-labelledby="cf-title">
+                <header class="cf-head">
+                    <span class="cf-badge" aria-hidden="true"><i class='bx bx-compass'></i></span>
                     <div>
-                        <h2 id="finder-title">Find your care</h2>
+                        <h2 id="cf-title">Find your care</h2>
                         <p>Two quick choices — we’ll take you to the right place.</p>
                     </div>
                 </header>
-                <form id="finder" class="finder-form" novalidate>
-                    <fieldset class="finder-step">
+
+                <form id="finder" class="cf-form" novalidate>
+                    <fieldset class="cf-step">
                         <legend><span>1</span> What do you need help with?</legend>
-                        <div class="finder-options">
-                            <label class="finder-opt"><input type="radio" name="need" value="mental" checked><span><i class='bx bx-brain'></i>Mental health</span></label>
-                            <label class="finder-opt"><input type="radio" name="need" value="substance"><span><i class='bx bx-leaf'></i>Substance use</span></label>
-                            <label class="finder-opt"><input type="radio" name="need" value="behaviour"><span><i class='bx bx-happy-alt'></i>Behaviour</span></label>
-                            <label class="finder-opt"><input type="radio" name="need" value="movement"><span><i class='bx bx-body'></i>Movement &amp; pain</span></label>
-                            <label class="finder-opt"><input type="radio" name="need" value="speech"><span><i class='bx bx-message-rounded-dots'></i>Speech</span></label>
-                            <label class="finder-opt"><input type="radio" name="need" value="child"><span><i class='bx bx-child'></i>Child development</span></label>
+                        <div class="cf-options">
+                            <label class="cf-opt"><input type="radio" name="need" value="mental" checked><span class="cf-face"><i class='bx bx-brain'></i>Mental health</span></label>
+                            <label class="cf-opt"><input type="radio" name="need" value="substance"><span class="cf-face"><i class='bx bx-leaf'></i>Substance use</span></label>
+                            <label class="cf-opt"><input type="radio" name="need" value="behaviour"><span class="cf-face"><i class='bx bx-happy-alt'></i>Behaviour</span></label>
+                            <label class="cf-opt"><input type="radio" name="need" value="movement"><span class="cf-face"><i class='bx bx-body'></i>Movement &amp; pain</span></label>
+                            <label class="cf-opt"><input type="radio" name="need" value="speech"><span class="cf-face"><i class='bx bx-message-rounded-dots'></i>Speech</span></label>
+                            <label class="cf-opt"><input type="radio" name="need" value="child"><span class="cf-face"><i class='bx bx-child'></i>Child development</span></label>
                         </div>
                     </fieldset>
-                    <fieldset class="finder-step">
+
+                    <fieldset class="cf-step">
                         <legend><span>2</span> How would you like care?</legend>
-                        <div class="finder-seg">
+                        <div class="cf-seg">
                             <label><input type="radio" name="how" value="specialist" checked><span><i class='bx bx-user-check'></i>Specialist</span></label>
                             <label><input type="radio" name="how" value="online"><span><i class='bx bx-video'></i>Online</span></label>
                             <label><input type="radio" name="how" value="center"><span><i class='bx bx-buildings'></i>Center</span></label>
                         </div>
                     </fieldset>
-                    <p class="finder-hint" id="finder-hint" role="status" aria-live="polite">Verified professionals, ready to help.</p>
-                    <button type="submit" class="btn btn-primary btn-lg btn-block" id="finder-go">Show me specialists <i class='bx bx-right-arrow-alt'></i></button>
-                    <p class="finder-note"><i class='bx bx-lock-alt'></i> Private &amp; confidential</p>
+
+                    <p class="cf-hint" id="finder-hint" role="status" aria-live="polite">Verified professionals, ready to help.</p>
+
+                    <button type="submit" class="vv-btn vv-btn--primary vv-btn--lg vv-btn--block" id="finder-go">Show me specialists <i class='bx bx-right-arrow-alt'></i></button>
+                    <p class="cf-note"><i class='bx bx-shield-quarter'></i> Verified professionals · Private &amp; confidential</p>
                 </form>
             </aside>
         </div>
     </section>
 
-    <section class="section-sm" id="spotlight-section" hidden>
-        <div class="container">
-            <div class="spotlight">
-                <div class="spotlight-track" id="spotlight"></div>
-                <div class="spotlight-nav"><button type="button" data-dir="-1" aria-label="Previous"><i class='bx bx-chevron-left'></i></button><button type="button" data-dir="1" aria-label="Next"><i class='bx bx-chevron-right'></i></button></div>
+    <!-- ===================== SPECIALTY MARQUEE ===================== -->
+    <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+            <span>Physiotherapy</span><i>✦</i><span>Speech Therapy</span><i>✦</i><span>Occupational Therapy</span><i>✦</i><span>Clinical Psychology</span><i>✦</i><span>Counselling</span><i>✦</i><span>Substance Use Support</span><i>✦</i><span>Behavioural Therapy</span><i>✦</i><span>Prosthetics &amp; Orthotics</span><i>✦</i>
+            <span>Physiotherapy</span><i>✦</i><span>Speech Therapy</span><i>✦</i><span>Occupational Therapy</span><i>✦</i><span>Clinical Psychology</span><i>✦</i><span>Counselling</span><i>✦</i><span>Substance Use Support</span><i>✦</i><span>Behavioural Therapy</span><i>✦</i><span>Prosthetics &amp; Orthotics</span><i>✦</i>
+        </div>
+    </div>
+
+    <!-- ===================== SPOTLIGHT (admin-managed slides) ===================== -->
+    <section class="vv-section spotlight" id="spotlight-section" hidden>
+        <div class="vv-container">
+            <div class="vv-head vv-head--row">
+                <div>
+                    <span class="vv-eyebrow">Spotlight</span>
+                    <h2 class="vv-title">What's happening</h2>
+                </div>
+            </div>
+            <div class="hero-slider section" id="hero-slider">
+                <div class="slider-container" id="slider-container"></div>
+                <div class="slider-controls">
+                    <button type="button" class="slider-prev" aria-label="Previous slide"><i class='bx bx-chevron-left'></i></button>
+                    <div class="slider-dots"></div>
+                    <button type="button" class="slider-next" aria-label="Next slide"><i class='bx bx-chevron-right'></i></button>
+                </div>
             </div>
         </div>
     </section>
 
-    <section class="section">
-        <div class="container">
-            <div class="section-head">
-                <h2>Who do you need?</h2>
-                <a class="see-all" href="#/professionals">All <i class='bx bx-chevron-right'></i></a>
+    <!-- ===================== WHO DO YOU NEED ===================== -->
+    <section class="vv-section" id="disc-section">
+        <div class="vv-container">
+            <div class="vv-head vv-head--row">
+                <div>
+                    <span class="vv-eyebrow">Specialties</span>
+                    <h2 class="vv-title">Who do you need?</h2>
+                </div>
+                <a href="#/professionals" class="vv-btn vv-btn--sm">All <i class='bx bx-right-arrow-alt'></i></a>
             </div>
-            <div class="disc-grid" id="disciplines"></div>
-            <button type="button" class="link-btn disc-more" id="disc-more" hidden><i class='bx bx-chevron-down'></i> Show all</button>
+            <div class="vv-chips disc-chips" id="disciplines"></div>
+            <select id="home-category" hidden></select>
+            <button type="button" class="vv-btn vv-btn--sm disc-more" id="disc-more" hidden><i class='bx bx-chevron-down'></i> Show all</button>
         </div>
     </section>
 
-    <section class="section section-alt" id="featured-section">
-        <div class="section-head container">
-            <h2>Top professionals</h2>
-            <a class="see-all" href="#/professionals">All <i class='bx bx-chevron-right'></i></a>
-        </div>
-        <div class="rail" id="featured"></div>
-    </section>
-
-    <section class="section" id="mobile-section">
-        <div class="section-head container">
-            <h2>Home visits</h2>
-            <a class="see-all" href="#/professionals?mode=home">All <i class='bx bx-chevron-right'></i></a>
-        </div>
-        <div class="rail" id="mobile"></div>
-    </section>
-
-    <section class="section">
-        <div class="container">
-            <a class="promo" href="#/teletherapy">
-                <span class="promo-ico"><i class='bx bx-video'></i></span>
-                <span class="promo-text"><strong>Online therapy for mental health</strong>
-                    <span class="promo-points"><span><i class='bx bx-lock-alt'></i>Private</span><span><i class='bx bx-time-five'></i>Flexible</span><span><i class='bx bx-user-check'></i>Matched</span></span>
-                </span>
-                <i class='bx bx-chevron-right promo-go'></i>
-            </a>
-        </div>
-    </section>
-
-    <section class="section" id="classes-section" hidden>
-        <div class="section-head container">
-            <h2>Kids classes</h2>
-            <a class="see-all" href="#/classes">All <i class='bx bx-chevron-right'></i></a>
-        </div>
-        <div class="rail" id="home-classes"></div>
-    </section>
-
-    <section class="section section-alt" id="centers-section">
-        <div class="section-head container">
-            <h2>Centers</h2>
-            <a class="see-all" href="#/centers">All <i class='bx bx-chevron-right'></i></a>
-        </div>
-        <div class="rail" id="centers"></div>
-    </section>
-
-    <section class="section" id="news-section">
-        <div class="container">
-            <div class="section-head">
-                <h2>Rehab updates</h2>
-                <a class="see-all" href="#/updates">All <i class='bx bx-chevron-right'></i></a>
+    <!-- ===================== FEATURED PROFESSIONALS ===================== -->
+    <section id="featured-section" class="vv-section rail-section">
+        <div class="vv-container">
+            <div class="vv-head vv-head--row">
+                <div>
+                    <span class="vv-eyebrow">Top of the network</span>
+                    <h2 class="vv-title">Featured professionals</h2>
+                    <p class="vv-lead">Hand-picked, licensed specialists trusted by families.</p>
+                </div>
+                <a href="#/professionals" class="vv-btn vv-btn--sm">See all <i class='bx bx-right-arrow-alt'></i></a>
             </div>
-            <div class="grid news-list" id="news"></div>
-            <div class="ad-slot mt-3" data-ad-slot="home"></div>
+        </div>
+        <div class="rail-wrap">
+            <div class="rail-track" id="featured"></div>
         </div>
     </section>
 
-    <section class="section" id="join-section">
-        <div class="container">
-            <a class="promo promo-green" href="#/join">
-                <span class="promo-ico"><i class='bx bx-extension'></i></span>
-                <span class="promo-text"><strong>Are you a professional?</strong><span>List your practice, center or class</span></span>
-                <i class='bx bx-chevron-right promo-go'></i>
-            </a>
+    <!-- ===================== TELETHERAPY CTA ===================== -->
+    <section class="vv-section teletherapy-cta">
+        <div class="vv-container">
+            <div class="tele-banner vv-card">
+                <div class="tele-banner-copy">
+                    <span class="vv-eyebrow">Online teletherapy</span>
+                    <h2 class="vv-title">Private therapy that comes <span class="vv-gradient-text">to you.</span></h2>
+                    <p class="vv-lead">Secure video sessions with licensed therapists for mental health, behaviour and substance use recovery — individual, couples, family and child care. Same-week appointments available.</p>
+                    <ul class="tele-points">
+                        <li><i class='bx bx-shield-quarter'></i> Private &amp; confidential</li>
+                        <li><i class='bx bx-calendar-check'></i> Flexible scheduling</li>
+                        <li><i class='bx bx-user-check'></i> Matched by clinicians</li>
+                    </ul>
+                    <div class="hx-cta">
+                        <a href="#/teletherapy" class="vv-btn vv-btn--primary vv-btn--lg">Explore teletherapy <i class='bx bx-right-arrow-alt'></i></a>
+                    </div>
+                </div>
+                <div class="call-mock" aria-hidden="true">
+                    <div class="call-top"><span class="rec"></span> Live session · 24:18 <span class="enc"><i class='bx bx-lock-alt'></i> Private</span></div>
+                    <div class="call-main">
+                        <div class="call-avatar"><i class='bx bx-user'></i></div>
+                        <div class="call-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                        <div class="call-pip"><i class='bx bx-happy-heart-eyes'></i></div>
+                    </div>
+                    <div class="call-bar">
+                        <span><i class='bx bx-microphone'></i></span>
+                        <span><i class='bx bx-video'></i></span>
+                        <span><i class='bx bx-message-square-dots'></i></span>
+                        <span class="end"><i class='bx bx-phone-off'></i></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== HOME VISITS ===================== -->
+    <section id="mobile-section" class="vv-section rail-section">
+        <div class="vv-container">
+            <div class="vv-head vv-head--row">
+                <div>
+                    <span class="vv-eyebrow">At your door</span>
+                    <h2 class="vv-title">Home visits &amp; mobile rehab</h2>
+                </div>
+                <a href="#/professionals?mode=home" class="vv-btn vv-btn--sm">See all <i class='bx bx-right-arrow-alt'></i></a>
+            </div>
+        </div>
+        <div class="rail-wrap">
+            <div class="rail-track" id="mobile"></div>
+        </div>
+    </section>
+
+    <!-- ===================== CENTERS ===================== -->
+    <section id="centers-section" class="vv-section rail-section">
+        <div class="vv-container">
+            <div class="vv-head vv-head--row">
+                <div>
+                    <span class="vv-eyebrow">Care centers</span>
+                    <h2 class="vv-title">Find a center near you</h2>
+                    <p class="vv-lead">Rehabilitation centers, hospitals, schools and home-care teams.</p>
+                </div>
+                <a href="#/centers" class="vv-btn vv-btn--sm">All centers <i class='bx bx-right-arrow-alt'></i></a>
+            </div>
+        </div>
+        <div class="rail-wrap">
+            <div class="rail-track" id="centers"></div>
+        </div>
+    </section>
+
+    <!-- ===================== KIDS CLASSES ===================== -->
+    <section id="classes-section" class="vv-section rail-section" hidden>
+        <div class="vv-container">
+            <div class="vv-head vv-head--row">
+                <div>
+                    <span class="vv-eyebrow">For children</span>
+                    <h2 class="vv-title">Online classes</h2>
+                </div>
+                <a href="#/classes" class="vv-btn vv-btn--sm">All classes <i class='bx bx-right-arrow-alt'></i></a>
+            </div>
+        </div>
+        <div class="rail-wrap">
+            <div class="rail-track" id="home-classes"></div>
+        </div>
+    </section>
+
+    <!-- ===================== AI ASSESSMENT ===================== -->
+    <section class="vv-section ai-therapists">
+        <div class="vv-container">
+            <div class="ai-panel">
+                <div class="ai-visual" aria-hidden="true">
+                    <div class="scan-card">
+                        <div class="scan-line"></div>
+                        <div class="scan-row"><span class="dot c"></span><b style="width:70%"></b></div>
+                        <div class="scan-row"><span class="dot v"></span><b style="width:52%"></b></div>
+                        <div class="scan-row"><span class="dot g"></span><b style="width:84%"></b></div>
+                        <div class="scan-row"><span class="dot c"></span><b style="width:40%"></b></div>
+                        <div class="scan-meter">
+                            <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="track"/><circle cx="60" cy="60" r="50" class="val"/></svg>
+                            <span>AI</span>
+                        </div>
+                    </div>
+                    <div class="ai-orb"></div>
+                </div>
+                <div class="ai-copy">
+                    <span class="vv-eyebrow">AI Quick Assessment</span>
+                    <h2 class="vv-title">A clinical-grade form, <span class="vv-gradient-text">in seconds.</span></h2>
+                    <p class="vv-lead">Pick a discipline and a focus area. Our AI builds a structured assessment, then turns your answers into a report with specialist referrals.</p>
+                    <ol class="ai-steps">
+                        <li><span>1</span> Enter basic patient details</li>
+                        <li><span>2</span> Choose examiner &amp; category</li>
+                        <li><span>3</span> Generate, fill, download as PDF</li>
+                    </ol>
+                    <a href="#/assessment" class="vv-btn vv-btn--violet vv-btn--lg"><i class='bx bx-bot'></i> Start free assessment</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== NEWS ===================== -->
+    <section id="news-section" class="vv-section rail-section">
+        <div class="vv-container">
+            <div class="vv-head vv-head--row">
+                <div>
+                    <span class="vv-eyebrow">Health news</span>
+                    <h2 class="vv-title">Trending in care</h2>
+                </div>
+                <a href="#/updates" class="vv-btn vv-btn--sm">Read more <i class='bx bx-right-arrow-alt'></i></a>
+            </div>
+        </div>
+        <div class="rail-wrap">
+            <div class="rail-track" id="news"></div>
+        </div>
+        <div class="vv-container"><div class="ad-slot" data-ad-slot="home"></div></div>
+    </section>
+
+    <!-- ===================== JOIN NETWORK ===================== -->
+    <section class="vv-section join-practitioner22" id="join-section">
+        <div class="vv-container">
+            <div class="join-card">
+                <div class="join-rings" aria-hidden="true"><i></i><i></i><i></i></div>
+                <span class="vv-eyebrow">For professionals, centers &amp; suppliers</span>
+                <h2 class="vv-title">Grow your practice on the network patients trust.</h2>
+                <p class="vv-lead">Create your profile, get verified, and reach families looking for exactly your expertise.</p>
+                <div class="hx-cta">
+                    <a href="#/join" class="vv-btn vv-btn--primary vv-btn--lg">Join the network <i class='bx bx-right-arrow-alt'></i></a>
+                    <button type="button" class="vv-btn vv-btn--lg" data-signin>Create a free account</button>
+                </div>
+            </div>
         </div>
     </section>
 </div>

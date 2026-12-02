@@ -1,14 +1,8 @@
-// settings.js — account details, theme, bookings, listing status, password and account deletion.
+// settings.js — account details, bookings, listing status, password and account deletion.
 (function () {
     'use strict';
     const { $, $$, esc } = RV;
     const fb = RV.fb;
-
-    // ---------- theme ----------
-    const current = RV.theme.get();
-    $$('#theme-choice input').forEach(r => { r.checked = r.value === current; });
-    $('#theme-choice').addEventListener('change', e => { RV.theme.set(e.target.value); RV.toast('Theme updated'); });
-    document.addEventListener('rv:theme', e => $$('#theme-choice input').forEach(r => { r.checked = r.value === e.detail; }));
 
     const STATUS = { new: ['badge-warning', 'Received'], contacted: ['badge-accent', 'Contacted'], confirmed: ['badge-primary', 'Confirmed'], completed: ['badge-success', 'Completed'], cancelled: ['badge-danger', 'Cancelled'] };
 
