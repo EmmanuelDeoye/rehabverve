@@ -8,6 +8,7 @@ const path = require('path');
 
 // ---------- building blocks ----------
 const ADMIN = "(auth != null && root.child('admins/' + auth.uid).val() === true)";
+const BROWSER_AI = "root.child('siteConfig').child('browserAiKeys').val() === true";
 const FREE = "(auth != null && !root.child('blocked/' + auth.uid).exists())";
 const or = (...xs) => '(' + xs.join(' || ') + ')';
 const and = (...xs) => '(' + xs.join(' && ') + ')';
@@ -299,9 +300,17 @@ const rules = {
         // `visits` used to store e-mail addresses on every page view. It is no longer
         // written; admins can read it and delete it from the admin console.
         visits: { '.read': ADMIN, '.write': ADMIN },
-        // `tokens/deepseek/api_key` holds the AI key. Browsers can never read it; only the
-        // Cloud Functions (which bypass these rules) use it. Admins may replace it.
-        tokens: { '.read': false, '.write': ADMIN },
+        // `tokens/deepseek/api_key` and `tokens/openai/api_key` hold the AI keys. Normally browsers can never
+        // read them; only the Cloud Functions (which bypass these rules) use them. Admins may replace them.
+        // TEMPORARY "browser AI mode": while an admin has set siteConfig/browserAiKeys = true
+        // (Admin -> AI newsroom), those two keys can be read by anyone, so the site can call the AI
+        // directly before the Cloud Functions are deployed. Turn it off (and rotate the keys) afterwards.
+        tokens: {
+            '.read': false,
+            '.write': ADMIN,
+            deepseek: { api_key: { '.read': BROWSER_AI } },
+            openai: { api_key: { '.read': BROWSER_AI } }
+        },
         // Daily AI use counters, written only by the Cloud Functions
         aiChat: { '.read': ADMIN },
         aiNewsroom: { '.read': ADMIN },

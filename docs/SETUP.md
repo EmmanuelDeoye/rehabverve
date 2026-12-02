@@ -107,6 +107,22 @@ run the workflow by hand from the *Actions* tab to deploy what is already on `ma
 secret exists the job skips itself. Until the functions are deployed the care chat still
 answers common questions from the built-in quick answers (`assets/js/chat-local.js`).
 
+**Browser AI mode (temporary, until the functions are deployed):** the website can use the AI before the
+Cloud Functions exist. It reads the keys from the database (`tokens/deepseek/api_key`, `tokens/openai/api_key`)
+and calls DeepSeek and OpenAI from the visitor's browser: the care chat, the AI check, and (for admins) the
+newsroom drafts and AI covers. To use it:
+
+1. Put the rules from `database.rules.json` live: Firebase Console → Realtime Database → *Rules* → paste the
+   file → *Publish* (or `firebase deploy --only database`).
+2. Make sure both keys are in the database (Realtime Database → Data → `tokens`).
+3. Sign in as an admin → *Admin → AI newsroom* → **Browser AI mode → Turn on**.
+
+**Read this first:** while the mode is on, anyone who opens the site can read those two keys. Use keys with a low
+spending limit (set one in the DeepSeek and OpenAI dashboards), watch the usage, and turn the mode **off** and
+**replace the keys** as soon as the functions are deployed. Browser mode writes guides and topics only (live
+headlines need the server) and cannot enforce per-user daily limits. When the functions are live, the site uses
+them automatically and ignores this mode. Turning the switch off closes the keys again immediately, with no deploy.
+
 If the check says the functions cannot be reached, step 5 did not finish — run it again and
 read the last lines it prints. A plain **“internal [0]”** error anywhere on the site means the
 same thing: the browser could not reach the functions at all.

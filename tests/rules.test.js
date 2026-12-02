@@ -34,7 +34,7 @@ beforeEach(async () => {
             enrollments: { k1: { student: { childName: 'Tobi', status: 'active', createdAt: 1 } } },
             assignments: { k1: { a1: { title: 'Read', createdAt: 1 } } },
             bookings: { b1: { userId: 'alice', proId: 'pro', type: 'teletherapy', status: 'new', createdAt: 1 } },
-            tokens: { openAI: { openai_token: 'secret' }, deepseek: { api_key: 'sk-secret' } },
+            tokens: { openAI: { openai_token: 'secret' }, deepseek: { api_key: 'sk-secret' }, openai: { api_key: 'sk-openai-secret' } },
             ads: { ad1: { title: 'Ad' } }
         });
     });
@@ -49,6 +49,9 @@ test('the old AI key and other people’s data are not readable', async () => {
     await assertFails(as(null).ref('tokens/deepseek/api_key').once('value'));
     await assertFails(as('boss').ref('tokens/deepseek').once('value'));
     await assertFails(as('alice').ref('tokens/deepseek/api_key').set('sk-attacker'));
+    // The OpenAI key and every other token stay private too
+    await assertFails(as(null).ref('tokens/openai/api_key').once('value'));
+    await assertFails(as(null).ref('tokens/openAI/openai_token').once('value'));
     // AI usage counters are written only by Cloud Functions
     await assertFails(as('alice').ref('aiChat/2026-01-01/v_x').set(0));
     await assertFails(as(null).ref('aiNewsroom').once('value'));
@@ -173,4 +176,25 @@ test('storage: private documents stay private, public images are images only', a
     await assertFails(st('alice').ref('media/banner.png').put(png, { contentType: 'image/png' }));
     const admin = env.authenticatedContext('boss', { admin: true }).storage();
     await assertSucceeds(admin.ref('media/banner.png').put(png, { contentType: 'image/png' }));
+});
+
+test('browser AI mode: the two AI keys are readable only while an admin has switched it on', async () => {
+    // Off by default
+    await assertFails(as(null).ref('tokens/deepseek/api_key').once('value'));
+    await assertFails(as('alice').ref('tokens/openai/api_key').once('value'));
+    // Visitors and ordinary users cannot switch it on; admins can
+    await assertFails(as(null).ref('siteConfig/browserAiKeys').set(true));
+    await assertFails(as('alice').ref('siteConfig/browserAiKeys').set(true));
+    await assertSucceeds(as('boss').ref('siteConfig/browserAiKeys').set(true));
+    // On: exactly those two keys, nothing else under tokens
+    await assertSucceeds(as(null).ref('tokens/deepseek/api_key').once('value'));
+    await assertSucceeds(as('alice').ref('tokens/openai/api_key').once('value'));
+    await assertFails(as(null).ref('tokens').once('value'));
+    await assertFails(as(null).ref('tokens/deepseek').once('value'));
+    await assertFails(as(null).ref('tokens/openAI/openai_token').once('value'));
+    // Writing keys is still admin-only
+    await assertFails(as('alice').ref('tokens/deepseek/api_key').set('sk-attacker'));
+    // Off again
+    await assertSucceeds(as('boss').ref('siteConfig/browserAiKeys').set(false));
+    await assertFails(as(null).ref('tokens/deepseek/api_key').once('value'));
 });

@@ -6,6 +6,7 @@
 //   4. every local href/src in the HTML (pages and fragments) points at a file that exists
 //   5. every file the service worker pre-caches exists
 //   6. the sitemap only lists addresses that exist
+//   7. assets/js/care-guide.js is in sync with functions/care.js
 // Run: node scripts/check.js
 const fs = require('fs');
 const path = require('path');
@@ -102,6 +103,12 @@ if (exists('sitemap.xml')) {
         const p = m[1] === '/' ? 'index.html' : m[1].replace(/^\//, '');
         if (!exists(p) && !exists(p + '.html')) errors.push(`sitemap.xml lists a page that does not exist: ${m[1]}`);
     }
+}
+
+// 7. The browser-side copy of the care chat's instructions matches functions/care.js
+if (exists('tools/sync-care-guide.js')) {
+    try { execFileSync(process.execPath, ['tools/sync-care-guide.js', '--check'], { cwd: root, stdio: 'pipe' }); }
+    catch (e) { errors.push('assets/js/care-guide.js is out of date: run `node tools/sync-care-guide.js`'); }
 }
 
 if (errors.length) {

@@ -139,10 +139,27 @@
                 const raw = String((err && err.message) || '');
                 const msg = raw.replace(/ \[\d+\]$/, '');
                 const own = msg && !/^(internal|INTERNAL|offline|not[ -]found|NOT_FOUND)( \[\d+\])?$/.test(raw) && !/^(functions\/)?(unavailable|deadline-exceeded|internal|not-found)$/.test(msg) && !/Firebase functions|Could not load|took too long/.test(raw);
-                aiDownUntil = Date.now() + (own ? 60 * 1000 : 3 * 60 * 1000);
-                if (own) reply = await quick(q, msg);
-                setMode(false);
-                console.warn('careChat unavailable, using quick answers:', raw);
+                console.warn('careChat unavailable:', raw);
+                if (own) {
+                    aiDownUntil = Date.now() + 60 * 1000;
+                    reply = await quick(q, msg);
+                    setMode(false);
+                } else {
+                    // Not deployed / unreachable: try the browser-side AI (admin-controlled), else quick answers
+                    try {
+                        if (RV.ai && await RV.ai.enabled()) {
+                            const hist = messages.filter(m => !m.error).slice(-12).map(m => ({ role: m.role, content: m.content }));
+                            const user = RV.fb && RV.fb.auth && RV.fb.auth.currentUser;
+                            reply = await RV.ai.care(hist, (RV.route && RV.route.name) || 'home', !!user);
+                            setMode(true);
+                        }
+                    } catch (e2) {
+                        console.warn('browser AI failed:', e2 && e2.message);
+                        if (e2 && (e2.code === 'limit' || e2.code === 'balance')) reply = await quick(q, e2.message);
+                    }
+                    if (reply == null) aiDownUntil = Date.now() + 3 * 60 * 1000;
+                    if (reply == null) setMode(false);
+                }
             }
         }
         if (reply == null) { reply = await quick(q); setMode(false); }

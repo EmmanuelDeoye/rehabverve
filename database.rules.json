@@ -788,7 +788,17 @@
     },
     "tokens": {
       ".read": false,
-      ".write": "(auth != null && root.child('admins/' + auth.uid).val() === true)"
+      ".write": "(auth != null && root.child('admins/' + auth.uid).val() === true)",
+      "deepseek": {
+        "api_key": {
+          ".read": "root.child('siteConfig').child('browserAiKeys').val() === true"
+        }
+      },
+      "openai": {
+        "api_key": {
+          ".read": "root.child('siteConfig').child('browserAiKeys').val() === true"
+        }
+      }
     },
     "aiChat": {
       ".read": "(auth != null && root.child('admins/' + auth.uid).val() === true)"
