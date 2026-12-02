@@ -805,3 +805,6 @@ input[type="range"] { background: transparent; box-shadow: none; min-height: 0; 
 .dir-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
 .dir-grid--wide { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
 .th-price .amt { font-size: clamp(28px, 8vw, 44px); }
+.cf-seg { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cf-seg label, .cf-seg span { min-width: 0; }
+@media (max-width: 360px) { .cf-seg span { padding: 0 6px; gap: 4px; font-size: 13px; } .cf-seg span i { font-size: 16px; } }
