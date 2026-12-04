@@ -1,8 +1,8 @@
 {
  "pages": {
   "/professionals/": {
-   "hash": "facf6c0e53e8",
-   "lastmod": "2026-12-02"
+   "hash": "a008251a8fb4",
+   "lastmod": "2026-12-04"
   },
   "/conditions/": {
    "hash": "ef675c4b9b10",
@@ -21,8 +21,8 @@
    "lastmod": "2026-12-02"
   },
   "/updates/": {
-   "hash": "f79101933de0",
-   "lastmod": "2026-12-02"
+   "hash": "1c7b1b62574e",
+   "lastmod": "2026-12-04"
   },
   "/privacy/": {
    "hash": "d7d88a864207",
@@ -33,8 +33,8 @@
    "lastmod": "2026-12-02"
   },
   "/occupational-therapists/": {
-   "hash": "62196fb1a6fc",
-   "lastmod": "2026-12-02"
+   "hash": "0794d1faa2af",
+   "lastmod": "2026-12-04"
   },
   "/physiotherapists/": {
    "hash": "d1e9dbc3b096",
@@ -45,16 +45,16 @@
    "lastmod": "2026-12-02"
   },
   "/psychologists-counsellors/": {
-   "hash": "2be9119c433f",
-   "lastmod": "2026-12-02"
+   "hash": "aba1a6de0508",
+   "lastmod": "2026-12-04"
   },
   "/behaviour-therapists/": {
    "hash": "a1eba904a55a",
    "lastmod": "2026-12-02"
   },
   "/rehabilitation-nurses/": {
-   "hash": "890be7cfbd12",
-   "lastmod": "2026-12-02"
+   "hash": "6787495f8d5f",
+   "lastmod": "2026-12-04"
   },
   "/rehabilitation-doctors/": {
    "hash": "a3d0850e22b8",
@@ -149,8 +149,8 @@
    "lastmod": "2026-12-02"
   },
   "/locations/lagos/": {
-   "hash": "58de0aa539ea",
-   "lastmod": "2026-12-02"
+   "hash": "f9534e064cd7",
+   "lastmod": "2026-12-04"
   },
   "/locations/abuja/": {
    "hash": "2065ccf50f40",
@@ -201,14 +201,168 @@
    "lastmod": "2026-12-02"
   },
   "/rehabilitation-centers/": {
-   "hash": "2025480d173b",
-   "lastmod": "2026-12-02"
+   "hash": "2d0784068927",
+   "lastmod": "2026-12-04"
   },
   "/ai-health-check/": {
    "hash": "ebc8b2e35635",
    "lastmod": "2026-12-02"
+  },
+  "/locations/lagos/occupational-therapists/": {
+   "hash": "f2325b5ce749",
+   "lastmod": "2026-12-04"
+  },
+  "/professionals/shaba-augustine-clinical-psychologist-h2p3x1/": {
+   "hash": "f6545c6aa334",
+   "lastmod": "2026-12-04"
+  },
+  "/professionals/yusuf-olatunji-aliu-occupational-therapist-iplqs1/": {
+   "hash": "578936056c43",
+   "lastmod": "2026-12-04"
+  },
+  "/professionals/okpara-ebere-peace-nurse-ay8g03/": {
+   "hash": "2884f791a319",
+   "lastmod": "2026-12-04"
+  },
+  "/professionals/mercy-moyinoluwa-adeniyi-occupational-therapist-iz0ol2/": {
+   "hash": "43a5bbdf7139",
+   "lastmod": "2026-12-04"
+  },
+  "/professionals/leah-odunayo-ajayi-occupational-therapist-1crnm1/": {
+   "hash": "a9acbcd72430",
+   "lastmod": "2026-12-04"
+  },
+  "/professionals/lasisi-rhodiyat-occupational-therapist-5c7gq2/": {
+   "hash": "93fb7fa93dbb",
+   "lastmod": "2026-12-04"
+  },
+  "/professionals/adeoye-tolulope-emmanuel-occupational-therapist-ennn82/": {
+   "hash": "6d7604e38aab",
+   "lastmod": "2026-12-04"
+  },
+  "/professionals/daniel-farayola-occupational-therapist-h6r2i2/": {
+   "hash": "c4fb1a24601f",
+   "lastmod": "2026-12-04"
+  },
+  "/professionals/gift-fashola-ereshi-occupational-therapist-xmrae3/": {
+   "hash": "c570df900988",
+   "lastmod": "2026-12-04"
+  },
+  "/professionals/esther-erinoso-occupational-therapist-mfvdj3/": {
+   "hash": "f569c89c2bd5",
+   "lastmod": "2026-12-04"
+  },
+  "/rehabilitation-centers/rehabverve-technology-initiatives-h6ha03/": {
+   "hash": "345bc05c11bb",
+   "lastmod": "2026-12-04"
+  },
+  "/rehabilitation-centers/tolexars-therapy-foundation-ngo-lagos-yjo6k2/": {
+   "hash": "18bfdb6621fc",
+   "lastmod": "2026-12-04"
+  },
+  "/rehabilitation-centers/federal-neuro-psychiatric-hospital-yaba-hospital-enxgt2/": {
+   "hash": "6685f7ecb7c6",
+   "lastmod": "2026-12-04"
+  },
+  "/rehabilitation-centers/arts-rehabilitation-center-gamjc2/": {
+   "hash": "691dff51f722",
+   "lastmod": "2026-12-04"
+  },
+  "/rehabilitation-centers/ilorin-non-governmental-organisation-c8cjv2/": {
+   "hash": "d281390c3482",
+   "lastmod": "2026-12-04"
+  },
+  "/rehabilitation-centers/esthesia-helpcare-rehabilitation-center-xsssm2/": {
+   "hash": "bccdd7504aba",
+   "lastmod": "2026-12-04"
+  },
+  "/updates/mirror-therapy-explained-a-simple-low-cost-tool-for-stroke-and-amputat-wisyz8/": {
+   "hash": "ab5fb8423409",
+   "lastmod": "2026-12-04"
+  },
+  "/updates/elbow-injuries-in-a-resource-limited-setting-what-a-vietnamese-trauma-iuhyfr/": {
+   "hash": "d736d5a7ef8f",
+   "lastmod": "2026-12-04"
+  },
+  "/updates/a-clearer-path-through-sick-leave-what-swedish-rehab-staff-say-about-t-2cjbn9/": {
+   "hash": "13a50a4cadb9",
+   "lastmod": "2026-12-04"
+  },
+  "/updates/the-secret-s-out-the-new-rules-that-will-change-pandemics-forever-hwkfgl/": {
+   "hash": "bc286c2630c4",
+   "lastmod": "2026-12-04"
+  },
+  "/updates/who-needs-rehabilitation-ow96id/": {
+   "hash": "45b0f79c55bd",
+   "lastmod": "2026-12-04"
+  },
+  "/updates/can-rehab-be-court-ordered-aq1cas/": {
+   "hash": "fe441a10c023",
+   "lastmod": "2026-12-04"
+  },
+  "/updates/the-future-of-global-health-spending-amidst-multiple-crises-6v6djg/": {
+   "hash": "b9edd44b71b6",
+   "lastmod": "2026-12-04"
+  },
+  "/updates/history-of-wfot-y6wauy/": {
+   "hash": "7600df38ac8e",
+   "lastmod": "2026-12-04"
+  },
+  "/updates/personality-disorder-ntynjm/": {
+   "hash": "7460c65f7034",
+   "lastmod": "2026-12-04"
+  },
+  "/updates/world-occupational-therapy-day-2025-inahgq/": {
+   "hash": "3f427ae82a4e",
+   "lastmod": "2026-12-04"
+  },
+  "/updates/what-is-schizophrenia-f7oxr2/": {
+   "hash": "4d4727fb6acb",
+   "lastmod": "2026-12-04"
+  },
+  "/updates/benefit-of-physical-therapy-uhzqq1/": {
+   "hash": "bfe68aa45ab4",
+   "lastmod": "2026-12-04"
   }
  },
- "dynamic": [],
- "live": []
+ "dynamic": [
+  "/locations/lagos/occupational-therapists/",
+  "/professionals/adeoye-tolulope-emmanuel-occupational-therapist-ennn82/",
+  "/professionals/daniel-farayola-occupational-therapist-h6r2i2/",
+  "/professionals/esther-erinoso-occupational-therapist-mfvdj3/",
+  "/professionals/gift-fashola-ereshi-occupational-therapist-xmrae3/",
+  "/professionals/lasisi-rhodiyat-occupational-therapist-5c7gq2/",
+  "/professionals/leah-odunayo-ajayi-occupational-therapist-1crnm1/",
+  "/professionals/mercy-moyinoluwa-adeniyi-occupational-therapist-iz0ol2/",
+  "/professionals/okpara-ebere-peace-nurse-ay8g03/",
+  "/professionals/shaba-augustine-clinical-psychologist-h2p3x1/",
+  "/professionals/yusuf-olatunji-aliu-occupational-therapist-iplqs1/",
+  "/rehabilitation-centers/arts-rehabilitation-center-gamjc2/",
+  "/rehabilitation-centers/esthesia-helpcare-rehabilitation-center-xsssm2/",
+  "/rehabilitation-centers/federal-neuro-psychiatric-hospital-yaba-hospital-enxgt2/",
+  "/rehabilitation-centers/ilorin-non-governmental-organisation-c8cjv2/",
+  "/rehabilitation-centers/rehabverve-technology-initiatives-h6ha03/",
+  "/rehabilitation-centers/tolexars-therapy-foundation-ngo-lagos-yjo6k2/",
+  "/updates/a-clearer-path-through-sick-leave-what-swedish-rehab-staff-say-about-t-2cjbn9/",
+  "/updates/benefit-of-physical-therapy-uhzqq1/",
+  "/updates/can-rehab-be-court-ordered-aq1cas/",
+  "/updates/elbow-injuries-in-a-resource-limited-setting-what-a-vietnamese-trauma-iuhyfr/",
+  "/updates/history-of-wfot-y6wauy/",
+  "/updates/mirror-therapy-explained-a-simple-low-cost-tool-for-stroke-and-amputat-wisyz8/",
+  "/updates/personality-disorder-ntynjm/",
+  "/updates/the-future-of-global-health-spending-amidst-multiple-crises-6v6djg/",
+  "/updates/the-secret-s-out-the-new-rules-that-will-change-pandemics-forever-hwkfgl/",
+  "/updates/what-is-schizophrenia-f7oxr2/",
+  "/updates/who-needs-rehabilitation-ow96id/",
+  "/updates/world-occupational-therapy-day-2025-inahgq/"
+ ],
+ "live": [
+  "/locations/lagos/",
+  "/occupational-therapists/",
+  "/professionals/",
+  "/psychologists-counsellors/",
+  "/rehabilitation-centers/",
+  "/rehabilitation-nurses/",
+  "/updates/"
+ ]
 }
