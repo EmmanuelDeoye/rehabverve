@@ -2,67 +2,19 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Teletherapy Intake — RehabVerve</title>
-    <!-- SEO / social -->
-    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Teletherapy intake — RehabVerve</title>
+    <meta name="description" content="A short, confidential intake so our clinical team can match you with the right rehabilitation specialist.">
     <link rel="canonical" href="https://www.rehabverve.com.ng/form.html">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="RehabVerve">
-    <meta property="og:title" content="Teletherapy Intake — RehabVerve">
-    <meta property="og:description" content="A short, confidential intake so we can match you with the right teletherapy specialist.">
-    <meta property="og:image" content="https://www.rehabverve.com.ng/assets/img/og-card.png">
-    <meta property="og:locale" content="en_NG">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Teletherapy Intake — RehabVerve">
-    <meta name="twitter:description" content="A short, confidential intake so we can match you with the right teletherapy specialist.">
-    <meta name="twitter:image" content="https://www.rehabverve.com.ng/assets/img/og-card.png">
-    <meta property="og:url" content="https://www.rehabverve.com.ng/form.html">
-    <link rel="manifest" href="/manifest.json">
-    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-
-    <meta name="description" content="A short, confidential intake so we can match you with the right teletherapy specialist.">
-    <meta name="theme-color" content="#e4e9f1">
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-    <link rel="stylesheet" href="assets/css/styles.css">
-    <link rel="stylesheet" href="assets/css/form.css">
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
-    <link rel="stylesheet" href="assets/css/neo.css">
+    <meta name="robots" content="noindex">
+    <script>
+        // This page moved into the RehabVerve app: keep the query and section, then go there
+        (function () {
+            var sub = (location.hash.match(/^#([\w-]+)$/) || [])[1];
+            location.replace('./#/intake' + (sub ? '/' + sub : '') + location.search);
+        })();
+    </script>
+    <meta http-equiv="refresh" content="1;url=./#/intake">
 </head>
-<body class="page-intake">
-    <div class="intake-hero">
-        <span class="vv-eyebrow" data-reveal>Teletherapy intake · 2 minutes</span>
-        <h1 data-split>Let’s find the right <span class="vv-gradient-text">care for you.</span></h1>
-        <p data-reveal>Confidential questions that help our clinical team match you with the right specialist.</p>
-    </div>
-
-    <div class="form-app" data-reveal>
-        <div class="form-header">
-            <div class="urgency-badge" id="globalUrgencyBadge">
-                <i class='bx bx-time-five'></i> <span id="globalTimerLabel">Limited discount</span>
-            </div>
-        </div>
-
-        <div class="progress-wrapper">
-            <div class="step-progress-bar" id="stepProgressFill"></div>
-            <div class="step-counter" id="stepCounter">Step 1 / 7</div>
-        </div>
-
-        <div id="stepsContainer" class="steps-container"></div>
-
-        <div class="nav-buttons" id="navButtons">
-            <button class="btn-prev" id="prevBtn" style="display: none;"><i class='bx bx-chevron-left'></i> Back</button>
-            <button class="btn-next" id="nextBtn">Continue <i class='bx bx-chevron-right'></i></button>
-        </div>
-    </div>
-
-    <script src="assets/js/navmodal.js"></script>
-    <script src="assets/js/verve.js"></script>
-    <script src="assets/js/updater.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/5.5.0/firebase.js"></script>
-    <script src="assets/js/configuration.js"></script>
-    <script src="assets/js/auth.js"></script>
-    <script src="assets/js/main.js"></script>
-    <script src="assets/js/form.js"></script>
-</body>
+<body><p><a href="./#/intake">Continue to RehabVerve</a></p></body>
 </html>

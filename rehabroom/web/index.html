@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>RehabRoom · private video sessions for therapy</title>
+    <meta name="description" content="RehabRoom is a calm, private video room made for therapy: waiting room, take-a-moment breathing, check-ins, PHQ-9 and GAD-7, notes and whiteboard. By RehabVerve.">
+    <meta name="theme-color" content="#e4e9f1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="application-name" content="RehabRoom">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="RehabRoom">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="64x64" href="assets/icons/favicon-64.png">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <!-- apply the saved theme before the first paint (no flash) -->
+    <script>(function () { try { var s = JSON.parse(localStorage.getItem('rr-settings') || '{}'); var r = document.documentElement; if (s.theme === 'light' || s.theme === 'dark') r.dataset.theme = s.theme; if (s.motion === 'reduce') r.dataset.motion = 'reduce'; var dark = s.theme === 'dark' || (s.theme !== 'light' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches); var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', dark ? '#1e222a' : '#e4e9f1'); } catch (e) {} })();</script>
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/icons.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/room.css">
+</head>
+<body>
+    <div id="app" class="app"></div>
+    <noscript><p style="padding:24px;font-family:sans-serif">RehabRoom needs JavaScript. Please turn it on in your browser settings.</p></noscript>
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

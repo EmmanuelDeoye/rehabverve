@@ -62,7 +62,7 @@
     const tokens = s => lower(s).split(/[,;/]+|\s{2,}/).map(t => t.trim()).filter(Boolean);
     const contains = (hay, needle) => lower(hay).includes(lower(needle));
 
-    // ---------- understanding the search box ----------
+// ---------- understanding the search box ----------
     // People type the way they talk: "OT for my child in Lagos", "speech therapist Abuja", "autism".
     // The words become: disciplines (a filter), places (ranked like the Location box) and other words (ranked).
     const STOP = new Set('a an the for my our his her their me i we you in at on near around close to of and or with who that can will please need needs want wants looking find search best good someone somebody professional professionals specialist specialists therapist therapists therapy therapies service services help care rehab rehabilitation centre center'.split(' '));
@@ -157,7 +157,7 @@
         if (f.verified && x.verified !== true) return null;
         if (f.country && !contains([x.country, x.location, (x.coverage || {}).countries].join(' '), f.country) && !((x.coverage || {}).nationwide && modes.tele)) return null;
         if (f.q) {
-            const hay = [x.name, x.job, x.category, x.bio, x.education, x.languages, x.city, x.state, (x.coverage || {}).areas].join(' ');
+const hay = [x.name, x.job, x.category, x.bio, x.education, x.languages, x.city, x.state, (x.coverage || {}).areas].join(' ');
             const m = matchQuery(x, readQuery(f.q), hay, D.listingCategory);
             if (!m) return null;
             score += 5 + m.score;
@@ -184,7 +184,7 @@
         if (x.featured === true) score += 5;
         if (Number(x.priceMin) || Number(x.priceMax)) score += 5;
         score += (Number(x.rating) || 0) * 3;
-        score += completeness(x);
+score += completeness(x);
         return { item: x, score, why };
     }
     // complete listings (place, ways of working, photo, a real bio) come first among equals
@@ -205,7 +205,7 @@
         const mobile = /mobile|home/i.test(x.centerType || '');
         if (f.mode === 'home' && !(modes.home || mobile)) return null;
         if (f.mode && f.mode !== 'home' && !modes[f.mode]) return null;
-        if (f.q) {
+if (f.q) {
             // centers have no single discipline: a discipline word only has to appear in what they offer
             const hay = [x.centerName, x.description, x.centerType, x.accreditations, x.services, x.city, x.state, (x.coverage || {}).areas].join(' ');
             const q = readQuery(f.q);
@@ -224,7 +224,7 @@
         if (x.verified === true) score += 15;
         if (x.featured === true) score += 5;
         score += (Number(x.rating) || 0) * 3;
-        score += completeness(x);
+score += completeness(x);
         return { item: x, score, why };
     }
 
@@ -252,7 +252,7 @@
         const list = sortResults(scored, f.sort);
         const noun = kind === 'pros' ? 'professional' : 'center';
         countEl.innerHTML = `<strong>${list.length}</strong> ${noun}${list.length === 1 ? '' : 's'}${f.loc ? ` for ${esc(f.loc)}` : ''}`;
-        // nobody listed in the discipline someone searched for: say so, and offer a recommendation instead of a dead end
+// nobody listed in the discipline someone searched for: say so, and offer a recommendation instead of a dead end
         const asked = kind === 'pros' && f.q ? Array.from(readQuery(f.q).cats).map(v => (D.CATEGORIES.find(c => c.value === v) || {}).label).filter(Boolean) : [];
         const recommend = ` <a href="#" data-recommend>Ask RehabVerve to recommend someone</a>.`;
         results.innerHTML = list.length
@@ -285,7 +285,7 @@
     if (!fb) { results.innerHTML = RV.empty('We could not load the directory. Check your connection and refresh.'); return; }
     fb.db.ref(kind === 'pros' ? 'professionals' : 'centers').once('value').then(snap => {
         all = RV.list(snap.val()).filter(RV.isLive);
-        PLACES = placeList(all);
+PLACES = placeList(all);
         render();
     }).catch(err => {
         console.error(err);

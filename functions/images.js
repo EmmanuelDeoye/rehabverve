@@ -45,7 +45,7 @@ const clean = (v, max) => String(v == null ? '' : v).replace(/[\u0000-\u0008\u00
 const SENSITIVE = /addict|substance|drug|alcohol|opioid|tramadol|codeine|overdose|relapse|withdrawal|suicid|self-harm|depress|anxiety|trauma|ptsd|bipolar|psychosis|mental/i;
 
 const STYLE = 'Realistic editorial photograph, natural light, candid moment, shallow depth of field, wide 3:2 composition, ' +
-    'set in Nigeria or elsewhere in Africa with Black African people (unless the article is clearly about somewhere else), ' +
+'set in Nigeria or elsewhere in Africa with Black African people (unless the article is clearly about somewhere else), ' +
     'warm and respectful tone. No text, letters, numbers, logos, watermarks or captions anywhere in the image. ' +
     'No identifiable real people or celebrities.';
 const SENSITIVE_STYLE = ' Do not show drugs, pills, alcohol bottles, syringes, weapons, injuries or anyone in distress; ' +
@@ -98,7 +98,7 @@ async function generateImage(prompt) {
     if (!key) return null;
     const primary = OPENAI_IMAGE_MODEL.value();
     const models = primary === FALLBACK_MODEL ? [primary] : [primary, FALLBACK_MODEL];
-    // each model: the wide cover first, then a square one if that size is refused
+// each model: the wide cover first, then a square one if that size is refused
     const tries = models.flatMap(model => [{ model, size: '1536x1024' }, { model, size: '1024x1024' }]);
     for (const { model, size } of tries) {
         try {
@@ -130,7 +130,7 @@ const AI_CREDIT = { title: 'AI-generated illustration', creator: 'RehabVerve AI'
 async function makeCover(post) {
     const buffer = await generateImage(buildPrompt(post));
     if (!buffer) return null;
-    lastImageError = '';
+lastImageError = '';
     try {
         return { url: await saveImage(buffer), credit: AI_CREDIT };
     } catch (err) {
@@ -154,7 +154,7 @@ async function checkImageSetup() {
     } catch (err) {
         out.imageOk = 'unreachable';
     }
-    // a model can be listed and still refuse to draw: report the last real failure, if any
+// a model can be listed and still refuse to draw: report the last real failure, if any
     if (out.imageOk === 'ok' && lastImageError) out.imageOk = `last picture failed (${lastImageError}). Set OPENAI_IMAGE_MODEL in functions/.env to a current model`;
     return out;
 }

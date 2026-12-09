@@ -1,0 +1,43 @@
+{
+  "name": "rehabroom-desktop",
+  "productName": "RehabRoom",
+  "version": "1.0.0",
+  "description": "RehabRoom: private video sessions for therapy (desktop app for Windows)",
+  "author": "RehabVerve",
+  "homepage": "https://www.rehabverve.com.ng/",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis portable --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "ng.com.rehabverve.rehabroom",
+    "productName": "RehabRoom",
+    "copyright": "RehabVerve",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["main.js", "package.json"],
+    "extraResources": [
+      { "from": "../web", "to": "web", "filter": ["**/*", "!sw.js", "!assets/icons/icon-1024.png", "!assets/icons/android-source.png"] }
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [{ "target": "nsis", "arch": ["x64"] }, { "target": "portable", "arch": ["x64"] }],
+      "artifactName": "RehabRoom-${version}-${target}.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": false,
+      "deleteAppDataOnUninstall": false,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "shortcutName": "RehabRoom"
+    }
+  }
+}

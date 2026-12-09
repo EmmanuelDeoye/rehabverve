@@ -2,64 +2,18 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Create Account — RehabVerve</title>
-    <!-- SEO / social -->
-    <meta name="robots" content="noindex, nofollow">
-    <link rel="manifest" href="/manifest.json">
-    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-
-    <meta name="theme-color" content="#e4e9f1">
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-    <link rel="stylesheet" href="assets/css/styles.css">
-    <link rel="stylesheet" href="assets/css/create.css">
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
-    <link rel="stylesheet" href="assets/css/neo.css">
-</head>
-<body class="page-account">
-    <main class="registration-container">
-        <div class="registration-header">
-            <span class="vv-eyebrow" data-reveal>Join RehabVerve</span>
-            <h1 data-split>How will you use <span class="vv-gradient-text">the network?</span></h1>
-            <p data-reveal>Pick the account that fits you — you can always add a professional profile later.</p>
-        </div>
-
-        <div class="role-selection">
-            <a href="#">
-                <div class="role-card" data-role="practitioner">
-                    <div class="role-icon"><i class='bx bx-heart'></i></div>
-                    <h3>I’m looking for care</h3>
-                    <p>Create a free personal account to message specialists, rate your care and book teletherapy.</p>
-                    <span class="role-go">Create free account <i class='bx bx-right-arrow-alt'></i></span>
-                </div>
-            </a>
-            <a href="registration.html">
-                <div class="role-card" data-role="center">
-                    <div class="role-icon"><i class='bx bx-plus-medical'></i></div>
-                    <h3>I’m a practitioner, center or supplier</h3>
-                    <p>Register a professional profile as a healthcare practitioner, center, hospital, facility or supplier and reach more patients.</p>
-                    <span class="role-go">Register professionally <i class='bx bx-right-arrow-alt'></i></span>
-                </div>
-            </a>
-        </div>
-
-        <p class="auth-switch" style="margin-top:28px">Already a member? <a href="#" id="account-signin">Sign in</a></p>
-    </main>
-
-    <script src="assets/js/navmodal.js"></script>
-    <script src="assets/js/verve.js"></script>
-    <script src="assets/js/updater.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/5.5.0/firebase.js"></script>
-    <script src="assets/js/configuration.js"></script>
-    <script src="assets/js/auth.js"></script>
-    <script src="assets/js/account.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Sign in — RehabVerve</title>
+    <meta name="description" content="Sign in or create a free RehabVerve account to book care, enrol in classes and follow your requests.">
+    <meta name="robots" content="noindex">
     <script>
-        document.getElementById('account-signin').addEventListener('click', function (e) {
-            e.preventDefault();
-            document.querySelectorAll('.auth-tab').forEach(function (t) { t.classList.toggle('active', t.dataset.form === 'login'); });
-            document.querySelectorAll('.auth-form').forEach(function (f) { f.classList.toggle('active', f.id === 'login-form'); });
-            if (typeof showModal === 'function') showModal('auth-modal');
-        });
+        // This page moved into the RehabVerve app: keep the query and section, then go there
+        (function () {
+            var sub = (location.hash.match(/^#([\w-]+)$/) || [])[1];
+            location.replace('./#/signin' + (sub ? '/' + sub : '') + location.search);
+        })();
     </script>
-</body>
+    <meta http-equiv="refresh" content="1;url=./#/signin">
+</head>
+<body><p><a href="./#/signin">Continue to RehabVerve</a></p></body>
 </html>

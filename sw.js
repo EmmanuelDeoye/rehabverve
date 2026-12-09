@@ -1,95 +1,104 @@
 // RehabVerve service worker.
-// Goal: never serve a stale site. Same-origin files are always revalidated with the server
-// (cheap 304s), and the offline cache is only a fallback. When this file changes, the page shows
-// a "New version available" button (see assets/js/updater.js) and the update applies when tapped.
-const CACHE_NAME = "rehabverve-v5-neo";
+// Goal: never serve a stale app. Same-origin files are always revalidated with the server
+// (cheap 304s); the offline cache is only a fallback. Firebase data is never cached here.
+// When this file changes, the app shows a "New version available" button (assets/js/updater.js)
+// and the update applies when the visitor taps it.
+const CACHE_NAME = 'rehabverve-v14-neo';
 const STATIC_ASSETS = [
-  "/",
-  "/index.html",
-  "/offline.html",
-  "/assets/css/styles.css",
-  "/assets/css/styleload.css",
-  "/assets/css/neo.css",
-  "/assets/js/navmodal.js",
-  "/assets/js/verve.js",
-  "/assets/js/updater.js",
-  "/assets/js/safe.js",
-  "/assets/js/ai-image.js",
-  "/assets/js/main.js",
-  "/assets/js/auth.js",
-  "/assets/js/mainload.js",
-  "/assets/img/logo.png",
-  "/assets/img/profile.png"
+    './',
+    'index.html',
+    'offline.html',
+    'manifest.json',
+    'assets/css/app.css',
+    'assets/css/admin.css',
+    'assets/css/ui-core.css',
+    'assets/css/ui-home.css',
+    'assets/css/ui-directory.css',
+    'assets/css/ui-tele.css',
+    'assets/css/ui-article.css',
+    'assets/css/ui-blogs.css',
+    'assets/css/ui-profile.css',
+    'assets/css/neo-ui.css',
+    'assets/css/neo.css',
+    'assets/js/theme.js',
+    'assets/js/data.js',
+    'assets/js/slug.js',
+    'assets/js/seo-links.js',
+    'assets/js/app.js',
+    'assets/js/router.js',
+    'assets/js/motion.js',
+    'assets/js/care-guide.js',
+    'assets/js/ai-direct.js',
+    'assets/js/chat-local.js',
+    'assets/js/chat.js',
+    'assets/js/updater.js',
+    'assets/js/firebase-init.js',
+    'assets/js/cards.js',
+    'assets/js/home.js',
+    'pages/home.html',
+    'assets/img/logo-96.png',
+    'assets/img/profile.png',
+    'assets/img/icon-192.png'
 ];
 
-/* INSTALL — pre-cache the shell for offline use. Do NOT skipWaiting automatically:
-   the page asks the visitor first (message below) so a running page is never swapped mid-use. */
-self.addEventListener("install", event => {
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache => Promise.all(STATIC_ASSETS.map(url =>
-        fetch(url, { cache: "reload" }).then(res => res.ok && cache.put(url, res)).catch(() => {}))))
-      .catch(() => {})
-  );
-});
-
-self.addEventListener("message", event => {
-  if (event.data && event.data.type === "SKIP_WAITING") self.skipWaiting();
-});
-
-/* ACTIVATE — drop every older cache so no visitor keeps a stale design */
-self.addEventListener("activate", event => {
-  event.waitUntil(
-    caches.keys()
-      .then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))))
-      .then(() => self.clients.claim())
-  );
-});
-
-/* FETCH
-   - Firebase / non-GET: bypass
-   - Update probes from updater.js (cache: force-cache / reload): bypass, they need the real HTTP cache
-   - Same-origin: network first, ALWAYS revalidated (cache: "no-cache"); cache only when offline
-   - Cross-origin fonts / icon CSS: cache first */
-self.addEventListener("fetch", event => {
-  const request = event.request;
-  if (request.method !== "GET" || request.url.includes("firebase") || request.url.includes("googleapis.com/v0")) return;
-  if (request.cache === "force-cache" || request.cache === "reload" || request.cache === "only-if-cached") return;
-
-  const url = new URL(request.url);
-  const sameOrigin = url.origin === self.location.origin;
-
-  if (sameOrigin) {
-    event.respondWith(
-      fetch(request, { cache: "no-cache" })
-        .then(response => {
-          if (response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
-          }
-          return response;
-        })
-        .catch(() =>
-          caches.match(request).then(res => {
-            if (res) return res;
-            const isPage = (request.headers.get("accept") || "").includes("text/html");
-            return isPage ? caches.match("/offline.html") : Response.error();
-          })
-        )
+// Pre-cache the shell for offline use. No automatic skipWaiting: the page asks the visitor first
+// (message below), so a screen that is open is never swapped from under them.
+self.addEventListener('install', event => {
+    event.waitUntil(
+        caches.open(CACHE_NAME)
+            .then(cache => Promise.all(STATIC_ASSETS.map(url =>
+                fetch(url, { cache: 'reload' }).then(res => res.ok && cache.put(url, res)).catch(() => {}))))
+            .catch(() => {})
     );
-    return;
-  }
+});
 
-  if (/fonts\.(googleapis|gstatic)\.com|unpkg\.com\/boxicons/.test(request.url)) {
-    event.respondWith(
-      caches.match(request).then(cached =>
-        cached ||
-        fetch(request).then(response => {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
-          return response;
-        })
-      )
+self.addEventListener('message', event => {
+    if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
+});
+
+// Drop older caches so nobody keeps a previous design
+self.addEventListener('activate', event => {
+    event.waitUntil(
+        caches.keys()
+            .then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k))))
+            .then(() => self.clients.claim())
     );
-  }
+});
+
+self.addEventListener('fetch', event => {
+    const request = event.request;
+    if (request.method !== 'GET') return;
+    // Update probes from updater.js need the real HTTP cache, not this worker
+    if (request.cache === 'force-cache' || request.cache === 'reload' || request.cache === 'only-if-cached') return;
+    const url = new URL(request.url);
+
+    if (url.origin === self.location.origin) {
+        event.respondWith(
+            fetch(request, { cache: 'no-cache' })
+                .then(response => {
+                    if (response.ok) {
+                        const copy = response.clone();
+                        caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+                    }
+                    return response;
+                })
+                .catch(() => caches.match(request).then(hit => {
+                    if (hit) return hit;
+                    const isPage = (request.headers.get('accept') || '').includes('text/html');
+                    return isPage ? caches.match('offline.html') : Response.error();
+                }))
+        );
+        return;
+    }
+
+    // Icon font and the pinned Firebase SDK files never change for a given URL
+    if (/unpkg\.com\/boxicons@|gstatic\.com\/firebasejs\//.test(request.url)) {
+        event.respondWith(caches.match(request).then(hit => hit || fetch(request).then(response => {
+            if (response.ok) {
+                const copy = response.clone();
+                caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+            }
+            return response;
+        })));
+    }
 });

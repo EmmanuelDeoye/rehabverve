@@ -2,65 +2,22 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Health News — RehabVerve</title>
-    <!-- SEO / social -->
-    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Rehab updates — RehabVerve</title>
+    <meta name="description" content="The latest news, research and practical guides from the world of rehabilitation.">
+    <meta property="og:title" content="Rehab updates — RehabVerve">
+    <meta property="og:description" content="News, research and guides from the world of rehabilitation.">
+    <meta property="og:image" content="https://www.rehabverve.com.ng/assets/img/icon-512.png">
     <link rel="canonical" href="https://www.rehabverve.com.ng/blogs.html">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="RehabVerve">
-    <meta property="og:title" content="Health News — RehabVerve">
-    <meta property="og:description" content="Rehabilitation, therapy and healthcare stories from the RehabVerve network.">
-    <meta property="og:image" content="https://www.rehabverve.com.ng/assets/img/og-card.png">
-    <meta property="og:locale" content="en_NG">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Health News — RehabVerve">
-    <meta name="twitter:description" content="Rehabilitation, therapy and healthcare stories from the RehabVerve network.">
-    <meta name="twitter:image" content="https://www.rehabverve.com.ng/assets/img/og-card.png">
-    <meta property="og:url" content="https://www.rehabverve.com.ng/blogs.html">
-    <link rel="manifest" href="/manifest.json">
-    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-
-    <meta name="description" content="Rehabilitation, therapy and healthcare stories from the RehabVerve network.">
-    <meta name="theme-color" content="#e4e9f1">
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-    <link rel="stylesheet" href="assets/css/styles.css">
-    <link rel="stylesheet" href="assets/css/directory.css">
-    <link rel="stylesheet" href="assets/css/blogs.css">
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
-    <link rel="stylesheet" href="assets/css/neo.css">
+    <meta name="robots" content="noindex">
+    <script>
+        // This page moved into the RehabVerve app: keep the query and section, then go there
+        (function () {
+            var sub = (location.hash.match(/^#([\w-]+)$/) || [])[1];
+            location.replace('./#/updates' + (sub ? '/' + sub : '') + location.search);
+        })();
+    </script>
+    <meta http-equiv="refresh" content="1;url=./#/updates">
 </head>
-<body class="page-directory">
-    <main class="l-main">
-        <section class="dir-hero">
-            <div class="vv-container">
-                <span class="vv-eyebrow" data-reveal>Health news</span>
-                <h1 class="vv-title" data-split>Stories shaping <span class="vv-gradient-text">modern care.</span></h1>
-                <p class="vv-lead" data-reveal>Research, guidance and real‑world insight on rehabilitation and therapy.</p>
-                <div class="dir-search" role="search" data-reveal>
-                    <i class='bx bx-search'></i>
-                    <input type="search" id="blog-search-input" placeholder="Search stories" aria-label="Search stories" autocomplete="off">
-                </div>
-                <div class="dir-chips" id="category-chips" role="toolbar" aria-label="Filter by category"></div>
-            </div>
-        </section>
-
-        <section class="vv-container blog-section" id="blog-section">
-            <article class="blog-featured vv-card vv-tilt" id="blog-featured" tabindex="0" role="link" hidden data-flat></article>
-            <div class="dir-toolbar"><p class="dir-count" id="blogs-count" aria-live="polite">Loading stories…</p></div>
-            <div class="dir-grid dir-grid--wide blogs-container" id="blogs-container">
-                <div class="card-skel vv-skel"></div><div class="card-skel vv-skel"></div><div class="card-skel vv-skel"></div>
-            </div>
-        </section>
-    </main>
-
-    <script src="assets/js/navmodal.js"></script>
-    <script src="assets/js/verve.js"></script>
-    <script src="assets/js/updater.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/5.5.0/firebase.js"></script>
-    <script src="assets/js/configuration.js"></script>
-    <script src="assets/js/auth.js"></script>
-    <script src="assets/js/main.js"></script>
-    <script src="assets/js/blogs.js"></script>
-</body>
+<body><p><a href="./#/updates">Continue to RehabVerve</a></p></body>
 </html>

@@ -182,7 +182,7 @@
 
         const canReview = s.user && !owner && kind !== 'supplier';
         const mine = s.user && reviews.find(r => r.id === s.user.uid);
-        // The owner sees what families still miss on their listing (complete listings rank higher in search)
+// The owner sees what families still miss on their listing (complete listings rank higher in search)
         const gaps = owner && kind !== 'supplier' && RV.listingGaps ? RV.listingGaps(kind, L) : [];
         const total = 6, done = total - gaps.length;
         const gapsCard = gaps.length ? `
@@ -197,7 +197,7 @@
         body.innerHTML = `
             <div class="profile-layout">
                 <div class="stack">
-                    ${gapsCard}
+${gapsCard}
                     ${feesCard}
                     <div class="detail-card"><h3>About</h3><div class="prose" style="font-size:1rem">${RV.formatText(about) || '<p class="muted">No description yet.</p>'}</div></div>
                     ${detailRows ? `<div class="detail-card"><h3>Details</h3><dl class="dl">${detailRows}</dl></div>` : ''}
@@ -237,7 +237,7 @@
         head.querySelector('[data-share]').addEventListener('click', () => share(name, shareUrl(kind, L, key)));
         if (owner) {
             head.querySelector('[data-edit]').addEventListener('click', () => openEditor({ kind, L, key, s }));
-            const finish = body.querySelector('[data-edit-gaps]');
+const finish = body.querySelector('[data-edit-gaps]');
             if (finish) finish.addEventListener('click', () => openEditor({ kind, L, key, s }));
             loadRequests(s.user.uid);
         }

@@ -267,7 +267,7 @@
             'auth/too-many-requests': 'Too many attempts. Please wait a moment and try again.',
             'auth/network-request-failed': 'You seem to be offline. Check your connection and try again.',
             'auth/requires-recent-login': 'For your security, please sign in again and retry.',
-            'auth/popup-closed-by-user': 'Google sign-in was closed before it finished.',
+'auth/popup-closed-by-user': 'Google sign-in was closed before it finished.',
             'auth/cancelled-popup-request': 'Google sign-in was closed before it finished.',
             'auth/account-exists-with-different-credential': 'This email already has a RehabVerve account. Sign in with your email and password.',
             'auth/unauthorized-domain': 'Google sign-in is not available on this address. Please use www.rehabverve.com.ng.',
@@ -498,7 +498,7 @@
                     <a href="#/assessment" class="vv-btn vv-btn--ghost vv-btn--sm vv-hide-mobile" data-nav="assessment" aria-label="AI Assessment" title="AI Assessment"><i class='bx bx-bot'></i> AI Assessment</a>
                     <button type="button" class="vv-btn vv-btn--ghost vv-btn--sm vv-back" id="rv-back" aria-label="Go back" title="Back" hidden><i class='bx bx-chevron-left'></i></button>
                     <button type="button" class="vv-btn vv-btn--ghost vv-btn--sm vv-theme" data-theme-toggle aria-label="Switch to dark mode" title="Dark mode"><i class='bx bx-moon'></i></button>
-                    <div class="user-menu rv-bell" id="rv-bell">
+<div class="user-menu rv-bell" id="rv-bell">
                         <button type="button" class="vv-btn vv-btn--ghost vv-btn--sm rv-bell-btn" id="rv-bell-btn" aria-label="Notifications" title="Notifications" aria-haspopup="true" aria-expanded="false"><i class='bx bx-bell'></i><span class="rv-bell-count" id="rv-bell-count" hidden></span></button>
                         <div class="user-menu-panel rv-bell-panel" id="rv-bell-panel" hidden></div>
                     </div>
@@ -612,7 +612,7 @@
                     <button type="button" role="tab" aria-selected="true" data-tab="signin">Sign in</button>
                     <button type="button" role="tab" aria-selected="false" data-tab="signup">Create account</button>
                 </div>
-                <button type="button" class="btn btn-block rv-google mt-2" id="rv-auth-google">
+<button type="button" class="btn btn-block rv-google mt-2" id="rv-auth-google">
                     <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
                     <span>Continue with Google</span>
                 </button>
@@ -667,7 +667,7 @@
             }
         });
         $$('[data-tab]', dlg).forEach(b => b.addEventListener('click', () => setAuthMode(b.dataset.tab)));
-        // Google: a popup where it can open; a full-page redirect where popups are blocked (some phone browsers).
+// Google: a popup where it can open; a full-page redirect where popups are blocked (some phone browsers).
         // A new Google account gets its RehabVerve profile from loadAccount (userdata/{uid}), like any first sign-in.
         $('#rv-auth-google', dlg).addEventListener('click', async e => {
             const btn = e.currentTarget;
@@ -784,7 +784,7 @@
         }
         updateInstallButtons();
         if (RV.theme) RV.theme.sync();
-        if (RV.bell) RV.bell.start();
+if (RV.bell) RV.bell.start();
     }
     RV.renderAccount = renderAccount;
 
@@ -1106,7 +1106,7 @@
     document.body.insertAdjacentHTML('beforeend', tabbarHTML() + authDialogHTML());
     wireShell();
     wireAuthDialog();
-    bell.wire();
+bell.wire();
     renderAccount();
 
     RV._fbReady = () => {

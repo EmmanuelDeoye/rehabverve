@@ -1,0 +1,47 @@
+<div class="view">
+    <section class="dir-hero">
+        <div class="vv-container">
+            <span class="vv-eyebrow">The network</span>
+            <h1 class="vv-title">Find the right <span class="vv-gradient-text">specialist.</span></h1>
+            <p class="vv-lead">Licensed, verified professionals across rehabilitation, mental health, behaviour and substance-use care — message them directly or view their full profile.</p>
+        </div>
+    </section>
+    <section class="vv-container dir-body">
+        <form class="filter-bar" id="filters" role="search">
+            <div class="filter-main">
+                <label class="pill-field"><i class='bx bx-user-pin'></i><span class="sr-only">Professional</span><select name="category"><option value="">Anyone</option></select></label>
+                <label class="pill-field"><i class='bx bx-map'></i><span class="sr-only">Location</span><input name="loc" placeholder="Location" autocomplete="address-level2"></label>
+            </div>
+            <div class="mode-pills" role="group" aria-label="How">
+                <label><input type="radio" name="mode" value="" checked><span><i class='bx bx-grid-alt'></i>All</span></label>
+                <label><input type="radio" name="mode" value="home"><span><i class='bx bx-car'></i>Home</span></label>
+                <label><input type="radio" name="mode" value="clinic"><span><i class='bx bx-clinic'></i>Clinic</span></label>
+                <label><input type="radio" name="mode" value="tele"><span><i class='bx bx-video'></i>Online</span></label>
+            </div>
+            <details class="more-filters" id="more-filters">
+                <summary><i class='bx bx-slider-alt'></i> Filters <span class="badge badge-primary" id="filter-count" hidden></span></summary>
+                <div class="filters">
+                    <label class="field"><span>Max fee per session</span>
+                        <span class="row" style="gap:6px;flex-wrap:nowrap"><select name="cur" style="width:96px"></select><input name="max" type="number" min="0" step="1000" placeholder="Any"></span>
+                    </label>
+                    <label class="field"><span>Keyword</span><input name="q" placeholder="Name or condition"></label>
+                    <label class="field"><span>Country</span><select name="country"><option value="">All countries</option></select></label>
+                    <label class="field"><span>Sort</span>
+                        <select name="sort"><option value="match">Best match</option><option value="price">Lowest fee</option><option value="rating">Highest rated</option><option value="experience">Most experienced</option></select>
+                    </label>
+                    <label class="check" style="align-self:center"><input type="checkbox" name="verified"> Verified only</label>
+                </div>
+            </details>
+        </form>
+        <div class="result-bar"><span id="count" aria-live="polite">Loading…</span><button type="button" class="link-btn" id="reset"><i class='bx bx-reset'></i> Clear</button></div>
+        <div class="dir-grid professional-grid" id="results"></div>
+        <div class="ad-slot" data-ad-slot="directory"></div>
+        <div class="dir-cta">
+            <div>
+                <h3>Not sure who you need?</h3>
+                <p>Tell us what’s going on — we’ll recommend the right professional for you.</p>
+            </div>
+            <a class="vv-btn vv-btn--whatsapp" id="ask-wa" href="#" target="_blank" rel="noopener"><i class='bx bxl-whatsapp'></i> Get a recommendation</a>
+        </div>
+    </section>
+</div>
