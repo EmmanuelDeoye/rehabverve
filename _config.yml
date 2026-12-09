@@ -1,32 +1,31 @@
-# Jekyll Configuration for Clean URLs
-permalink: pretty  # This removes .html from generated URLs
-timezone: UTC
-title: REHABVERVE
-description: Connect with Healthcare Professionals
-baseurl: "" 
-url: "https://rehabverve.com.ng" # or your custom domain
+# GitHub Pages serves this repository as a static site.
+# The pages are plain HTML (no Jekyll layouts); these settings only keep
+# development files out of the published site.
+title: RehabVerve
+description: Rehabilitation care across Africa
+url: "https://www.rehabverve.com.ng"
 
-# Enable these plugins (GitHub Pages supports these by default)
-plugins:
-  - jekyll-paginate
-  - jekyll-sitemap
-  - jekyll-seo-tag
+# .well-known/assetlinks.json lets the Google Play app (ng.com.rehabverve.app) open this site full screen.
+# Jekyll skips dot-folders unless they are listed here. (Do not add .nojekyll: it would publish the excluded folders.)
+include:
+  - .well-known
 
-# Defaults for pages
-defaults:
-  - scope:
-      path: ""
-      type: "pages"
-    values:
-      layout: "default"
-      permalink: /:title/
-
-# Exclude these from processing
 exclude:
-  - Gemfile
-  - Gemfile.lock
   - README.md
-  - node_modules
+  - docs
   - functions
-  - SETUP.md
+  - tests
+  - tools
+  - rehabroom/desktop
+  - rehabroom/android
+  - rehabroom/docs
+  - rehabroom/tools
+  - rehabroom/tests
+  - scripts
+  - node_modules
+  - package.json
+  - package-lock.json
   - firebase.json
+  - database.rules.json
+  - storage.rules
+  - "*.log"
