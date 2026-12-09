@@ -10,7 +10,7 @@
     /* ---------- Find your care: what do you need → how would you like care ---------- */
     // "online" for the first three opens the teletherapy booking (mental health is what we offer online);
     // for the rest it opens the directory filtered to professionals who work online.
-// Occupational therapy first: most of the network, and what most families need (daily life, children).
+    // Occupational therapy first: most of the network, and what most families need (daily life, children).
     const NEEDS = {
         daily:     { cat: 'occupational-therapy', one: 'occupational therapist',     many: 'occupational therapists' },
         child:     { cat: 'occupational-therapy', one: 'occupational therapist',     many: 'occupational therapists',       q: 'child' },
@@ -19,7 +19,6 @@
         substance: { cat: 'psychology',           one: 'counsellor',                 many: 'counsellors',                   tele: 'substance', centerType: 'Rehabilitation Center' },
         behaviour: { cat: 'behaviour-therapy',    one: 'behaviour therapist',        many: 'behaviour therapists',          tele: 'behaviour' },
         movement:  { cat: 'physiotherapy',        one: 'physiotherapist',            many: 'physiotherapists' }
-
     };
     const finder = $('#finder');
     let proCounts = null;
@@ -35,7 +34,7 @@
             go.firstChild.textContent = 'Browse centers ';
         } else {
             const n = proCounts ? (proCounts[need.cat] || 0) : null;
-hint.textContent = n ? `${n} ${n === 1 ? need.one : need.many} on RehabVerve.`
+            hint.textContent = n ? `${n} ${n === 1 ? need.one : need.many} on RehabVerve.`
                 : n === 0 ? `No ${need.many} listed yet — we’ll recommend one for you.` : `Find a verified ${need.one}.`;
             go.firstChild.textContent = 'Show me specialists ';
         }
@@ -46,7 +45,7 @@ hint.textContent = n ? `${n} ${n === 1 ? need.one : need.many} on RehabVerve.`
         const key = pick('need'), need = NEEDS[key], how = pick('how');
         if (how === 'center') RV.go('#/centers' + (need.centerType ? `?type=${encodeURIComponent(need.centerType)}` : ''));
         else if (how === 'online') RV.go(need.tele ? `#/teletherapy/book?service=${need.tele}` : `#/professionals?category=${need.cat}&mode=tele`);
-else RV.go(`#/professionals?category=${need.cat}${need.q ? `&q=${encodeURIComponent(need.q)}` : ''}`);
+        else RV.go(`#/professionals?category=${need.cat}${need.q ? `&q=${encodeURIComponent(need.q)}` : ''}`);
     });
     finderHint();
 

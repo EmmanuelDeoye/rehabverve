@@ -16,7 +16,7 @@
     const DEEPSEEK = 'https://api.deepseek.com';
     const MODEL = 'deepseek-chat';
     const OPENAI = 'https://api.openai.com/v1';
-// OpenAI retired gpt-image-1 (still listed, but refuses to draw) and removed dall-e-3; gpt-image-2 works (checked 2026-12-09)
+    // OpenAI retired gpt-image-1 (still listed, but refuses to draw) and removed dall-e-3; gpt-image-2 works (checked 2026-12-09)
     const IMAGE_MODELS = ['gpt-image-2', 'gpt-image-1-mini'];
     const KEY_TTL = 10 * 60 * 1000;
 
@@ -232,7 +232,7 @@ Allowed tags only: h3, p, ul, li, strong, em, a, br. Return the HTML only — no
 
     /* ---------- cover images (OpenAI) ---------- */
     const SENSITIVE = /addict|substance|drug|alcohol|opioid|tramadol|codeine|overdose|relapse|withdrawal|suicid|self-harm|depress|anxiety|trauma|ptsd|bipolar|psychosis|mental/i;
-const STYLE = 'Realistic editorial photograph, natural light, candid moment, shallow depth of field, wide 3:2 composition, set in Nigeria or elsewhere in Africa with Black African people (unless the article is clearly about somewhere else), warm and respectful tone. No text, letters, numbers, logos, watermarks or captions anywhere in the image. No identifiable real people or celebrities.';
+    const STYLE = 'Realistic editorial photograph, natural light, candid moment, shallow depth of field, wide 3:2 composition, set in Nigeria or elsewhere in Africa with Black African people (unless the article is clearly about somewhere else), warm and respectful tone. No text, letters, numbers, logos, watermarks or captions anywhere in the image. No identifiable real people or celebrities.';
     const SENSITIVE_STYLE = ' Do not show drugs, pills, alcohol bottles, syringes, weapons, injuries or anyone in distress; show calm, supportive scenes such as a counselling conversation, a walk outdoors, or a family talking together.';
     function imagePrompt({ scene, title, category, description }) {
         const base = clean(scene, 500) || `A documentary photograph that illustrates the article "${clean(title, 120)}" in the context of ${clean(category, 40) || 'rehabilitation'} in Africa.`;
@@ -247,7 +247,7 @@ const STYLE = 'Realistic editorial photograph, natural light, candid moment, sha
     async function generateImage(prompt) {
         const k = await key('openai');
         if (!k) return null;
-// each model: the wide cover first, then a square one if that size is refused
+        // each model: the wide cover first, then a square one if that size is refused
         const tries = IMAGE_MODELS.flatMap(model => [{ model, size: '1536x1024' }, { model, size: '1024x1024' }]);
         for (const { model, size } of tries) {
             const body = { model, prompt, n: 1, size, quality: 'medium' };

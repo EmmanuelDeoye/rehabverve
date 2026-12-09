@@ -149,7 +149,7 @@
         const lo = Number(form.elements.priceMin && form.elements.priceMin.value) || 0;
         const hi = Number(form.elements.priceMax && form.elements.priceMax.value) || 0;
         if (lo && hi && hi < lo) return { error: 'The highest fee must be more than the lowest fee.' };
-// Families search by place and by how they can be seen: both are needed to save (admins may save anything)
+        // Families search by place and by how they can be seen: both are needed to save (admins may save anything)
         if (!admin) {
             const val = n => (form.elements[n] ? String(form.elements[n].value || '').trim() : String(get(original, n) || '').trim());
             if (!val('state') && !val('city')) return { error: 'Add the state or city you work in — families search by place.' };
