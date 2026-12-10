@@ -1,8 +1,8 @@
 {
  "pages": {
   "/professionals/": {
-   "hash": "a36e14b5d58c",
-   "lastmod": "2026-12-09"
+   "hash": "093c71a6c0fb",
+   "lastmod": "2026-12-10"
   },
   "/conditions/": {
    "hash": "ef675c4b9b10",
@@ -21,8 +21,8 @@
    "lastmod": "2026-12-02"
   },
   "/updates/": {
-   "hash": "9b8bdf65a382",
-   "lastmod": "2026-12-09"
+   "hash": "c317bdfc97f3",
+   "lastmod": "2026-12-10"
   },
   "/privacy/": {
    "hash": "d7d88a864207",
@@ -33,8 +33,8 @@
    "lastmod": "2026-12-02"
   },
   "/occupational-therapists/": {
-   "hash": "1bcb14d24399",
-   "lastmod": "2026-12-09"
+   "hash": "5bb5a3e5a0a9",
+   "lastmod": "2026-12-10"
   },
   "/physiotherapists/": {
    "hash": "d1e9dbc3b096",
@@ -53,8 +53,8 @@
    "lastmod": "2026-12-02"
   },
   "/rehabilitation-nurses/": {
-   "hash": "6787495f8d5f",
-   "lastmod": "2026-12-04"
+   "hash": "acc946348bcd",
+   "lastmod": "2026-12-10"
   },
   "/rehabilitation-doctors/": {
    "hash": "a3d0850e22b8",
@@ -201,8 +201,8 @@
    "lastmod": "2026-12-02"
   },
   "/rehabilitation-centers/": {
-   "hash": "2d0784068927",
-   "lastmod": "2026-12-04"
+   "hash": "331e18a12c1a",
+   "lastmod": "2026-12-10"
   },
   "/ai-health-check/": {
    "hash": "ebc8b2e35635",
@@ -224,9 +224,21 @@
    "hash": "2884f791a319",
    "lastmod": "2026-12-04"
   },
+  "/professionals/ayodeji-ifedayo-psychiatric-nurse-kpg1h2/": {
+   "hash": "567b84c6cea9",
+   "lastmod": "2026-12-10"
+  },
   "/professionals/mercy-moyinoluwa-adeniyi-occupational-therapist-iz0ol2/": {
    "hash": "43a5bbdf7139",
    "lastmod": "2026-12-04"
+  },
+  "/professionals/adebiyi-seliat-occupational-therapist-pvzq33/": {
+   "hash": "c6fca4636ad7",
+   "lastmod": "2026-12-10"
+  },
+  "/professionals/akudo-loveth-occupational-therapist-zesad2/": {
+   "hash": "3409809c8955",
+   "lastmod": "2026-12-10"
   },
   "/professionals/leah-odunayo-ajayi-occupational-therapist-1crnm1/": {
    "hash": "a9acbcd72430",
@@ -240,9 +252,17 @@
    "hash": "32552b52b90e",
    "lastmod": "2026-12-09"
   },
+  "/professionals/fashina-balikis-odunayo-occupational-therapist-dnxp82/": {
+   "hash": "88850c54e26c",
+   "lastmod": "2026-12-10"
+  },
   "/professionals/adeoye-tolulope-emmanuel-occupational-therapist-ennn82/": {
    "hash": "1aefc31a50ab",
    "lastmod": "2026-12-09"
+  },
+  "/professionals/odusami-deborah-imole-occupational-therapist-ngv5g1/": {
+   "hash": "2999d75a9bb9",
+   "lastmod": "2026-12-10"
   },
   "/professionals/ogunseitan-david-occupational-therapist-lagos-utpdm1/": {
    "hash": "0320ce57ba6e",
@@ -292,9 +312,17 @@
    "hash": "d281390c3482",
    "lastmod": "2026-12-04"
   },
+  "/rehabilitation-centers/merry-hearts-mobile-rehab-service-kosofe-kiyoh1/": {
+   "hash": "43e421e1263c",
+   "lastmod": "2026-12-10"
+  },
   "/rehabilitation-centers/esthesia-helpcare-rehabilitation-center-xsssm2/": {
    "hash": "bccdd7504aba",
    "lastmod": "2026-12-04"
+  },
+  "/updates/mirror-therapy-a-simple-low-cost-tool-for-stroke-recovery-o8ie8k/": {
+   "hash": "b146b51a8c0d",
+   "lastmod": "2026-12-10"
   },
   "/updates/first-episode-psychosis-in-chile-a-much-higher-risk-of-early-death-adbfmp/": {
    "hash": "34724391ec82",
@@ -355,16 +383,21 @@
  },
  "dynamic": [
   "/locations/lagos/occupational-therapists/",
+  "/professionals/adebiyi-seliat-occupational-therapist-pvzq33/",
   "/professionals/adekola-john-occupational-therapist-m2elg2/",
   "/professionals/adeoye-tolulope-emmanuel-occupational-therapist-ennn82/",
   "/professionals/adetola-oluwadarasimi-mercy-occupational-therapist-pnlt83/",
+  "/professionals/akudo-loveth-occupational-therapist-zesad2/",
+  "/professionals/ayodeji-ifedayo-psychiatric-nurse-kpg1h2/",
   "/professionals/chidozie-emmanuel-ehujuo-orthotist-and-prosthetist-qpnvo1/",
   "/professionals/daniel-farayola-occupational-therapist-h6r2i2/",
   "/professionals/esther-erinoso-occupational-therapist-mfvdj3/",
+  "/professionals/fashina-balikis-odunayo-occupational-therapist-dnxp82/",
   "/professionals/gift-fashola-ereshi-occupational-therapist-xmrae3/",
   "/professionals/lasisi-rhodiyat-occupational-therapist-5c7gq2/",
   "/professionals/leah-odunayo-ajayi-occupational-therapist-1crnm1/",
   "/professionals/mercy-moyinoluwa-adeniyi-occupational-therapist-iz0ol2/",
+  "/professionals/odusami-deborah-imole-occupational-therapist-ngv5g1/",
   "/professionals/ogunseitan-david-occupational-therapist-lagos-utpdm1/",
   "/professionals/okpara-ebere-peace-nurse-ay8g03/",
   "/professionals/olarewaju-steven-benjamin-psychologist-h4gio2/",
@@ -374,6 +407,7 @@
   "/rehabilitation-centers/esthesia-helpcare-rehabilitation-center-xsssm2/",
   "/rehabilitation-centers/federal-neuro-psychiatric-hospital-yaba-hospital-enxgt2/",
   "/rehabilitation-centers/ilorin-non-governmental-organisation-c8cjv2/",
+  "/rehabilitation-centers/merry-hearts-mobile-rehab-service-kosofe-kiyoh1/",
   "/rehabilitation-centers/rehabverve-technology-initiatives-h6ha03/",
   "/rehabilitation-centers/tolexars-therapy-foundation-ngo-lagos-yjo6k2/",
   "/updates/autism-in-nigeria-stigma-cost-and-the-rehab-response-wiktvt/",
@@ -384,6 +418,7 @@
   "/updates/emotion-regulation-skills-a-practical-guide-for-rehab-and-recovery-ubmhwm/",
   "/updates/first-episode-psychosis-in-chile-a-much-higher-risk-of-early-death-adbfmp/",
   "/updates/history-of-wfot-y6wauy/",
+  "/updates/mirror-therapy-a-simple-low-cost-tool-for-stroke-recovery-o8ie8k/",
   "/updates/personality-disorder-ntynjm/",
   "/updates/the-future-of-global-health-spending-amidst-multiple-crises-6v6djg/",
   "/updates/the-secret-s-out-the-new-rules-that-will-change-pandemics-forever-hwkfgl/",
