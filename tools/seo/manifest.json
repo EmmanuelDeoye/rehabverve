@@ -1,8 +1,8 @@
 {
  "pages": {
   "/professionals/": {
-   "hash": "17b804573da9",
-   "lastmod": "2026-12-13"
+   "hash": "d826b8baf001",
+   "lastmod": "2026-12-17"
   },
   "/conditions/": {
    "hash": "ef675c4b9b10",
@@ -33,8 +33,8 @@
    "lastmod": "2026-12-02"
   },
   "/occupational-therapists/": {
-   "hash": "5bb5a3e5a0a9",
-   "lastmod": "2026-12-10"
+   "hash": "cd234c94b838",
+   "lastmod": "2026-12-17"
   },
   "/physiotherapists/": {
    "hash": "d1e9dbc3b096",
@@ -149,8 +149,8 @@
    "lastmod": "2026-12-02"
   },
   "/locations/lagos/": {
-   "hash": "b77f9f1f7386",
-   "lastmod": "2026-12-13"
+   "hash": "42b6ebfd30e3",
+   "lastmod": "2026-12-17"
   },
   "/locations/abuja/": {
    "hash": "2065ccf50f40",
@@ -209,8 +209,8 @@
    "lastmod": "2026-12-02"
   },
   "/locations/lagos/occupational-therapists/": {
-   "hash": "48e46ede9071",
-   "lastmod": "2026-12-13"
+   "hash": "1ccd28e7ca97",
+   "lastmod": "2026-12-17"
   },
   "/professionals/shaba-augustine-clinical-psychologist-h2p3x1/": {
    "hash": "f6545c6aa334",
@@ -231,6 +231,10 @@
   "/professionals/mercy-moyinoluwa-adeniyi-occupational-therapist-iz0ol2/": {
    "hash": "43a5bbdf7139",
    "lastmod": "2026-12-04"
+  },
+  "/professionals/adetola-oluwadarasimi-mercy-occupational-therapist-ikeja-pnlt83/": {
+   "hash": "7acc210516fe",
+   "lastmod": "2026-12-17"
   },
   "/professionals/adebiyi-seliat-occupational-therapist-pvzq33/": {
    "hash": "c6fca4636ad7",
@@ -295,10 +299,6 @@
   "/professionals/esther-erinoso-occupational-therapist-mfvdj3/": {
    "hash": "f569c89c2bd5",
    "lastmod": "2026-12-04"
-  },
-  "/professionals/adetola-oluwadarasimi-mercy-occupational-therapist-pnlt83/": {
-   "hash": "a5227e8d23b2",
-   "lastmod": "2026-12-09"
   },
   "/professionals/adekola-john-occupational-therapist-m2elg2/": {
    "hash": "7387248f44bd",
@@ -430,7 +430,7 @@
   "/professionals/adebiyi-seliat-occupational-therapist-pvzq33/",
   "/professionals/adekola-john-occupational-therapist-m2elg2/",
   "/professionals/adeoye-tolulope-emmanuel-occupational-therapist-ennn82/",
-  "/professionals/adetola-oluwadarasimi-mercy-occupational-therapist-pnlt83/",
+  "/professionals/adetola-oluwadarasimi-mercy-occupational-therapist-ikeja-pnlt83/",
   "/professionals/akudo-loveth-occupational-therapist-zesad2/",
   "/professionals/ayodeji-ifedayo-psychiatric-nurse-kpg1h2/",
   "/professionals/chidozie-emmanuel-ehujuo-orthotist-and-prosthetist-qpnvo1/",
